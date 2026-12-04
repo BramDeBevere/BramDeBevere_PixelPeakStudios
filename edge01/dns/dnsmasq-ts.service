@@ -1,0 +1,12 @@
+﻿[Unit]
+Description=dnsmasq split DNS - Tailscale-interface
+After=network-online.target tailscaled.service
+Wants=network-online.target
+Requires=tailscaled.service
+
+[Service]
+ExecStart=/usr/sbin/dnsmasq -k -C /etc/dnsmasq-ts.conf
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

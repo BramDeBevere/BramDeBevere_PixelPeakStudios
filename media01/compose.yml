@@ -1,0 +1,15 @@
+﻿networks:
+  apps:
+    name: media01-apps
+
+services:
+  join-page:
+    image: nginx:1.27-alpine
+    container_name: join-page
+    restart: unless-stopped
+    networks:
+      - apps
+    volumes:
+      - ./join-page/html:/usr/share/nginx/html:ro
+    ports:
+      - "10.20.27.172:8081:80"

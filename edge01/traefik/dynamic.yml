@@ -1,0 +1,13 @@
+﻿http:
+  routers:
+    join:
+      rule: "Host(`join.pixelpeak.test`)"
+      entryPoints:
+        - web
+      service: join-svc
+
+  services:
+    join-svc:
+      loadBalancer:
+        servers:
+          - url: "http://10.20.27.172:8081"

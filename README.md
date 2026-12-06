@@ -8,6 +8,7 @@ Dit project wordt solo uitgevoerd (zie `docs/architecture/decisions/` voor de mo
 
 ## Structuur
 
+- `opdracht/` - de opdracht van de docent (opdrachttekst en meegeleverde bestanden, ongewijzigd), bron voor alle eisen
 - `docs/architecture/` - architectuuroverzicht, resourcebudget, beslissingsnotities
 - `docs/network/` - IP-plan, zones en toegangsregelmatrix
 - `docs/access/` - Tailscale-policy, reverse proxy, identity-accessmatrix, enrollment-lifecycle

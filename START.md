@@ -17,9 +17,7 @@ of vraagt.
    nummer verderop in hetzelfde bestand.
 4. Alle bestanden die die sectie noemt onder "Benodigde bestanden" (meestal in `docs/`, `edge01/`, `media01/`
    of `game01/`) — lees die voor je commando's voorstelt, niet enkel de samenvatting hierboven.
-5. De originele opdrachttekst staat niet in deze repo (auteursrecht/omvang); de student heeft ze al
-   geüpload als `Ch11.zip` → `Ch11/opdracht/student/ch11-enterprise-integratieopdracht-student.md`. Vraag de
-   student om die (opnieuw) te uploaden als je twijfelt over een exacte eis — verzin nooit een eis.
+5. **De originele opdracht van de docent staat in deze repo** in de map `opdracht/`: `opdracht/ch11-enterprise-integratieopdracht-student.md` (alle eisen, secties en de 28 acceptatietests) plus de meegeleverde `index.html` en `app.py` (zie `opdracht/README.md`). Lees de relevante sectie daarvan voor je een eis aanneemt, en zeker als een stap een eis noemt (bv. "eis 6.7"). Verzin nooit een eis.
 
 Werk daarna **uitsluitend** aan dat ene nummer, tot het af is of tot je vastloopt. Begin niet aan een volgend
 nummer "omdat het toch logisch aansluit" — dat beslist de student bij het starten van de volgende chat.

@@ -1,4 +1,4 @@
-﻿# Beslissingenlogboek
+# Beslissingenlogboek
 
 | # | Beslissing | Reden |
 |---|---|---|
@@ -20,5 +20,11 @@
 | 13 | Tailscale met --accept-dns=false, interactieve login, tags via --advertise-tags, geen auth keys/ssh/routes/exit-node | Voorkomt overschrijven van resolv.conf; auth keys zijn secrets; subnetroutes/exit nodes zijn verboden (eis 6.4) |
 | 14 | Repo-structuur volgens opdracht sectie 9 | Voorgeschreven structuur |
 | 15 | Proxmox-beheeradres 10.20.27.8/24 niet gewijzigd; .170 blijft gereserveerd | Door docent ingesteld (4.1); antwoord docent afwachten voor buitenste VM |
+| 16 | Split DNS via twee aparte dnsmasq-instanties op edge01 (één per interface: labadres en tailscale0), i.p.v. één instantie | Lokale labclients en tailnetgebruikers moeten een ander IP terugkrijgen voor dezelfde naam (labadres resp. Tailscale-adres van edge01); dnsmasq kan dat niet met één instantie per adres combineren, vandaar bind-interfaces (lab) / bind-dynamic+interface=tailscale0 (ts) |
+| 17 | Traefik: entrypoints web/websecure gebonden op 0.0.0.0, geen aparte "lokaal"- en "tailscale"-entrypoint | Zelfde host, twee interfaces; 0.0.0.0 bedient beide adressen met identieke routes. Scheiding tussen "kan verbinden" en "mag gebruiken" gebeurt door Authentik, niet door Traefik te splitsen |
+| 18 | Traefik: Docker-provider uitgeschakeld, enkel file-provider gebruikt | Docker-provider gaf blijvende API-versiefout (client 1.24 vs minimum 1.40) in Traefik v3.2; niet nodig omdat alle backends (media01/game01) extern zijn, niet op dezelfde Docker-host als Traefik |
+| 19 | Backendisolatie via DOCKER-USER-keten (iptables) met `-m conntrack --ctorigdstport` i.p.v. `--dport` | Docker voert DNAT uit vóór de DOCKER-USER-keten; op dat moment is de zichtbare bestemmingspoort al de interne containerpoort, niet de gepubliceerde poort. `--ctorigdstport` matcht de oorspronkelijke (pre-NAT) poort en werkt wel |
 
-Nog te beslissen: interne DNS/Split-DNS-software op edge01, HTTP vs HTTPS, Minecraft-image/versie, kaarttool, technische afdwinging van backendisolatie.
+Nog te beslissen: interne DNS-oplossing is gekozen (dnsmasq, zie #16); HTTP vs HTTPS (TLS is bonus, sectie 13, nog niet opgepakt); Minecraft-image/versie; kaarttool/renderer.
+
+Nog openstaand/onzeker: zie `STATUS.md` voor actuele open problemen (o.a. backendisolatie media01:8081 die ook toegelaten verkeer blokkeert, oorzaak nog niet gevonden).

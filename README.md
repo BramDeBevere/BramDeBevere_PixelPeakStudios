@@ -1,4 +1,4 @@
-﻿# PixelPeak Studios - Ch11 Enterprise Networking
+# PixelPeak Studios - Ch11 Enterprise Networking
 
 Integratieopdracht Enterprise Networking: een enterprise-labomgeving voor een game- en mediastudio,
 gebouwd op Proxmox (drie Debian-VM's: `edge01`, `media01`, `game01`) met Tailscale, Docker/Compose,
@@ -19,4 +19,5 @@ Dit project wordt solo uitgevoerd (zie `docs/architecture/decisions/` voor de mo
 
 ## Status
 
-Project in opbouw. Zie `docs/testing/acceptance-tests.md` voor de actuele teststatus zodra die bestaat.
+Project in opbouw. Zie `STATUS.md` (repo-root) voor de actuele stand en `STAPPENPLAN.md` voor het volledige
+stappenplan. Een nieuwe chat/AI start altijd bij `START.md`.

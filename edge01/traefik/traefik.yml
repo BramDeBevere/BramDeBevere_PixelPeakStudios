@@ -1,4 +1,4 @@
-﻿entryPoints:
+entryPoints:
   web:
     address: ":80"
   websecure:

@@ -1,4 +1,4 @@
-﻿http:
+http:
   routers:
     join:
       rule: "Host(`join.pixelpeak.test`)"

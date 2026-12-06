@@ -1,4 +1,4 @@
-﻿# Tailscale-beleid
+# Tailscale-beleid
 
 ## Identiteiten
 | Identiteit | Rol in tailnet | Testrol |
@@ -13,12 +13,58 @@ Geen gedeelde accounts, elk teamlid/elke rol een eigen identiteit.
 `tag:edge` (edge01), `tag:media` (media01), `tag:game` (game01). Owner van alle tags: `autogroup:admin`.
 Geen subnetrouter, geen geadverteerde routes, geen exit node op geen van de drie nodes.
 
-## ACL / grants (opgeslagen, tests slagen)
+## ACL / grants (opgeslagen, tests slagen - bevestigd door student 2026-12-04)
 Zie `docs/architecture/decisions/decisions-log.md` #12 voor de motivatie. Samengevat:
 - alle tailnetleden (`autogroup:member`) -> `tag:edge` op tcp/80, tcp/443, tcp/53, udp/53 (DNS + Traefik; Authentik beslist verder over applicaties);
 - `group:minecraft-players` (enkel `BramDeBevere@github`) -> `tag:game` op tcp/25565;
 - geen `ssh`-blok (geen Tailscale SSH, zie decision #7);
 - `tests`-blok met positieve/negatieve policytests, automatisch gecontroleerd bij elke save.
+
+Volledige policy-JSON (HuJSON, zoals opgeslagen in de Tailscale-console):
+
+```
+{
+	// Alleen deze identiteit mag Minecraft via Tailscale bereiken
+	"groups": {
+		"group:minecraft-players": ["BramDeBevere@github"],
+	},
+
+	// Tags voor de drie VM-nodes; alleen beheerders mogen ze toekennen
+	"tagOwners": {
+		"tag:edge":  ["autogroup:admin"],
+		"tag:media": ["autogroup:admin"],
+		"tag:game":  ["autogroup:admin"],
+	},
+
+	// Deny by omission: alleen wat hier staat is toegestaan
+	"grants": [
+		{
+			"src": ["autogroup:member"],
+			"dst": ["tag:edge"],
+			"ip":  ["tcp:80", "tcp:443", "tcp:53", "udp:53"],
+		},
+		{
+			"src": ["group:minecraft-players"],
+			"dst": ["tag:game"],
+			"ip":  ["tcp:25565"],
+		},
+	],
+
+	// Positieve en negatieve policytests, bij elke save automatisch gecontroleerd
+	"tests": [
+		{
+			"src":    "bram.de.bevere@gmail.com",
+			"accept": ["tag:edge:443", "tag:edge:53"],
+			"deny":   ["tag:game:25565", "tag:game:22", "tag:media:8096"],
+		},
+		{
+			"src":    "BramDeBevere@github",
+			"accept": ["tag:edge:443", "tag:game:25565"],
+			"deny":   ["tag:game:22", "tag:media:8096"],
+		},
+	],
+}
+```
 
 ## Split DNS
 Nameserver `100.123.3.121` (Tailscale-adres van edge01), **Restrict to domain**: `pixelpeak.test`, niet gebruikt met exit node.
@@ -29,10 +75,11 @@ Voor lokale labclients (zonder Tailscale) bestaat geen controle over de labo-DNS
 die resolven `*.pixelpeak.test` via een eigen `dnsmasq-lab`-instantie op edge01 (labadres 10.20.27.171), te testen met
 `dig @10.20.27.171 <naam>.pixelpeak.test` of door de testclient een hosts-bestandregel te geven.
 
-Getest (DNS-01, rechtstreeks op edge01):
+Getest (DNS-01, rechtstreeks op edge01, 2026-12-04):
 | Naam | @10.20.27.171 | @100.123.3.121 |
 |---|---|---|
 | jellyfin.pixelpeak.test | 10.20.27.171 | 100.123.3.121 |
 | map.pixelpeak.test | 10.20.27.171 | 100.123.3.121 |
 
-Nog te doen: dezelfde test vanaf een echte tailnetclient (niet rechtstreeks op edge01), zodra er een tweede testidentiteit/device beschikbaar is.
+**Nog te doen (zie STAPPENPLAN.md stap 011):** dezelfde test vanaf een echte tailnetclient (niet rechtstreeks op edge01 zelf),
+zodra er een tweede testidentiteit/device beschikbaar is die niet via het labnetwerk draait.

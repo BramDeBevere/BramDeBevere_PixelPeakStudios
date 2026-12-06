@@ -1,4 +1,4 @@
-﻿# Zones en toegangsregelmatrix
+# Zones en toegangsregelmatrix
 
 ## Zones (eis 6.3)
 
@@ -12,7 +12,7 @@
 | Guest | niet-vertrouwd testclient: geen Tailscale, geen Authentik-login (alleen join.pixelpeak.test) |
 | DMZ/edge | edge01: Traefik, interne DNS, Tailscale-ingress |
 
-⚠ Welk labsubnet/testclient exact als Guest/Staff/"publiek" geldt is nog niet door de docent bevestigd (zie open vraag).
+⚠ Welk labsubnet/testclient exact als Guest/Staff/"publiek" geldt is nog niet door de docent bevestigd (zie open vraag in STATUS.md).
 
 ## Toegangsregelmatrix (minstens 12 stromen, eis 6.3)
 
@@ -39,4 +39,6 @@
 | alle anderen | admin.pixelpeak.test | tcp/443 | deny | adminapp niet breed toegankelijk | Authentik forward auth | IAM-01, IAM-02 |
 | al het overige, niet expliciet toegestane verkeer | alle zones | elk | deny | deny by omission | Tailscale-grants (geen match) + host-firewalls (geen regel = block) | n.v.t. |
 
-19 stromen, ruim boven het vereiste minimum van 12. De rijen met "n.v.t." bij test-ID worden later gekoppeld zodra de testmatrix (sectie 7) volledig is opgesteld.
+19 stromen, ruim boven het vereiste minimum van 12. De rijen met "n.v.t." bij test-ID worden gekoppeld zodra de testmatrix (`docs/testing/acceptance-tests.md`) volledig is opgesteld (stap 027 in STAPPENPLAN.md).
+
+Status van de technische afdwinging per rij: zie STATUS.md. Op dit moment is de backendisolatie van media01:8081 (WEB-02) nog niet correct werkend (blokkeert ook toegelaten verkeer vanaf edge01).

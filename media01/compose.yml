@@ -1,4 +1,4 @@
-﻿networks:
+networks:
   apps:
     name: media01-apps
 

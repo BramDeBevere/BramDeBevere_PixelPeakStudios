@@ -1,4 +1,4 @@
-﻿# Resourcebudget
+# Resourcebudget
 
 Aangeboden Proxmox-machine (hard maximum, groepsgrens): 5 vCPU, 15 GB RAM, 75 GB opslag.
 

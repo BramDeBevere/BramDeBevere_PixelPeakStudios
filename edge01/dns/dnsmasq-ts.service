@@ -1,4 +1,4 @@
-﻿[Unit]
+[Unit]
 Description=dnsmasq split DNS - Tailscale-interface
 After=network-online.target tailscaled.service
 Wants=network-online.target

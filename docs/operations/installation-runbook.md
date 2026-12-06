@@ -1,4 +1,4 @@
-﻿# VM-baseline (Debian 13)
+# VM-baseline (Debian 13)
 
 ## 1. VM in Proxmox
 - ISO debian-13.7.0-amd64-netinst.iso (SHA-512 door Proxmox geverifieerd), opslag local-zfs
@@ -39,3 +39,26 @@ curl -fsSL https://pkgs.tailscale.com/stable/debian/trixie.noarmor.gpg | sudo te
 curl -fsSL https://pkgs.tailscale.com/stable/debian/trixie.tailscale-keyring.list | sudo tee /etc/apt/sources.list.d/tailscale.list
 sudo apt-get update && sudo apt-get install -y tailscale
 sudo tailscale up --hostname=<vm> --advertise-tags=tag:<rol> --accept-dns=false
+
+## 10. Traefik (edge01 only)
+Zie `edge01/compose.yml`, `edge01/traefik/traefik.yml`, `edge01/traefik/dynamic.yml`. Static config (entrypoints,
+file-provider) en dynamic config (routers/services per dienst) zijn bewust gescheiden bestanden.
+Docker-provider is uitgeschakeld (zie decisions-log #18).
+
+## 11. Split DNS (edge01 only)
+Zie `edge01/dns/*`. Twee dnsmasq-instanties: `dnsmasq-lab` (labadres) en `dnsmasq-ts` (tailscale0).
+Config en systemd-units staan in de repo; op de VM zelf staan ze op `/etc/dnsmasq-lab.conf`,
+`/etc/dnsmasq-ts.conf` en `/etc/systemd/system/dnsmasq-*.service`.
+
+## 12. Backendisolatie (DOCKER-USER, per backend-VM)
+Voorbeeld media01 poort 8081 (join-page), alleen bereikbaar vanaf edge01 (10.20.27.171):
+```
+sudo iptables -I DOCKER-USER -p tcp -m conntrack --ctorigdstport 8081 -j DROP
+sudo iptables -I DOCKER-USER -p tcp -m conntrack --ctorigdstport 8081 -s 10.20.27.171 -j RETURN
+sudo apt install -y iptables-persistent
+sudo netfilter-persistent save
+```
+⚠ Status 2026-12-04: deze regels blokkeren momenteel OOK verkeer vanaf edge01 zelf (zou moeten worden toegelaten).
+Oorzaak nog niet gevonden, zie STATUS.md en STAPPENPLAN.md stap 014 voor de openstaande diagnose.
+Gebruik dit recept dus nog niet als "bewezen werkend" voor andere backendpoorten (game01 kaart/Minecraft, media01
+Jellyfin/adminapp) totdat stap 014 is afgerond.

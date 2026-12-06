@@ -1,4 +1,4 @@
-﻿# VM-inventaris (Proxmox, node EnterpriseNetworking)
+# VM-inventaris (Proxmox, node EnterpriseNetworking)
 
 Gemeenschappelijk voor alle drie: Debian 13 "trixie" (kernel 6.12.118+deb13-amd64), BIOS SeaBIOS,
 ostype l26, cpu x86-64-v2-AES, 1 socket, scsihw virtio-scsi-single, schijf op local-zfs met iothread=1,

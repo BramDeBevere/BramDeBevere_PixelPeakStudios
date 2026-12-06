@@ -1,4 +1,4 @@
-﻿# IP-plan
+# IP-plan
 
 ## Netwerkparameters
 | Parameter | Waarde |
@@ -20,4 +20,8 @@
 | 10.20.27.174 - .179 | - | reserve | - | vrij |
 
 Opmerkingen: `docker0` (172.17.0.1/16) en `tailscale0` (100.x) zijn geen labadressen.
-Open punt: moet de buitenste Proxmox-VM ook een adres in het groepsblok krijgen, of volstaat .8? (vraag aan docent)
+Open punt: moet de buitenste Proxmox-VM ook een adres in het groepsblok krijgen, of volstaat .8? (vraag aan docent, zie STATUS.md)
+
+## Andere IP-adressen in dit project (niet labadressen)
+- pc `bramlaptop`: bron-IP zoals gezien door de VM's over SSH: `10.21.2.100` (gerouteerd, ander subnet dan de VM's)
+- Docker-bridge op edge01: `docker0` = `172.17.0.1/16` (Docker-standaard)

@@ -51,14 +51,28 @@ Config en systemd-units staan in de repo; op de VM zelf staan ze op `/etc/dnsmas
 `/etc/dnsmasq-ts.conf` en `/etc/systemd/system/dnsmasq-*.service`.
 
 ## 12. Backendisolatie (DOCKER-USER, per backend-VM)
-Voorbeeld media01 poort 8081 (join-page), alleen bereikbaar vanaf edge01 (10.20.27.171):
-```
-sudo iptables -I DOCKER-USER -p tcp -m conntrack --ctorigdstport 8081 -j DROP
-sudo iptables -I DOCKER-USER -p tcp -m conntrack --ctorigdstport 8081 -s 10.20.27.171 -j RETURN
-sudo apt install -y iptables-persistent
-sudo netfilter-persistent save
-```
-⚠ Status 2026-12-04: deze regels blokkeren momenteel OOK verkeer vanaf edge01 zelf (zou moeten worden toegelaten).
-Oorzaak nog niet gevonden, zie STATUS.md en STAPPENPLAN.md stap 014 voor de openstaande diagnose.
-Gebruik dit recept dus nog niet als "bewezen werkend" voor andere backendpoorten (game01 kaart/Minecraft, media01
-Jellyfin/adminapp) totdat stap 014 is afgerond.
+Voorbeeld media01 poort 8081 (join-page), alleen bereikbaar vanaf edge01 (10.20.27.171). Bewezen werkend op 2026-12-06, ook na een herstart van media01 (zie decisions-log #20).
+
+Uitvoeren op de backend-VM zelf (hier `media01`, IP `10.20.27.172`, SSH-sessie als gebruiker `bram`):
+
+    sudo iptables -I DOCKER-USER -p tcp -m conntrack --ctorigdstport 8081 --ctdir ORIGINAL -j DROP
+    sudo iptables -I DOCKER-USER -s 10.20.27.171 -p tcp -m conntrack --ctorigdstport 8081 -j RETURN
+    sudo apt install -y iptables-persistent
+    sudo netfilter-persistent save
+
+Resultaat in `sudo iptables -S DOCKER-USER` (volgorde telt: eerst RETURN, dan DROP):
+
+    -A DOCKER-USER -s 10.20.27.171/32 -p tcp -m conntrack --ctorigdstport 8081 -j RETURN
+    -A DOCKER-USER -p tcp -m conntrack --ctorigdstport 8081 --ctdir ORIGINAL -j DROP
+
+Waarom zo:
+- Docker doet de DNAT voor de `DOCKER-USER`-keten. `--dport 8081` matcht dus nooit; `--ctorigdstport 8081` matcht de oorspronkelijke poort.
+- `--ctorigdstport` geldt voor de hele verbinding, dus ook voor de antwoordpakketten van de container (bron 172.x). Zonder `--ctdir ORIGINAL` valt het SYN-ACK onder de DROP en komt ook toegelaten verkeer niet door. `--ctdir ORIGINAL` beperkt de DROP tot de heenrichting.
+- Voor andere backendpoorten (game01 kaart, media01 Jellyfin/adminapp): zelfde recept, andere poort en eventueel ander toegelaten bronadres.
+
+Bewijs (2026-12-06, na herstart van media01):
+| Test | Machine | Commando | Resultaat |
+|---|---|---|---|
+| Positief (edge01 mag) | edge01, 10.20.27.171 | `curl -sI --max-time 3 http://10.20.27.172:8081/ \| head -1` | `HTTP/1.1 200 OK` |
+| Negatief (WEB-02) | pc bramlaptop, 10.21.2.100 | `curl.exe -sI --max-time 3 http://10.20.27.172:8081/` | geen antwoord, exitcode 28 |
+| WEB-01 via DNS + Traefik | pc bramlaptop, 10.21.2.100 | `curl.exe -sI --max-time 5 http://join.pixelpeak.test/` | `HTTP/1.1 200 OK` |

@@ -20,8 +20,8 @@ staan in `START.md` sectie 4 — volg die strikt.
 - [x] 010 Zones en toegangsregelmatrix
 - [x] 011 Split DNS op edge01
 - [x] 012 Traefik op edge01
-- [ ] 013 Uitnodigingspagina + Traefik-route — gedeeltelijk (013.4/013.5 nog open)
-- [ ] 014 Backendisolatie media01:8081 (WEB-02) — **KRITIEK, hier verder gaan**
+- [ ] 013 Uitnodigingspagina + Traefik-route — gedeeltelijk (013.5 nog open)
+- [x] 014 Backendisolatie media01:8081 (WEB-02)
 - [ ] 015 Minecraft-server op game01
 - [ ] 016 Backendisolatie/poortcontrole game01 (RCON, SEC-01/SEC-02)
 - [ ] 017 Wereldkaartservice op game01 (zonder forward auth)
@@ -197,9 +197,7 @@ test WEB-01), met een narratief document voor de reverse-proxy-opzet.
 - [x] 013.2 Traefik dynamic route toegevoegd: `Host(\`join.pixelpeak.test\`)` → `http://10.20.27.172:8081`.
 - [x] 013.3 Eerste end-to-end test (Host-header curl op edge01): `200 OK`. **Let op: deze test dateert van
       vóór stap 014 (de firewallregel). Moet opnieuw bevestigd worden.**
-- [ ] 013.4 Herbevestigen zodra stap 014 is afgerond: test opnieuw met een echte DNS-lookup (niet enkel
-      Host-header) en vanaf een niet-edge01-machine (bv. de pc, als die `pixelpeak.test` kan resolven via
-      een hosts-regel of Tailscale Split DNS). Dit is test **WEB-01**.
+- [x] 013.4 Herbevestigd op 2026-12-06: vanaf de pc bramlaptop (tailnetclient, Split DNS) gaf curl.exe -sI http://join.pixelpeak.test/ een 200 OK via Traefik. Test WEB-01 geslaagd, bewijs in docs/operations/installation-runbook.md sectie 12.
 - [ ] 013.5 `docs/access/reverse-proxy.md` aanmaken: overzicht van alle Traefik-routes (nu alleen join, later
       ook jellyfin/admin/map), static vs dynamic config, en de ontwerpkeuze uit decisions-log #17 (0.0.0.0,
       geen aparte entrypoints).
@@ -211,7 +209,7 @@ test WEB-01), met een narratief document voor de reverse-proxy-opzet.
 
 ---
 
-## 014 — Backendisolatie media01:8081 (WEB-02) — **HUIDIGE PRIORITEIT**
+## 014 — Backendisolatie media01:8081 (WEB-02) (afgerond 2026-12-06)
 
 **Doel:** alleen `edge01` (10.20.27.171) mag de backendpoort van de uitnodigingspagina op `media01`
 bereiken; elke andere bron moet geweigerd worden (test WEB-02, onderdeel van PRX-01).
@@ -232,7 +230,7 @@ is nog niet volledig werkend), `docs/network/zones-access-matrix.md`.
       (timeout). Vanaf `edge01` (bron-IP 10.20.27.171, zou moeten mogen) → **ook een timeout**, hoewel de
       teller van de `RETURN`-regel wél opliep (het pakket werd dus herkend als "van edge01", maar de
       verbinding kwam er toch niet door). **Dit is het huidige, onopgeloste probleem.**
-- [ ] 014.4 **Volgende concrete actie — nog uit te voeren:** diagnose met `tcpdump` op media01 tijdens een
+- [x] 014.4 **Diagnose uitgevoerd op 2026-12-06 (tcpdump + iptables): de DROP-regel gooide ook de antwoordpakketten van de container weg, zie decisions-log #20.** Oorspronkelijke opdracht: diagnose met `tcpdump` op media01 tijdens een
       test vanaf edge01, plus de FORWARD-keten en de iptables-backend (`nft` vs `legacy`) bekijken. Exacte
       commando's staan in `STATUS.md` onder "Exacte volgende actie" — voer die uit vóór je verder gokt.
       Mogelijke richtingen om te onderzoeken (niet bevestigd, enkel hypothesen):
@@ -244,9 +242,7 @@ is nog niet volledig werkend), `docs/network/zones-access-matrix.md`.
       - controleer ook of de regels na `netfilter-persistent save` niet per ongeluk dubbel of in een andere
         volgorde zijn teruggeladen.
       **Verzin de oorzaak niet — bevestig ze eerst met de tcpdump-uitvoer voor je een fix voorstelt.**
-- [ ] 014.5 Zodra de oorzaak gevonden en opgelost is: regels opnieuw opslaan, en zowel WEB-02 (geweigerd
-      vanaf een andere bron dan edge01) als WEB-01/013.4 (toegelaten vanaf edge01, pagina laadt via Traefik)
-      opnieuw testen en met bewijs documenteren.
+- [x] 014.5 Regels opgeslagen met netfilter-persistent en getest op 2026-12-06, ook na een herstart van media01: edge01 krijgt 200 OK, de pc krijgt een timeout (exitcode 28), join.pixelpeak.test geeft 200 OK via Traefik. Bewijs in docs/operations/installation-runbook.md sectie 12.
 
 **Klaar als:** 014.4 en 014.5 afgerond zijn, met expliciet bewijs voor zowel de positieve (edge01, mag wel)
 als de negatieve (pc/elders, mag niet) test.

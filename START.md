@@ -56,6 +56,7 @@ STAPPENPLAN.md en `docs/network/zones-access-matrix.md`).
   ga er nooit van uit dat je het antwoord al kent.
 - **Eerlijke correcties:** zeg direct en zonder omwegen als iets uit een eerder antwoord fout bleek. Verzin
   nooit een "controle" die je niet echt deed (gebeurde al eens per ongeluk — zie decisions-log).
+- **Controles zijn altijd exacte commando's.** Laat je de student iets controleren (tailnet, IP, status, uitvoer, instelling), geef dan het exacte commando, met machine (naam en IP) en prompt, plus wat de uitvoer moet tonen. Schrijf nooit enkel een zin als 'controleer dat...' zonder commando. Bestaat er geen commando (bv. een webconsole), geef dan de exacte URL en het klikpad en wat er te lezen valt. Nieuwe werkregels van de student worden meteen in deze sectie vastgelegd, zodat volgende chats ze kennen.
 - **Antwoordstijl:** korte uitleg wat de uitvoer betekent, dan het volgende blok, afgesloten met "plak de
   uitvoer hier".
 - **Verzin niets.** Als iets niet in de repo staat en niet logisch af te leiden is uit wat er staat, markeer

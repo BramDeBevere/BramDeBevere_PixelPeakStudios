@@ -1,6 +1,6 @@
 # STATUS
 
-Laatst bijgewerkt: 2026-12-04 (eind sessie), door AI-chat die stap 014 (backendisolatie) aan het diagnosticeren was.
+Laatst bijgewerkt: 2026-12-06, door AI-chat die stap 011.4 (DNS-01 vanaf een echte tailnetclient) afrondde. Stap 014 (backendisolatie) staat nog open, zie hieronder.
 Dit bestand is de actuele waarheid. Bij twijfel: dit bestand en de rest van de repo kloppen, niet een aanname.
 
 ## Wat werkt en getest is
@@ -9,7 +9,7 @@ Dit bestand is de actuele waarheid. Bij twijfel: dit bestand en de rest van de r
 - **SSH**: sleutel-only op alle drie, negatieve test (`PubkeyAuthentication=no` → `Permission denied`) geslaagd op alle drie. → MGT-01 gedeeltelijk gedekt, SSH-deel van VPN-04 gedekt.
 - **Docker**: Engine + Compose v2 op alle drie, reproduceerbaar via officiële apt-repo.
 - **Tailscale**: alle drie VM's in het projecttailnet, juiste tags bevestigd (`tag:edge`/`tag:media`/`tag:game`), poortinventarissen voor/na gemaakt. ACL-policy met groepen/grants/tests **opgeslagen en de tests slagen** (bevestigd door student in Tailscale-console, 2026-12-04). Beide identiteiten (Google + GitHub) goedgekeurd als gebruiker.
-- **Split DNS**: dnsmasq-lab + dnsmasq-ts op edge01 draaien, Tailscale Split DNS voor `pixelpeak.test` → `100.123.3.121` geconfigureerd. Getest met `dig`, **maar enkel rechtstreeks vanaf edge01 zelf** tegen beide adressen — nog niet vanaf een echte, losse tailnetclient. DNS-01 dus gedeeltelijk gedekt.
+- **Split DNS**: dnsmasq-lab + dnsmasq-ts op edge01 draaien, Tailscale Split DNS voor `pixelpeak.test` → `100.123.3.121` geconfigureerd. Getest met `dig`, ook getest vanaf een echte, losse tailnetclient (pc `bramlaptop`, Google-identiteit, 2026-12-06): DNS-01 geslaagd. Het lab-pad (10.20.27.171) is alleen vanaf edge01 zelf getest.
 - **Traefik**: draait op edge01 (static + dynamic config gescheiden, file-provider, dashboard uit). Eén route werkend: `join.pixelpeak.test` → `http://10.20.27.172:8081` (join-page op media01), getest met Host-header curl: **200 OK** (vóór de firewallregel hieronder werd toegevoegd — moet na het oplossen van het openstaande probleem herbevestigd worden).
 - **Uitnodigingspagina**: gebouwd op media01 (nginx-container, aangepaste versie van de meegeleverde `index.html`, met deelnamevoorwaarden + duidelijke CTA toegevoegd). Inhoud voldoet aan eis 6.7 (geen formulierbackend/wachtwoorden/tokens/persoonsgegevens/database).
 
@@ -17,9 +17,8 @@ Dit bestand is de actuele waarheid. Bij twijfel: dit bestand en de rest van de r
 
 1. **KRITIEK — backendisolatie media01:8081 is kapot (stap 014).** Doel: alleen `edge01` (10.20.27.171) mag poort 8081 op `media01` bereiken (test WEB-02). Eerste poging met `iptables -I DOCKER-USER -p tcp --dport 8081 ...` werkte niet (Docker doet DNAT vóór die keten ziet, dus de zichtbare poort was al 80, niet 8081). Fix met `-m conntrack --ctorigdstport 8081` toegepast; de `RETURN`-regel voor bron `10.20.27.171` **matcht wel** (teller loopt op als edge01 verbindt), maar de verbinding **timet toch uit**, ook vanaf edge01 zelf. Oorzaak nog niet gevonden. Een `tcpdump`-diagnose stond klaar maar is nog niet uitgevoerd. **Dit is de eerstvolgende concrete actie, zie STAPPENPLAN.md stap 014.**
    - Gevolg: zolang dit niet is opgelost, is ook niet zeker of de Traefik-route naar join-page nog werkt (Traefik draait op edge01, dus zijn verkeer naar media01:8081 loopt tegen dezelfde regel aan).
-2. **DNS-01 niet volledig**: Split DNS nog niet getest vanaf een echte, aparte tailnetclient (enkel vanaf edge01 zelf getest).
-3. **docs/access/reverse-proxy.md bestaat nog niet** (wel de echte Traefik-config in `edge01/traefik/`, maar geen narratief document met routes-overzicht en ontwerpkeuzes zoals de repo-structuur vraagt).
-4. **Openstaande vragen aan de docent** (nog niet gesteld/beantwoord — zie hieronder). Tot een antwoord binnen is, werkt het project verder op basis van gedocumenteerde aannames.
+2. **docs/access/reverse-proxy.md bestaat nog niet** (wel de echte Traefik-config in `edge01/traefik/`, maar geen narratief document met routes-overzicht en ontwerpkeuzes zoals de repo-structuur vraagt).
+3. **Openstaande vragen aan de docent** (nog niet gesteld/beantwoord — zie hieronder). Tot een antwoord binnen is, werkt het project verder op basis van gedocumenteerde aannames.
 
 ## Openstaande vragen aan de docent (nog niet gesteld)
 
@@ -39,6 +38,8 @@ Dit bestand is de actuele waarheid. Bij twijfel: dit bestand en de rest van de r
 - #19: Backendisolatie via `DOCKER-USER` + `-m conntrack --ctorigdstport` i.p.v. `--dport` (nog niet volledig werkend, zie open problemen).
 
 ## Exacte volgende actie
+
+Opmerking (2026-12-06): stap 011 is afgerond. Stap 013.4 hangt af van 014 (WEB-02 eerst oplossen); 013.5 (reverse-proxy.md) hangt daar niet van af.
 
 Diagnose van het backendisolatie-probleem (stap 014.4 in STAPPENPLAN.md). Eerst dit uitvoeren:
 

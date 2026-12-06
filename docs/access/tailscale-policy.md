@@ -81,5 +81,14 @@ Getest (DNS-01, rechtstreeks op edge01, 2026-12-04):
 | jellyfin.pixelpeak.test | 10.20.27.171 | 100.123.3.121 |
 | map.pixelpeak.test | 10.20.27.171 | 100.123.3.121 |
 
-**Nog te doen (zie STAPPENPLAN.md stap 011):** dezelfde test vanaf een echte tailnetclient (niet rechtstreeks op edge01 zelf),
-zodra er een tweede testidentiteit/device beschikbaar is die niet via het labnetwerk draait.
+Getest vanaf een echte, aparte tailnetclient (DNS-01, 2026-12-06):
+- Device: pc `bramlaptop` (Windows 11, Tailscale 1.102.4, tailscale-IP 100.110.149.107), gerouteerd subnet (bronadres 10.21.2.100), dus niet edge01 zelf.
+- Identiteit: bram.de.bevere@gmail.com (Google, testrol gewone tailnetgebruiker), projecttailnet `tailadf91f.ts.net`. `tailscale status` toonde enkel edge01, zoals de policy voorschrijft.
+- Commando (PowerShell): `Resolve-DnsName <naam>.pixelpeak.test -DnsOnly -Type A`, eenmaal met `-Server 100.123.3.121` (nameserver rechtstreeks) en eenmaal zonder `-Server` (Windows-resolver, bewijst dat Split DNS naar de client gepusht wordt).
+
+| Naam | met -Server 100.123.3.121 | via systeemresolver |
+|---|---|---|
+| jellyfin.pixelpeak.test | 100.123.3.121 | 100.123.3.121 |
+| map.pixelpeak.test | 100.123.3.121 | 100.123.3.121 |
+
+Resultaat DNS-01: PASS. Het lab-pad (`dnsmasq-lab`, 10.20.27.171) is alleen getest vanaf edge01 zelf.

@@ -18,7 +18,7 @@ staan in `START.md` sectie 4 — volg die strikt.
 - [x] 008 Git-repository opzetten
 - [x] 009 Basisdocumentatie committen
 - [x] 010 Zones en toegangsregelmatrix
-- [ ] 011 Split DNS op edge01 — gedeeltelijk (011.4 nog open)
+- [x] 011 Split DNS op edge01
 - [x] 012 Traefik op edge01
 - [ ] 013 Uitnodigingspagina + Traefik-route — gedeeltelijk (013.4/013.5 nog open)
 - [ ] 014 Backendisolatie media01:8081 (WEB-02) — **KRITIEK, hier verder gaan**
@@ -161,13 +161,11 @@ latere stappen (014, 016, 018, 019). Dat is normaal en geen fout.
       to domain" aan, domein `pixelpeak.test`.
 - [x] 011.3 Lokale test: `dig @10.20.27.171 <naam>.pixelpeak.test` en `dig @100.123.3.121 <naam>.pixelpeak.test`
       geven respectievelijk `10.20.27.171` en `100.123.3.121` terug (getest met `jellyfin.` en `map.`).
-- [ ] 011.4 **Nog te doen:** dezelfde test vanaf een **echte, aparte tailnetclient** (niet edge01 zelf) —
-      bv. vanaf de pc `bramlaptop` nadat die (tijdelijk, met een nieuwe testidentiteit of apart testdevice,
-      zie stap 020) in het projecttailnet zit, of vanaf een ander toestel. Dit sluit DNS-01 pas echt af.
+- [x] 011.4 Zelfde test vanaf een echte, aparte tailnetclient: pc `bramlaptop` (Google-identiteit, projecttailnet), `Resolve-DnsName` met en zonder `-Server 100.123.3.121`, 4 van 4 antwoorden 100.123.3.121 (2026-12-06). Bewijs in `docs/access/tailscale-policy.md`.
 
 **Klaar als:** 011.4 ook geslaagd is en gedocumenteerd met bewijs (welk device, welke identiteit, de
 `dig`-uitvoer).
-**Bewijs/test-ID's:** DNS-01 (gedeeltelijk).
+**Bewijs/test-ID's:** DNS-01 (gedekt, 2026-12-06).
 **Bestanden om bij te werken:** `docs/access/tailscale-policy.md`.
 
 ---

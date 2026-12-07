@@ -1,4 +1,4 @@
-# Zones en toegangsregelmatrix
+﻿# Zones en toegangsregelmatrix
 
 ## Zones (eis 6.3)
 
@@ -12,7 +12,7 @@
 | Guest | niet-vertrouwd testclient: geen Tailscale, geen Authentik-login (alleen join.pixelpeak.test) |
 | DMZ/edge | edge01: Traefik, interne DNS, Tailscale-ingress |
 
-⚠ Welk labsubnet/testclient exact als Guest/Staff/"publiek" geldt is nog niet door de docent bevestigd (zie open vraag in STATUS.md).
+âš  Welk labsubnet/testclient exact als Guest/Staff/"publiek" geldt is nog niet door de docent bevestigd (zie open vraag in STATUS.md).
 
 ## Toegangsregelmatrix (minstens 12 stromen, eis 6.3)
 

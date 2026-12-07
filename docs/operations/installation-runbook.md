@@ -1,16 +1,16 @@
-# VM-baseline (Debian 13)
+﻿# VM-baseline (Debian 13)
 
 ## 1. VM in Proxmox
 - ISO debian-13.7.0-amd64-netinst.iso (SHA-512 door Proxmox geverifieerd), opslag local-zfs
 - VirtIO op vmbr0, Qemu Agent aan, ballooning uit, resources volgens resourcebudget
-- Netwerkkaart tijdelijk loskoppelen (Hardware > net0 > Disconnect) vóór de eerste start,
+- Netwerkkaart tijdelijk loskoppelen (Hardware > net0 > Disconnect) vÃ³Ã³r de eerste start,
   zodat de installer geen DHCP-adres kan nemen en het vaste adres laat invullen
 
 ## 2. Installatie
 - Tekstinstaller ("Install", niet Graphical), English, Belgium, en_US.UTF-8, Belgian
 - Handmatig netwerk (IP /16, gateway 10.20.0.1, DNS 10.20.0.1, domein lan); kaart opnieuw aansluiten na de domeinvraag
 - Rootwachtwoord leeg laten (dan krijgt de gebruiker automatisch sudo)
-- Guided, één partitie; alleen SSH server + standard system utilities (spatiebalk togglet, Enter = Continue)
+- Guided, Ã©Ã©n partitie; alleen SSH server + standard system utilities (spatiebalk togglet, Enter = Continue)
 
 ## 3. Netwerk
 Eerste edge01-installatie nam DHCP (10.20.234.94, buiten blok); handmatig hersteld in /etc/network/interfaces,
@@ -28,7 +28,7 @@ sudo systemctl set-default multi-user.target
 ed25519-sleutel op de beheerpc, publieke sleutel in ~/.ssh/authorized_keys; /etc/ssh/sshd_config.d/10-hardening.conf
 (wachtwoord-login uit, root uit). Test: ssh -o PubkeyAuthentication=no geeft "Permission denied (publickey)".
 
-## 7. Docker (officiële apt-repository, geen get.docker.com-script)
+## 7. Docker (officiÃ«le apt-repository, geen get.docker.com-script)
 Zie installatiecommando's in docs/architecture/decisions/. bram zit niet in groep docker, beheer via sudo docker.
 
 ## 8. Poortinventaris
@@ -99,3 +99,51 @@ Opmerkingen:
 - De serverlog toont als bronadres van de speler `172.18.0.1` (de Docker-bridge), omdat Docker NAT toepast. Het echte clientpad blijkt daarom uit de clientkant (route en DNS hierboven), niet uit de serverlog.
 - Testdevices: `bramlaptop` (Google-identiteit) en `bramlaptop-1` (GitHub-identiteit) zijn twee Tailscale-nodes van dezelfde fysieke pc in hetzelfde tailnet. De pc heeft daarnaast de WireGuard-tunnel `wt0` voor het labsubnet 10.20.0.0/16.
 - Bij de eerste joinpoging (11:22:40) stopte de client voor het inloggen, de tweede (11:23:59) slaagde.
+
+## 14. Poortcontrole game01 (stap 016)
+
+Machine: `game01`, 10.20.27.173 (poortinventaris en RCON-check) + `edge01`, 10.20.27.171 en pc `bramlaptop` (labpad-tests).
+
+Vergelijking van de bestaande poortinventarissen op game01 (`~/ports-game01-baseline.txt`, `-after-docker.txt`,
+`-after-docker-clean.txt`, `-after-tailscale.txt`, `-after-minecraft.txt`), 2026-12-07:
+- baseline -> na docker -> na docker-clean: geen wijziging (enkel ssh 22).
+- na tailscale: enkel Tailscale-eigen poorten bijgekomen (udp 41641, tcp op tailscale0 38595/59555) - verwacht.
+- na minecraft: enkel tcp 25565 (ipv4 + ipv6) bijgekomen - verwacht (decisions-log #22).
+- poort 25575 (RCON) komt in geen van de vijf bestanden voor.
+
+Bewijs:
+
+| Test | Machine | Commando | Resultaat |
+|---|---|---|---|
+| RCON labpad | edge01, 10.20.27.171 | `timeout 3 bash -c '</dev/tcp/10.20.27.173/25575'` | `Connection refused` (dicht) |
+| RCON labpad (pc) | pc bramlaptop (wt0-tunnel, 100.78.127.227) | `Test-NetConnection 10.20.27.173 -Port 25575` | `TcpTestSucceeded False` |
+| SSH labpad (pc) | pc bramlaptop (wt0-tunnel) | `Test-NetConnection 10.20.27.173 -Port 22` | `TcpTestSucceeded True` (enkel sleutel-login mogelijk, MGT-01 al bewezen) |
+| Minecraft labpad (pc) | pc bramlaptop (wt0-tunnel) | `Test-NetConnection 10.20.27.173 -Port 25565` | `TcpTestSucceeded True` (bewust, decisions-log #22/#26) |
+
+Conclusie: geen onverwachte poorten op game01, RCON overal dicht (SEC-01/SEC-02/MC-02 gedekt). De enige "open"
+afwijking (25565 bereikbaar via labpad zonder Tailscale) is een bewuste, gedocumenteerde keuze (decisions-log
+#22 en #26), geen lek.
+
+## 14. Poortcontrole game01 (stap 016)
+
+Machine: `game01`, 10.20.27.173 (poortinventaris en RCON-check) + `edge01`, 10.20.27.171 en pc `bramlaptop` (labpad-tests).
+
+Vergelijking van de bestaande poortinventarissen op game01 (`~/ports-game01-baseline.txt`, `-after-docker.txt`,
+`-after-docker-clean.txt`, `-after-tailscale.txt`, `-after-minecraft.txt`), 2026-12-07:
+- baseline -> na docker -> na docker-clean: geen wijziging (enkel ssh 22).
+- na tailscale: enkel Tailscale-eigen poorten bijgekomen (udp 41641, tcp op tailscale0 38595/59555) - verwacht.
+- na minecraft: enkel tcp 25565 (ipv4 + ipv6) bijgekomen - verwacht (decisions-log #22).
+- poort 25575 (RCON) komt in geen van de vijf bestanden voor.
+
+Bewijs:
+
+| Test | Machine | Commando | Resultaat |
+|---|---|---|---|
+| RCON labpad | edge01, 10.20.27.171 | `timeout 3 bash -c '</dev/tcp/10.20.27.173/25575'` | `Connection refused` (dicht) |
+| RCON labpad (pc) | pc bramlaptop (wt0-tunnel, 100.78.127.227) | `Test-NetConnection 10.20.27.173 -Port 25575` | `TcpTestSucceeded False` |
+| SSH labpad (pc) | pc bramlaptop (wt0-tunnel) | `Test-NetConnection 10.20.27.173 -Port 22` | `TcpTestSucceeded True` (enkel sleutel-login mogelijk, MGT-01 al bewezen) |
+| Minecraft labpad (pc) | pc bramlaptop (wt0-tunnel) | `Test-NetConnection 10.20.27.173 -Port 25565` | `TcpTestSucceeded True` (bewust, decisions-log #22/#26) |
+
+Conclusie: geen onverwachte poorten op game01, RCON overal dicht (SEC-01/SEC-02/MC-02 gedekt). De enige "open"
+afwijking (25565 bereikbaar via labpad zonder Tailscale) is een bewuste, gedocumenteerde keuze (decisions-log
+#22 en #26), geen lek.

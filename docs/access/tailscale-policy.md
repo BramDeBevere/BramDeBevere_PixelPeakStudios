@@ -80,6 +80,7 @@ Getest (DNS-01, rechtstreeks op edge01, 2026-12-04):
 |---|---|---|
 | jellyfin.pixelpeak.test | 10.20.27.171 | 100.123.3.121 |
 | map.pixelpeak.test | 10.20.27.171 | 100.123.3.121 |
+| game.pixelpeak.test | 10.20.27.173 | 100.68.78.106 |
 
 Getest vanaf een echte, aparte tailnetclient (DNS-01, 2026-12-06):
 - Device: pc `bramlaptop` (Windows 11, Tailscale 1.102.4, tailscale-IP 100.110.149.107), gerouteerd subnet (bronadres 10.21.2.100), dus niet edge01 zelf.
@@ -92,3 +93,35 @@ Getest vanaf een echte, aparte tailnetclient (DNS-01, 2026-12-06):
 | map.pixelpeak.test | 100.123.3.121 | 100.123.3.121 |
 
 Resultaat DNS-01: PASS. Het lab-pad (`dnsmasq-lab`, 10.20.27.171) is alleen getest vanaf edge01 zelf.
+
+## Testprofielen op de beheerpc (VPN-02 en VPN-03, getest 2026-12-07)
+
+De twee identiteiten uit de tabel bovenaan zijn van dezelfde student en draaien als twee Tailscale-profielen op dezelfde pc (`bramlaptop`). De profiel-ID's uit `tailscale switch --list` zijn lokaal en verschillen per installatie.
+
+| Profiel | Tailnet | Account | Node en Tailscale-IP | Gebruik |
+|---|---|---|---|---|
+| 3eeb | bram.de.bevere@gmail.com | bram.de.bevere@gmail.com | bramlaptop, 100.110.149.107 | gewone tailnetgebruiker (VPN-03, negatieve test) |
+| 2270 | bram.de.bevere@gmail.com | BramDeBevere@github | bramlaptop-1, 100.80.23.120 | Minecraft-speler (VPN-02, positieve test) |
+| 805e | bramdebevere.github | BramDeBevere@github | (oud tailnet) | niet gebruiken, zie decisions-log #10 |
+
+Wisselen (PowerShell op de pc): `tailscale switch <ID>`, daarna `tailscale status`. Bij het wisselen kan een melding "Failed to set the network category to private" verschijnen; die is onschuldig (gezien op 2026-12-07).
+
+Een nieuw profiel voor de GitHub-identiteit in het projecttailnet aanmaken: `tailscale login`, in de browser met GitHub inloggen, op de pagina "Select a tailnet" het tailnet `bram.de.bevere@gmail.com` kiezen en op Connect klikken. Wie die keuze mist, belandt in het oude tailnet `bramdebevere.github` (gebeurde tweemaal). Controle: `tailscale status` moet `edge01` en `game01` tonen. Staan er andere machines, dan is het oude tailnet actief en keer je terug met `tailscale switch 3eeb`. Deel de login-URL nooit.
+
+Resultaten (alle commando's in PowerShell op de pc):
+
+| Test | Profiel | Commando | Resultaat |
+|---|---|---|---|
+| VPN-02 | 2270 (GitHub) | `Find-NetRoute -RemoteIPAddress 100.68.78.106` | InterfaceAlias Tailscale, prefix 100.68.78.106/32 |
+| VPN-02 | 2270 (GitHub) | `Test-NetConnection 100.68.78.106 -Port 25565` | TcpTestSucceeded True |
+| VPN-02 | 2270 (GitHub) | `Test-NetConnection 100.68.78.106 -Port 22` | False (SSH blijft dicht voor deze groep) |
+| VPN-02 | 2270 (GitHub) | `Resolve-DnsName game.pixelpeak.test -DnsOnly -Type A` | 100.68.78.106 |
+| VPN-03 | 3eeb (Google) | `tailscale status` | enkel edge01, game01 niet zichtbaar |
+| VPN-03 | 3eeb (Google) | `Find-NetRoute -RemoteIPAddress 100.68.78.106` | Wi-Fi, prefix 0.0.0.0/0 (geen Tailscale-route) |
+| VPN-03 | 3eeb (Google) | `Test-NetConnection game.pixelpeak.test -Port 25565` | RemoteAddress 100.68.78.106, TcpTestSucceeded False |
+
+Opmerkingen:
+- `game.pixelpeak.test` heeft een eigen `address=`-regel in beide dnsmasq-configs en wijst dus naar game01 in plaats van naar edge01 (decisions-log #24).
+- `tailscale status` toont bij het Google-profiel een naamloze peer (offline, zonder IP). Gecontroleerd met `tailscale status --json`: lege hostnaam, geen IP, niet online, dus niet game01.
+- De pc bereikt het lab via een WireGuard-tunnel (adapter `wt0`, route 10.20.0.0/16, tunneladres 100.78.127.227). Dat adres is geen Tailscale-adres: `Find-NetRoute` naar 10.20.x.x toont dus `wt0`, niet `Tailscale`.
+- Laat de node `bramlaptop-1` staan: hij is nodig om VPN-02 te herhalen.

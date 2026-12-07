@@ -56,6 +56,8 @@ STAPPENPLAN.md en `docs/network/zones-access-matrix.md`).
   nooit een "controle" die je niet echt deed (gebeurde al eens per ongeluk — zie decisions-log).
 - **Controles zijn altijd exacte commando's.** Laat je de student iets controleren (tailnet, IP, status, uitvoer, instelling), geef dan het exacte commando, met machine (naam en IP) en prompt, plus wat de uitvoer moet tonen. Schrijf nooit enkel een zin als 'controleer dat...' zonder commando. Bestaat er geen commando (bv. een webconsole), geef dan de exacte URL en het klikpad en wat er te lezen valt. Nieuwe werkregels van de student worden meteen in deze sectie vastgelegd, zodat volgende chats ze kennen.
 - **Open technische keuzes (bv. image, versie, tool):** de student laat die aan de AI over. Kies dan de makkelijkste en veiligste optie die aan de opdracht voldoet, leg de keuze met korte reden vast in de decisions-log en meld ze in een zin. Dit geldt niet voor vragen die enkel de docent kan beslissen (de open vragen in STATUS.md), niet voor geheimen en niet voor het groepsblok 10.20.27.170 t.e.m. .179.
+- **PowerShell-scripts die bestanden aanpassen (leerpunt 2026-12-07):** gebruik nooit functienamen die samenvallen met ingebouwde aliassen of cmdlets (`rd`, `ls`, `cat`, `copy`, `del`, `rm`, `cp`, `mv`, `sort`, ...). Een alias wint van een functie: een eigen functie `Rd` voerde `Remove-Item` uit en maakte zo zeven bestanden leeg (hersteld met `git restore`). Gebruik eigen namen zoals `Lees` en `Vervang`. Een script berekent eerst alle nieuwe bestandsinhouden in variabelen, stopt met `throw` als een tekst niet gevonden wordt of een resultaat leeg is, en schrijft pas daarna alle bestanden weg. Een bestandsgrootte controleer je per bestand met `(Get-Item bestand).Length`; op een lijst van bestanden telt `.Length` het aantal bestanden.
+- **Tailscale-tests op de pc:** de pc heeft twee profielen in het projecttailnet (Google en GitHub) en een derde in het oude tailnet. Lees `docs/access/tailscale-policy.md`, sectie "Testprofielen op de beheerpc", voor je VPN-02 of VPN-03 test. Verwijder de testnode `bramlaptop-1` niet en deel nooit een login-URL.
 - **Antwoordstijl:** korte uitleg wat de uitvoer betekent, dan het volgende blok, afgesloten met "plak de
   uitvoer hier".
 - **Verzin niets.** Als iets niet in de repo staat en niet logisch af te leiden is uit wat er staat, markeer
@@ -102,7 +104,7 @@ STAPPENPLAN.md en `docs/network/zones-access-matrix.md`).
 5.1, Belgisch AZERTY, Chrome. SSH-sleutels: `C:\Users\Bramd\.ssh\id_ed25519` (voor de VM's, comment
 `bram@edge01-admin`, geen passphrase) en `C:\Users\Bramd\.ssh\id_ed25519_github` (voor GitHub, comment
 `bram-github`); `~/.ssh/config` heeft een `Host github.com`-blok dat naar die tweede sleutel wijst. De VM's
-zien SSH-verbindingen van de pc binnenkomen vanaf bron-IP **10.21.2.100** (gerouteerd, ander subnet).
+zien SSH-verbindingen van de pc binnenkomen vanaf bron-IP **10.21.2.100** (gerouteerd, ander subnet). De pc bereikt het lab via een WireGuard-tunnel (adapter `wt0`, route `10.20.0.0/16`); Tailscale draait daarnaast met twee profielen, zie `docs/access/tailscale-policy.md`.
 
 **Lab:** netwerk `10.20.0.0/16`, gateway/DNS `10.20.0.1`, zoekdomein `lan`. Groepsblok (enige toegestane
 VM-adressen): `10.20.27.170` t.e.m. `10.20.27.179`. Op de VM's geldt masker **/16**, niet /24.
@@ -119,7 +121,7 @@ via officiële apt-repo):
 |---|---:|---|---|---|
 | edge01 | 100 | 10.20.27.171/16 | 100.123.3.121 (tag:edge) | Traefik, interne DNS (dnsmasq), Tailscale-ingress |
 | media01 | 101 | 10.20.27.172/16 | 100.95.153.67 (tag:media) | Jellyfin, Authentik, PostgreSQL, adminapp, uitnodigingspagina |
-| game01 | 102 | 10.20.27.173/16 | 100.68.78.106 (tag:game) | Minecraft, wereldkaart |
+| game01 | 102 | 10.20.27.173/16 | 100.68.78.106 (tag:game) | Minecraft (draait sinds 2026-12-07, `game.pixelpeak.test`), wereldkaart (nog niet) |
 
 Volledige specs: zie `proxmox/vm-inventory.md`.
 

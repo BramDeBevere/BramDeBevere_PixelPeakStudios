@@ -41,4 +41,4 @@
 
 19 stromen, ruim boven het vereiste minimum van 12. De rijen met "n.v.t." bij test-ID worden gekoppeld zodra de testmatrix (`docs/testing/acceptance-tests.md`) volledig is opgesteld (stap 027 in STAPPENPLAN.md).
 
-Status van de technische afdwinging per rij: zie STATUS.md. Op dit moment is de backendisolatie van media01:8081 (WEB-02) nog niet correct werkend (blokkeert ook toegelaten verkeer vanaf edge01).
+Status van de technische afdwinging per rij: zie STATUS.md. De backendisolatie van media01:8081 (WEB-02) werkt sinds 2026-12-06 (zie decisions-log #20). De Minecraft-rijen (VPN-02, VPN-03 en het RCON-deel van MC-02) zijn getest op 2026-12-07; zie `docs/operations/installation-runbook.md` sectie 13 en `docs/access/tailscale-policy.md`.

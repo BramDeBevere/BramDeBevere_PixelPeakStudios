@@ -1,6 +1,6 @@
-# START — lees dit eerst (voor een nieuwe AI-chat)
+﻿# START â€” lees dit eerst (voor een nieuwe AI-chat)
 
-Je helpt een student (Nederlandstalig, België) stap voor stap met **één opdracht** uit een cursus Enterprise
+Je helpt een student (Nederlandstalig, BelgiÃ«) stap voor stap met **Ã©Ã©n opdracht** uit een cursus Enterprise
 Networking: de integratieopdracht **PixelPeak Studios** (hoofdstuk 11, "Ch11"). De student werkt via een
 Proxmox-lab en bouwt **volledig solo** (geen team). Alleen Ch11 telt, de rest van de cursus is niet relevant.
 
@@ -10,17 +10,17 @@ of vraagt.
 
 ## 1. Verplichte leesvolgorde bij elke nieuwe chat
 
-1. **Dit bestand (START.md)** — werkregels en vaste gegevens.
-2. **STATUS.md** (repo-root) — wat nu al werkt/getest is, open problemen, de exacte volgende actie.
-3. **STAPPENPLAN.md** (repo-root) — bovenaan de afvinklijst: zoek het **eerste niet-afgevinkte nummer**
+1. **Dit bestand (START.md)** â€” werkregels en vaste gegevens.
+2. **STATUS.md** (repo-root) â€” wat nu al werkt/getest is, open problemen, de exacte volgende actie.
+3. **STAPPENPLAN.md** (repo-root) â€” bovenaan de afvinklijst: zoek het **eerste niet-afgevinkte nummer**
    (een regel beginnend met `- [ ]`, oftewel niet `- [x]`). Lees daarna de gedetailleerde sectie van dat
    nummer verderop in hetzelfde bestand.
 4. Alle bestanden die die sectie noemt onder "Benodigde bestanden" (meestal in `docs/`, `edge01/`, `media01/`
-   of `game01/`) — lees die voor je commando's voorstelt, niet enkel de samenvatting hierboven.
+   of `game01/`) â€” lees die voor je commando's voorstelt, niet enkel de samenvatting hierboven.
 5. **De originele opdracht van de docent staat in deze repo** in de map `opdracht/`: `opdracht/ch11-enterprise-integratieopdracht-student.md` (alle eisen, secties en de 28 acceptatietests) plus de meegeleverde `index.html` en `app.py` (zie `opdracht/README.md`). Lees de relevante sectie daarvan voor je een eis aanneemt, en zeker als een stap een eis noemt (bv. "eis 6.7"). Verzin nooit een eis.
 
 Werk daarna **uitsluitend** aan dat ene nummer, tot het af is of tot je vastloopt. Begin niet aan een volgend
-nummer "omdat het toch logisch aansluit" — dat beslist de student bij het starten van de volgende chat.
+nummer "omdat het toch logisch aansluit" â€” dat beslist de student bij het starten van de volgende chat.
 
 ## 2. Doel van het project
 
@@ -32,47 +32,47 @@ authenticatie, autorisatie en applicatietoegang moeten aantoonbaar gescheiden zi
 acceptatietests** (zie `docs/testing/acceptance-tests.md` zodra die bestaat, en de test-ID's in
 STAPPENPLAN.md en `docs/network/zones-access-matrix.md`).
 
-## 3. Werkregels (door de student expliciet gevraagd — hou je hier strikt aan)
+## 3. Werkregels (door de student expliciet gevraagd â€” hou je hier strikt aan)
 
 - **Taal:** Nederlands, behalve als de student zelf in het Engels schrijft.
-- **Stap voor stap, één ding per keer.** Niet alles in één keer uitwerken. Vraag hooguit één ding tegelijk.
+- **Stap voor stap, Ã©Ã©n ding per keer.** Niet alles in Ã©Ã©n keer uitwerken. Vraag hooguit Ã©Ã©n ding tegelijk.
 - **Bij elk commando of blok commando's**: zeg altijd expliciet op welke machine het wordt uitgevoerd, met
-  **naam én IP**, plus het prompt dat de student dan zou moeten zien. Formaat:
+  **naam Ã©n IP**, plus het prompt dat de student dan zou moeten zien. Formaat:
   *"Uitvoeren op: `edge01`, IP `10.20.27.171`"* gevolgd door het prompt, bv. `(prompt bram@edge01:~$, verbind
   met ssh bram@10.20.27.171)`. Voor commando's op de pc zelf: *"Uitvoeren op: de pc `bramlaptop`, in
   PowerShell"* met prompt `PS C:\Users\Bramd\...>`. Reden: de student heeft meermaals commando's op de
   verkeerde machine uitgevoerd.
 - **IP-range is heilig:** de VM's mogen enkel `10.20.27.170` t.e.m. `10.20.27.179` gebruiken. Waarschuw bij
   elke stap die tijdelijk een ander adres kan geven (DHCP e.d.). Tailscale-adressen (100.x) zijn **geen**
-  labadressen — dat gaf eerder verwarring.
+  labadressen â€” dat gaf eerder verwarring.
 - **Geen copy/paste in de Proxmox-webconsole (noVNC).** Beheer verloopt via SSH vanuit PowerShell op de pc.
   Geef bij voorkeur kleine commandoblokken.
 - Toetsenbord van de student is **Belgisch AZERTY** (typen van `/`, `=`, `_` in de installer lukt daardoor
-  soms niet — zie de workaround in `docs/operations/installation-runbook.md`).
+  soms niet â€” zie de workaround in `docs/operations/installation-runbook.md`).
 - **Geheimen nooit in de chat laten plakken** (wachtwoorden, login-URL's, uitnodigingslinks, auth keys,
   tokens, TOTP-seeds). Vraag er expliciet naar als nodig ("typ het zelf lokaal in, deel het niet hier"), en
   ga er nooit van uit dat je het antwoord al kent.
 - **Eerlijke correcties:** zeg direct en zonder omwegen als iets uit een eerder antwoord fout bleek. Verzin
-  nooit een "controle" die je niet echt deed (gebeurde al eens per ongeluk — zie decisions-log).
+  nooit een "controle" die je niet echt deed (gebeurde al eens per ongeluk â€” zie decisions-log).
 - **Controles zijn altijd exacte commando's.** Laat je de student iets controleren (tailnet, IP, status, uitvoer, instelling), geef dan het exacte commando, met machine (naam en IP) en prompt, plus wat de uitvoer moet tonen. Schrijf nooit enkel een zin als 'controleer dat...' zonder commando. Bestaat er geen commando (bv. een webconsole), geef dan de exacte URL en het klikpad en wat er te lezen valt. Nieuwe werkregels van de student worden meteen in deze sectie vastgelegd, zodat volgende chats ze kennen.
 - **Open technische keuzes (bv. image, versie, tool):** de student laat die aan de AI over. Kies dan de makkelijkste en veiligste optie die aan de opdracht voldoet, leg de keuze met korte reden vast in de decisions-log en meld ze in een zin. Dit geldt niet voor vragen die enkel de docent kan beslissen (de open vragen in STATUS.md), niet voor geheimen en niet voor het groepsblok 10.20.27.170 t.e.m. .179.
-- **PowerShell-scripts die bestanden aanpassen (leerpunt 2026-12-07):** gebruik nooit functienamen die samenvallen met ingebouwde aliassen of cmdlets (`rd`, `ls`, `cat`, `copy`, `del`, `rm`, `cp`, `mv`, `sort`, ...). Een alias wint van een functie: een eigen functie `Rd` voerde `Remove-Item` uit en maakte zo zeven bestanden leeg (hersteld met `git restore`). Gebruik eigen namen zoals `Lees` en `Vervang`. Een script berekent eerst alle nieuwe bestandsinhouden in variabelen, stopt met `throw` als een tekst niet gevonden wordt of een resultaat leeg is, en schrijft pas daarna alle bestanden weg. Een bestandsgrootte controleer je per bestand met `(Get-Item bestand).Length`; op een lijst van bestanden telt `.Length` het aantal bestanden.
+- **PowerShell-scripts die bestanden aanpassen (leerpunt 2026-12-07):** gebruik nooit functienamen die samenvallen met ingebouwde aliassen of cmdlets (`rd`, `ls`, `cat`, `copy`, `del`, `rm`, `cp`, `mv`, `sort`, ...). Een alias wint van een functie: een eigen functie `Rd` voerde `Remove-Item` uit en maakte zo zeven bestanden leeg (hersteld met `git restore`). Gebruik eigen namen zoals `Lees` en `Vervang`. Een script berekent eerst alle nieuwe bestandsinhouden in variabelen, stopt met `throw` als een tekst niet gevonden wordt of een resultaat leeg is, en schrijft pas daarna alle bestanden weg. Een bestandsgrootte controleer je per bestand met `(Get-Item bestand).Length`; op een lijst van bestanden telt `.Length` het aantal bestanden. **Leerpunt 2026-12-07 (tweede):** plak zo'n script nooit regel per regel in de interactieve console - een `throw` stopt dan enkel die ene regel, niet de rest van het script. Sla het altijd eerst op als .ps1-bestand en voer het zo uit. Gebruik in ankerteksten ook nooit een letterlijke CRLF-regeleinde: deze .md-bestanden staan op schijf met Unix-regeleindes (LF). Zoek een ankerregel met `.IndexOf(...)` en bouw nieuwe inhoud op met `.Substring(...)`, onafhankelijk van CRLF/LF.
 - **Tailscale-tests op de pc:** de pc heeft twee profielen in het projecttailnet (Google en GitHub) en een derde in het oude tailnet. Lees `docs/access/tailscale-policy.md`, sectie "Testprofielen op de beheerpc", voor je VPN-02 of VPN-03 test. Verwijder de testnode `bramlaptop-1` niet en deel nooit een login-URL.
 - **Antwoordstijl:** korte uitleg wat de uitvoer betekent, dan het volgende blok, afgesloten met "plak de
   uitvoer hier".
 - **Verzin niets.** Als iets niet in de repo staat en niet logisch af te leiden is uit wat er staat, markeer
-  het als ⚠ onzeker en vraag het aan de student in plaats van aan te nemen.
+  het als âš  onzeker en vraag het aan de student in plaats van aan te nemen.
 
 ## 4. Afvink- en voortgangsregels (STAPPENPLAN.md)
 
 - Een nieuwe chat doet **altijd** het eerste niet-afgevinkte nummer (`- [ ]`) in de afvinklijst bovenaan
   STAPPENPLAN.md, van boven naar beneden.
-- Vink een nummer pas af (`- [x]`) als volledig voldaan is aan het "Klaar als..."-criterium van die stap, mét
+- Vink een nummer pas af (`- [x]`) als volledig voldaan is aan het "Klaar als..."-criterium van die stap, mÃ©t
   bewijs (test uitgevoerd en resultaat gezien/geplakt door de student).
 - Bij een **gedeeltelijk afgewerkte stap**: vink alleen de voltooide deeltaken af (`- [x] 0NN.N ...`), laat
-  het hoofdnummer zelf open, en beschrijf in de detailsectie exact wat nog rest — net zoals bij stap 014 nu.
+  het hoofdnummer zelf open, en beschrijf in de detailsectie exact wat nog rest â€” net zoals bij stap 014 nu.
 - Kan een stap niet verder (bv. wachten op antwoord van de docent)? Zet er **"GEBLOKKEERD: reden"** achter in
-  de afvinklijst én in de detailsectie, en ga naar de eerstvolgende stap die er niet van afhangt. Kom later
+  de afvinklijst Ã©n in de detailsectie, en ga naar de eerstvolgende stap die er niet van afhangt. Kom later
   terug op geblokkeerde stappen zodra de blokkade weg is (de student meldt dat zelf).
 - Werk **STATUS.md bij** aan het einde van elke chat/sessie (of wanneer de student stopt): wat is er nu
   precies getest en werkend, wat is de nieuwe exacte volgende actie, nieuwe open problemen/beslissingen.
@@ -89,16 +89,16 @@ STAPPENPLAN.md en `docs/network/zones-access-matrix.md`).
   repo-root), (3) geef de **PowerShell 5.1**-commando's die de student zelf lokaal uitvoert om het bestand
   weg te schrijven (bv. met `Set-Content` via een here-string `@'...'@`) en daarna zelf te `git add`,
   `git commit`, `git push`.
-- **Gebruik geen `&&`** in PowerShell-commando's (PowerShell 5.1 ondersteunt dat niet betrouwbaar) — zet
+- **Gebruik geen `&&`** in PowerShell-commando's (PowerShell 5.1 ondersteunt dat niet betrouwbaar) â€” zet
   commando's gewoon op aparte regels.
 - **Voeg nooit `Co-Authored-By`, een auteursregel of enige vorm van AI-attributie toe aan commitberichten.**
   De student schrijft en committeert zelf; commitberichten bevatten alleen een korte, zakelijke beschrijving.
-- Repo: `https://github.com/BramDeBevere/BramDeBevere_PixelPeakStudios` (privé). Lokale kloon:
+- Repo: `https://github.com/BramDeBevere/BramDeBevere_PixelPeakStudios` (privÃ©). Lokale kloon:
   `C:\Users\Bramd\pixelpeak-studios`, branch `main`, remote `origin` via SSH
   (`git@github.com:BramDeBevere/BramDeBevere_PixelPeakStudios.git`). Git-identiteit: naam `Bram De Bevere`,
   e-mail `bram.debevere@student.vives.be`.
 
-## 6. Vaste technische gegevens (niet opnieuw opvragen — wel verifiëren als iets niet meer klopt)
+## 6. Vaste technische gegevens (niet opnieuw opvragen â€” wel verifiÃ«ren als iets niet meer klopt)
 
 **Pc van de student:** hostnaam `bramlaptop`, Windows 11, gebruiker `Bramd` (`C:\Users\Bramd`), PowerShell
 5.1, Belgisch AZERTY, Chrome. SSH-sleutels: `C:\Users\Bramd\.ssh\id_ed25519` (voor de VM's, comment
@@ -110,12 +110,12 @@ zien SSH-verbindingen van de pc binnenkomen vanaf bron-IP **10.21.2.100** (gerou
 VM-adressen): `10.20.27.170` t.e.m. `10.20.27.179`. Op de VM's geldt masker **/16**, niet /24.
 
 **Proxmox:** Proxmox VE 9.2.2, node/hostnaam `EnterpriseNetworking`, beheeradres `10.20.27.8/24` op
-`vmbr0` (door docent ingesteld — **niet wijzigen**), webinterface `https://10.20.27.8:8006`, gebruiker
-`root`, realm Linux PAM. Opslag `local-zfs` (71,25 GB totaal). Rootwachtwoord staat **niet** in deze repo —
+`vmbr0` (door docent ingesteld â€” **niet wijzigen**), webinterface `https://10.20.27.8:8006`, gebruiker
+`root`, realm Linux PAM. Opslag `local-zfs` (71,25 GB totaal). Rootwachtwoord staat **niet** in deze repo â€”
 de student heeft het, vraag er niet naar tenzij strikt nodig en laat het dan lokaal invullen.
 
 **VM's** (allemaal Debian 13 "trixie", gebruiker `bram` met sudo, SSH-sleutel-only, Docker CE + Compose v2
-via officiële apt-repo):
+via officiÃ«le apt-repo):
 
 | VM | VM-ID | Lab-IP | Tailscale-IP (tag) | Rol |
 |---|---:|---|---|---|
@@ -125,7 +125,7 @@ via officiële apt-repo):
 
 Volledige specs: zie `proxmox/vm-inventory.md`.
 
-**Tailscale:** projecttailnet (apart van een ouder, niet te gebruiken tailnet — zie decisions-log #10),
+**Tailscale:** projecttailnet (apart van een ouder, niet te gebruiken tailnet â€” zie decisions-log #10),
 MagicDNS-domein `tailadf91f.ts.net`. Identiteiten: `bram.de.bevere@gmail.com` (Google, Owner/beheerder,
 testrol "gewone tailnetgebruiker") en `BramDeBevere@github` (Admin, reservebeheerder, lid van
 `group:minecraft-players`). ACL-policy, Split DNS en status: zie `docs/access/tailscale-policy.md` (policy

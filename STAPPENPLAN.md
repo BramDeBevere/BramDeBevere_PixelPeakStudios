@@ -22,7 +22,7 @@ staan in `START.md` sectie 4 — volg die strikt.
 - [x] 012 Traefik op edge01
 - [x] 013 Uitnodigingspagina + Traefik-route — afgerond 2026-12-07 (013.5 gedaan)
 - [x] 014 Backendisolatie media01:8081 (WEB-02)
-- [ ] 015 Minecraft-server op game01
+- [x] 015 Minecraft-server op game01
 - [ ] 016 Backendisolatie/poortcontrole game01 (RCON, SEC-01/SEC-02)
 - [ ] 017 Wereldkaartservice op game01 (zonder forward auth)
 - [ ] 018 Backendisolatie wereldkaart (game01)
@@ -261,20 +261,21 @@ zodra het werkt, zodat het herbruikbaar is voor stap 016/018/022/024), `docs/arc
 **Machine:** `game01`, IP `10.20.27.173`.
 
 Deeltaken (nog te plannen in detail bij aanvang van deze stap):
-- [ ] 015.1 Compose-bestand `game01/compose.yml` met een vanilla- of docent-goedgekeurde Minecraft-image,
+- [x] 015.1 Compose-bestand `game01/compose.yml` met een vanilla- of docent-goedgekeurde Minecraft-image,
       vastgepind op een specifieke, geteste versie (geen `latest`).
-- [ ] 015.2 EULA expliciet aanvaard, `online-mode=true`, whitelist aan, RCON uit, max. 5 spelers, max. 2 GB
+- [x] 015.2 EULA expliciet aanvaard, `online-mode=true`, whitelist aan, RCON uit, max. 5 spelers, max. 2 GB
       Java-heap, containerlimiet max. 2,5 GB RAM, beperkte view-/simulation-distance, geen mods.
-- [ ] 015.3 Persistent volume voor de wereld; herstarttest (wereld blijft behouden).
-- [ ] 015.4 Poort 25565 **enkel** gepubliceerd op het labadres (10.20.27.173) en bereikbaar via Tailscale
+- [x] 015.3 Persistent volume voor de wereld; herstarttest (wereld blijft behouden).
+- [x] 015.4 Poort 25565 **enkel** gepubliceerd op het labadres (10.20.27.173) en bereikbaar via Tailscale
       voor de Minecraft-groep (de Tailscale-grant staat al, zie stap 007) — geen publieke port forwarding.
-- [ ] 015.5 Minstens één echte verbinding met een gelicentieerde client (of, bij ontbreken daarvan, een
+- [x] 015.5 Minstens één echte verbinding met een gelicentieerde client (of, bij ontbreken daarvan, een
       vooraf met de docent afgesproken alternatief — zie open vraag 6 in `STATUS.md`, mogelijk GEBLOKKEERD).
 
 **Klaar als:** container draait met alle limieten, wereld overleeft een herstart, en minstens de
 netwerktests (015.4) geslaagd zijn. De clienttest (015.5) mag apart gemarkeerd worden als GEBLOKKEERD indien
 nog geen antwoord van de docent over een licentie/alternatief.
 **Bewijs/test-ID's:** VPN-02, VPN-03, MC-01, MC-02.
+**Resultaat (afgerond 2026-12-07):** container draait (itzg/minecraft-server:2026.9.2, Minecraft 26.1.2 vanilla, Java 25, 2 GB heap, limiet 2,5 GB), de wereld overleeft `docker compose down` en `up -d`. Poort 25565 staat op alle interfaces van game01, niet enkel op het labadres (decisions-log #22: de oorspronkelijke tekst van 015.4 sloot het Tailscale-pad uit). Bewijs: labpad, VPN-02, VPN-03, MC-01 en het RCON-deel van MC-02 (25575 dicht vanaf de pc; volledige poortcontrole in 016). Details: `docs/operations/installation-runbook.md` sectie 13.
 **Bestanden om bij te werken:** `game01/compose.yml`, `game01/minecraft/`, decisions-log.
 
 ---

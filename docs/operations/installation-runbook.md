@@ -76,3 +76,26 @@ Bewijs (2026-12-06, na herstart van media01):
 | Positief (edge01 mag) | edge01, 10.20.27.171 | `curl -sI --max-time 3 http://10.20.27.172:8081/ \| head -1` | `HTTP/1.1 200 OK` |
 | Negatief (WEB-02) | pc bramlaptop, 10.21.2.100 | `curl.exe -sI --max-time 3 http://10.20.27.172:8081/` | geen antwoord, exitcode 28 |
 | WEB-01 via DNS + Traefik | pc bramlaptop, 10.21.2.100 | `curl.exe -sI --max-time 5 http://join.pixelpeak.test/` | `HTTP/1.1 200 OK` |
+
+## 13. Minecraft-server op game01 (stap 015)
+
+Machine: `game01`, 10.20.27.173. Bestanden: `game01/compose.yml` (in Git) en `.env` met `MC_WHITELIST` op game01 (niet in Git, voorbeeld in `.env.example`).
+
+Starten: op game01 `cd ~/game01 && sudo docker compose up -d`. Gebruik nooit `docker compose down -v`: dat verwijdert het volume `game01_mc-data` en dus de wereld. Keuzes: decisions-log #21 t.e.m. #24.
+
+Bewijs (2026-12-07):
+
+| Test | Uitvoering | Resultaat |
+|---|---|---|
+| Limieten en instellingen | `docker exec minecraft grep ... /data/server.properties` | online-mode=true, white-list=true, enforce-whitelist=true, max-players=5, view-distance=6, simulation-distance=6, enable-rcon=false, server-port=25565 |
+| Wereld overleeft herstart | testbestand in /data/world, daarna `docker compose down` en `up -d` | bestand bleef bestaan, log toont `Preparing level "world"` zonder `No existing world data` |
+| Labpad | edge01: `timeout 3 bash -c '</dev/tcp/10.20.27.173/25565' && echo OPEN`; pc via tunnel `wt0`: `Test-NetConnection 10.20.27.173 -Port 25565` | OPEN, TcpTestSucceeded True |
+| VPN-02 | pc, profiel BramDeBevere@github (node bramlaptop-1) | route Tailscale (100.68.78.106/32), 25565 True, 22 False, game.pixelpeak.test geeft 100.68.78.106 |
+| VPN-03 | pc, Google-profiel (node bramlaptop) | game01 niet in `tailscale status`, route Wi-Fi 0.0.0.0/0, 25565 False |
+| MC-01 | gelicentieerde client 26.1.2, spelersnaam Bram383383, adres game.pixelpeak.test | serverlog: `logged in`, `joined the game`, `left the game` |
+| MC-02 (RCON-deel) | pc, profiel BramDeBevere@github: `Test-NetConnection 100.68.78.106 -Port 25575` | False (volledige poortcontrole in stap 016) |
+
+Opmerkingen:
+- De serverlog toont als bronadres van de speler `172.18.0.1` (de Docker-bridge), omdat Docker NAT toepast. Het echte clientpad blijkt daarom uit de clientkant (route en DNS hierboven), niet uit de serverlog.
+- Testdevices: `bramlaptop` (Google-identiteit) en `bramlaptop-1` (GitHub-identiteit) zijn twee Tailscale-nodes van dezelfde fysieke pc in hetzelfde tailnet. De pc heeft daarnaast de WireGuard-tunnel `wt0` voor het labsubnet 10.20.0.0/16.
+- Bij de eerste joinpoging (11:22:40) stopte de client voor het inloggen, de tweede (11:23:59) slaagde.

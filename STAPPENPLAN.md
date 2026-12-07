@@ -20,7 +20,7 @@ staan in `START.md` sectie 4 — volg die strikt.
 - [x] 010 Zones en toegangsregelmatrix
 - [x] 011 Split DNS op edge01
 - [x] 012 Traefik op edge01
-- [ ] 013 Uitnodigingspagina + Traefik-route — gedeeltelijk (013.5 nog open)
+- [x] 013 Uitnodigingspagina + Traefik-route — afgerond 2026-12-07 (013.5 gedaan)
 - [x] 014 Backendisolatie media01:8081 (WEB-02)
 - [ ] 015 Minecraft-server op game01
 - [ ] 016 Backendisolatie/poortcontrole game01 (RCON, SEC-01/SEC-02)
@@ -177,7 +177,7 @@ dashboard uit) en dynamic config (routers/services) in aparte bestanden. Docker-
 (API-versiefout, niet nodig — zie decisions-log #18). Draait, bindt op poort 80/443 op alle interfaces,
 geeft correcte 404 bij een onbekende host.
 **Bewijs:** `edge01/compose.yml`, `edge01/traefik/traefik.yml`.
-**Openstaand (niet blokkerend voor dit nummer, wel voor 013/027):** `docs/access/reverse-proxy.md` bestaat
+**Opgelost in stap 013.5 (2026-12-07), onderstaande tekst is historisch:** `docs/access/reverse-proxy.md` bestaat
 nog niet als narratief document — maak dat aan zodra er meerdere routes zijn (zie stap 013.5).
 
 ---
@@ -198,11 +198,11 @@ test WEB-01), met een narratief document voor de reverse-proxy-opzet.
 - [x] 013.3 Eerste end-to-end test (Host-header curl op edge01): `200 OK`. **Let op: deze test dateert van
       vóór stap 014 (de firewallregel). Moet opnieuw bevestigd worden.**
 - [x] 013.4 Herbevestigd op 2026-12-06: vanaf de pc bramlaptop (tailnetclient, Split DNS) gaf curl.exe -sI http://join.pixelpeak.test/ een 200 OK via Traefik. Test WEB-01 geslaagd, bewijs in docs/operations/installation-runbook.md sectie 12.
-- [ ] 013.5 `docs/access/reverse-proxy.md` aanmaken: overzicht van alle Traefik-routes (nu alleen join, later
+- [x] 013.5 `docs/access/reverse-proxy.md` aanmaken: overzicht van alle Traefik-routes (nu alleen join, later
       ook jellyfin/admin/map), static vs dynamic config, en de ontwerpkeuze uit decisions-log #17 (0.0.0.0,
       geen aparte entrypoints).
 
-**Klaar als:** 013.4 en 013.5 beide afgerond zijn.
+**Klaar als:** 013.4 en 013.5 beide afgerond zijn. (Afgerond 2026-12-07, commit 0f5fb7b.)
 **Bewijs/test-ID's:** WEB-01.
 **Bestanden om bij te werken:** `docs/access/reverse-proxy.md` (nieuw), `docs/testing/acceptance-tests.md`
 (zodra die bestaat, stap 027).

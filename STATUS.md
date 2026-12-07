@@ -1,6 +1,6 @@
 # STATUS
 
-Laatst bijgewerkt: 2026-12-06, door AI-chat die stap 011.4 (DNS-01) en stap 014 (backendisolatie, WEB-02) afrondde.
+Laatst bijgewerkt: 2026-12-07, door AI-chat die stap 013 (013.5, reverse-proxy.md) afrondde. Eerder, 2026-12-06: stap 011.4 en stap 014.
 Dit bestand is de actuele waarheid. Bij twijfel: dit bestand en de rest van de repo kloppen, niet een aanname.
 
 ## Wat werkt en getest is
@@ -11,12 +11,13 @@ Dit bestand is de actuele waarheid. Bij twijfel: dit bestand en de rest van de r
 - **Tailscale**: alle drie VM's in het projecttailnet, juiste tags bevestigd (`tag:edge`/`tag:media`/`tag:game`), poortinventarissen voor/na gemaakt. ACL-policy met groepen/grants/tests **opgeslagen en de tests slagen** (bevestigd door student in Tailscale-console, 2026-12-04). Beide identiteiten (Google + GitHub) goedgekeurd als gebruiker.
 - **Split DNS**: dnsmasq-lab + dnsmasq-ts op edge01 draaien, Tailscale Split DNS voor `pixelpeak.test` → `100.123.3.121` geconfigureerd. Getest met `dig`, ook getest vanaf een echte, losse tailnetclient (pc `bramlaptop`, Google-identiteit, 2026-12-06): DNS-01 geslaagd. Het lab-pad (10.20.27.171) is alleen vanaf edge01 zelf getest.
 - **Traefik**: draait op edge01 (static + dynamic config gescheiden, file-provider, dashboard uit). Eén route werkend: `join.pixelpeak.test` → `http://10.20.27.172:8081` (join-page op media01), getest met Host-header curl: **200 OK**. Herbevestigd op 2026-12-06 (WEB-01): vanaf de pc bramlaptop, via echte DNS-lookup en Traefik, 200 OK.
+- **Reverse-proxydocument**: `docs/access/reverse-proxy.md` bestaat (commit 0f5fb7b, 2026-12-07). De live config op edge01 is gecontroleerd en identiek aan `edge01/traefik/` in de repo. Nog niet gedaan in Traefik (staat eerlijk in sectie 6 van dat document): security headers, TLS op websecure, forward auth.
 - **Uitnodigingspagina**: gebouwd op media01 (nginx-container, aangepaste versie van de meegeleverde `index.html`, met deelnamevoorwaarden + duidelijke CTA toegevoegd). Inhoud voldoet aan eis 6.7 (geen formulierbackend/wachtwoorden/tokens/persoonsgegevens/database).
 - **Backendisolatie media01:8081 (WEB-02)**: opgelost en getest op 2026-12-06, ook na herstart van media01. Alleen edge01 (10.20.27.171) bereikt poort 8081 (200 OK), de pc krijgt een timeout. Recept en bewijs: `docs/operations/installation-runbook.md` sectie 12, oorzaak in decisions-log #20.
 
 ## Open problemen (belangrijkste eerst)
 
-1. **docs/access/reverse-proxy.md bestaat nog niet** (wel de echte Traefik-config in `edge01/traefik/`, maar geen narratief document met routes-overzicht en ontwerpkeuzes zoals de repo-structuur vraagt).
+1. **docs/network/zones-access-matrix.md (regel 44) is verouderd:** de tekst zegt dat WEB-02 nog niet correct werkt, terwijl het sinds 2026-12-06 opgelost en bewezen is (decisions-log #20). Corrigeren, uiterlijk voor stap 027.
 2. **Openstaande vragen aan de docent** (nog niet gesteld/beantwoord — zie hieronder). Tot een antwoord binnen is, werkt het project verder op basis van gedocumenteerde aannames.
 
 ## Openstaande vragen aan de docent (nog niet gesteld)
@@ -39,4 +40,4 @@ Dit bestand is de actuele waarheid. Bij twijfel: dit bestand en de rest van de r
 
 ## Exacte volgende actie
 
-Stap 013.5: `docs/access/reverse-proxy.md` aanmaken (overzicht van alle Traefik-routes, static vs dynamic config, ontwerpkeuze #17 en #18). Lees daarvoor `edge01/traefik/traefik.yml`, `edge01/traefik/dynamic.yml` en decisions-log #17/#18. Dat sluit stap 013 af; daarna is stap 015 (Minecraft-server op game01) het volgende nummer.
+Stap 015 (Minecraft-server op game01), te beginnen bij 015.1 (`game01/compose.yml`). Lees daarvoor het decisions-log en `docs/access/tailscale-policy.md`. De Minecraft-image en -versie zijn nog niet gekozen (zie "Nog te beslissen" in het decisions-log): dat is de eerste keuze in 015.1. Stap 013 is afgerond.

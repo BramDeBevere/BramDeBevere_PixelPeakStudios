@@ -38,14 +38,17 @@ Static config in het kort:
 
 ## 3. Routes
 
-### Actief (bevestigd op 2026-12-07)
+### Actief (bevestigd op 2026-12-08)
 
 | Router | Regel | Entrypoint | Service (backend) | Beveiliging | Test |
 |---|---|---|---|---|---|
 | `join` | `Host(join.pixelpeak.test)` | `web` | `join-svc` -> `http://10.20.27.172:8081` (media01) | geen login (publieke uitnodigingspagina) | WEB-01, WEB-02 |
+| `map` | `Host(map.pixelpeak.test)` | `web` | `map-svc` -> `http://10.20.27.173:8082` (game01) | nog geen login (forward auth volgt in stap 025) | voorbereidend op MAP-01/MAP-02/MAP-03 |
 
 De backendpoort 8081 op media01 is enkel bereikbaar vanaf edge01 (DOCKER-USER-regels, recept in
 `docs/operations/installation-runbook.md` sectie 12, oorzaak en fix in decisions-log #19 en #20).
+De backendpoort 8082 op game01 (wereldkaart) is momenteel enkel gebonden op het labadres van game01, maar nog
+niet beperkt tot enkel edge01 als bron - die backendisolatie is stap 018.
 
 ### Gepland (nog niet gebouwd)
 
@@ -54,7 +57,6 @@ De backendpoort 8081 op media01 is enkel bereikbaar vanaf edge01 (DOCKER-USER-re
 | `jellyfin.pixelpeak.test` | Jellyfin op media01 | 022/023 | Traefik + Authentik OIDC |
 | `auth.pixelpeak.test` | Authentik op media01 | 019 | login- en enrollmentflows, beheer enkel IT |
 | `admin.pixelpeak.test` | Adminapp op media01 | 024 | forward auth + `pp-it-admins` + TOTP |
-| `map.pixelpeak.test` | Wereldkaart op game01 | 017/025 | forward auth + `pp-map-viewers` |
 
 Dit overzicht moet bij elke nieuwe route in dezelfde stap worden bijgewerkt.
 

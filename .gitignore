@@ -22,3 +22,7 @@ logs/
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Stap 017: lokale venv en tijdelijke wereldkopie, niet in git
+game01/world-map/venv/
+game01/world-map/region-snapshot/

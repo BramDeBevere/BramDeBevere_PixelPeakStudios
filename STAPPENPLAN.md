@@ -24,7 +24,7 @@ staan in `START.md` sectie 4 — volg die strikt.
 - [x] 014 Backendisolatie media01:8081 (WEB-02)
 - [x] 015 Minecraft-server op game01
 - [x] 016 Backendisolatie/poortcontrole game01 (RCON, SEC-01/SEC-02) - afgerond 2026-12-07
-- [ ] 017 Wereldkaartservice op game01 (zonder forward auth)
+- [x] 017 Wereldkaartservice op game01 (zonder forward auth) - afgerond 2026-12-08
 - [ ] 018 Backendisolatie wereldkaart (game01)
 - [ ] 019 Authentik + PostgreSQL installeren op media01
 - [ ] 020 Authentik: groepen, testidentiteiten, enrollmentflow
@@ -302,24 +302,29 @@ verduidelijking 25565), `docs/operations/installation-runbook.md` (sectie 14), `
 
 ---
 
-## 017 — Wereldkaartservice op game01 (zonder forward auth)
+## 017 — Wereldkaartservice op game01 (zonder forward auth) (afgerond 2026-12-08)
 
 **Doel:** een kleine webservice op game01 die een gegenereerde kaart/momentopname van de Minecraft-wereld
 toont (eis 6.10), eerst technisch werkend, forward auth volgt in stap 025.
 **Voorwaarden:** 015 (er moet een wereld zijn om een kaart van te maken).
 **Machine:** `game01`, IP `10.20.27.173`; route op `edge01`, IP `10.20.27.171`.
 
-- [ ] 017.1 Kaart-/momentopnamemethode kiezen en motiveren (statische generatie van één beperkte zone, géén
-      live rendering) — leg de keuze vast in decisions-log.
-- [ ] 017.2 Lichte webcontainer die de kaart toont, max. 256 MB RAM voor de webcontainer; als een renderer
-      gebruikt wordt: max. 1 vCPU + 1 GB RAM, en niet actief tijdens de performancetest/verdediging (een
-      zwaardere renderer vereist voorafgaande goedkeuring van de docent — zie open vraag 7).
-- [ ] 017.3 Max. 1 GB opslag voor de kaartdata.
-- [ ] 017.4 Traefik dynamic route toevoegen: `Host(\`map.pixelpeak.test\`)` → kaartbackend op game01 (nog
-      zonder forward auth — dat is stap 025).
+- [x] 017.1 Methode gekozen en vastgelegd (decisions-log #27): eigen, eenmalig Python-script
+      (`game01/world-map/generate_map.py`) leest de bestaande Anvil-regionbestanden rechtstreeks uit via de
+      ingebouwde WORLD_SURFACE-heightmap (negeert grotten, geen trage block-scan nodig) en genereert een
+      statische PNG van de effectief gegenereerde (verkende) zone. Geen serverplugin, geen continu
+      renderproces.
+- [x] 017.2 Webcontainer: nginx:1.27-alpine, mem_limit 256m, gebonden enkel op het labadres van game01
+      (10.20.27.173:8082). Geen renderer nodig (eenmalig script, geen continu proces, dus de 1 vCPU/1 GB-limiet
+      voor een renderer is hier niet van toepassing).
+- [x] 017.3 Opslag: de gegenereerde kaart (192x192 PNG) + index.html is 24 KB, ruim onder de limiet van 1 GB.
+- [x] 017.4 Traefik dynamic route toegevoegd: `Host(\`map.pixelpeak.test\`)` -> `http://10.20.27.173:8082`
+      (nog zonder forward auth, dat is stap 025). Regressietest join.pixelpeak.test blijft 200 OK.
 
+**Resultaat:** kaart zichtbaar via `map.pixelpeak.test` (200 OK, labpad-test vanaf edge01), binnen alle
+resourcelimieten uit eis 6.10. Methode, script en voorbeeldkaart: zie `game01/world-map/`.
 **Klaar als:** de kaart zichtbaar is via `map.pixelpeak.test` (nog zonder auth-check) en binnen de
-resourcelimieten blijft.
+resourcelimieten blijft. Behaald.
 **Bewijs/test-ID's:** voorbereidend op MAP-01/MAP-02/MAP-03.
 **Bestanden om bij te werken:** `game01/world-map/`, `game01/compose.yml`, `edge01/traefik/dynamic.yml`,
 `docs/access/reverse-proxy.md`.

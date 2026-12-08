@@ -28,5 +28,15 @@ services:
     volumes:
       - mc-data:/data
 
+  worldmap:
+    image: nginx:1.27-alpine
+    container_name: worldmap
+    restart: unless-stopped
+    mem_limit: 256m
+    ports:
+      - "10.20.27.173:8082:80"
+    volumes:
+      - ./world-map/public:/usr/share/nginx/html:ro
+
 volumes:
   mc-data:

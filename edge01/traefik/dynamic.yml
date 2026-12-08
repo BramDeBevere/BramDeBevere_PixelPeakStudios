@@ -5,9 +5,18 @@ http:
       entryPoints:
         - web
       service: join-svc
+    map:
+      rule: "Host(`map.pixelpeak.test`)"
+      entryPoints:
+        - web
+      service: map-svc
 
   services:
     join-svc:
       loadBalancer:
         servers:
           - url: "http://10.20.27.172:8081"
+    map-svc:
+      loadBalancer:
+        servers:
+          - url: "http://10.20.27.173:8082"

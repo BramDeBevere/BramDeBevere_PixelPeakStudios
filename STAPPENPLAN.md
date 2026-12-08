@@ -1,18 +1,18 @@
-﻿# STAPPENPLAN â€” PixelPeak Studios (Ch11)
+# STAPPENPLAN — PixelPeak Studios (Ch11)
 
 Lees eerst `START.md` en `STATUS.md`. Dit bestand is het volledige stappenplan van begin tot en met de
-verdediging, opgedeeld in stappen die elk in ongeveer Ã©Ã©n chat passen. De regels voor afvinken en blokkeren
-staan in `START.md` sectie 4 â€” volg die strikt.
+verdediging, opgedeeld in stappen die elk in ongeveer één chat passen. De regels voor afvinken en blokkeren
+staan in `START.md` sectie 4 — volg die strikt.
 
 ---
 
-## Afvinklijst (uitvoeringsvolgorde â€” altijd het eerste niet-afgevinkte nummer doen)
+## Afvinklijst (uitvoeringsvolgorde — altijd het eerste niet-afgevinkte nummer doen)
 
-- [x] 001 Scope en toestemming â€” GEBLOKKEERD (deels): 001.2 wacht op de docent, rest gedaan
+- [x] 001 Scope en toestemming — GEBLOKKEERD (deels): 001.2 wacht op de docent, rest gedaan
 - [x] 002 Proxmox-basis en IP-plan
-- [x] 003 edge01 â€” VM en baseline
-- [x] 004 media01 â€” VM en baseline
-- [x] 005 game01 â€” VM en baseline
+- [x] 003 edge01 — VM en baseline
+- [x] 004 media01 — VM en baseline
+- [x] 005 game01 — VM en baseline
 - [x] 006 Tailscale installeren op alle drie VM's
 - [x] 007 Tailscale ACL-policy, groepen en tests
 - [x] 008 Git-repository opzetten
@@ -20,17 +20,17 @@ staan in `START.md` sectie 4 â€” volg die strikt.
 - [x] 010 Zones en toegangsregelmatrix
 - [x] 011 Split DNS op edge01
 - [x] 012 Traefik op edge01
-- [x] 013 Uitnodigingspagina + Traefik-route â€” afgerond 2026-12-07 (013.5 gedaan)
+- [x] 013 Uitnodigingspagina + Traefik-route — afgerond 2026-12-07 (013.5 gedaan)
 - [x] 014 Backendisolatie media01:8081 (WEB-02)
 - [x] 015 Minecraft-server op game01
-- [x] 016 Backendisolatie/poortcontrole game01 (RCON, SEC-01/SEC-02) — afgerond 2026-12-07
+- [x] 016 Backendisolatie/poortcontrole game01 (RCON, SEC-01/SEC-02) - afgerond 2026-12-07
 - [ ] 017 Wereldkaartservice op game01 (zonder forward auth)
 - [ ] 018 Backendisolatie wereldkaart (game01)
 - [ ] 019 Authentik + PostgreSQL installeren op media01
 - [ ] 020 Authentik: groepen, testidentiteiten, enrollmentflow
 - [ ] 021 Authentik: lifecycle en audit documenteren
 - [ ] 022 Jellyfin op media01 (zonder OIDC)
-- [ ] 023 Jellyfin OIDC-koppeling met Authentik â€” GEBLOKKEERD: pluginversie moet docent bevestigen (zie 001.2)
+- [ ] 023 Jellyfin OIDC-koppeling met Authentik — GEBLOKKEERD: pluginversie moet docent bevestigen (zie 001.2)
 - [ ] 024 Adminapp + forward auth + TOTP
 - [ ] 025 Wereldkaart + forward auth + groep
 - [ ] 026 Fail-closed gedrag testen (FAIL-01)
@@ -41,11 +41,11 @@ staan in `START.md` sectie 4 â€” volg die strikt.
 - [ ] 031 Procesdossier afwerken
 - [ ] 032 Bijdrage- en reflectienota
 - [ ] 033 Eindcheck en voorbereiding mondelinge verdediging
-- [ ] 034 (optioneel, bonus â€” pas hieraan beginnen als 001 t.e.m. 033 helemaal af zijn) Uitbreidingen sectie 13
+- [ ] 034 (optioneel, bonus — pas hieraan beginnen als 001 t.e.m. 033 helemaal af zijn) Uitbreidingen sectie 13
 
 ---
 
-## 001 â€” Scope en toestemming
+## 001 — Scope en toestemming
 
 **Doel:** vastleggen dat solo werken is toegestaan en met welke scope, plus de overige open vragen aan de
 docent stellen.
@@ -62,12 +62,12 @@ beantwoord) en waar relevant in decisions-log.
 **Bewijs/test-ID's:** geen (administratief).
 **Bestanden om bij te werken:** `STATUS.md`, `docs/architecture/decisions/decisions-log.md`.
 
-*Dit blokkeert geen van de volgende technische stappen â€” die zijn gebaseerd op gedocumenteerde, redelijke
+*Dit blokkeert geen van de volgende technische stappen — die zijn gebaseerd op gedocumenteerde, redelijke
 aannames. Ga gewoon door met 002 en verder.*
 
 ---
 
-## 002 â€” Proxmox-basis en IP-plan
+## 002 — Proxmox-basis en IP-plan
 
 **Status: afgerond en geverifieerd.** Gateway/DNS gevonden via Proxmox-shell, adresconflictcontrole
 uitgevoerd voor het hele groepsblok, IP-plan opgesteld, Debian-ISO gedownload en SHA-512-geverifieerd.
@@ -75,17 +75,17 @@ uitgevoerd voor het hele groepsblok, IP-plan opgesteld, Debian-ISO gedownload en
 
 ---
 
-## 003 â€” edge01: VM en baseline
+## 003 — edge01: VM en baseline
 
-**Status: afgerond en geverifieerd.** VM aangemaakt (ID 100), Debian 13 geÃ¯nstalleerd met vast adres
+**Status: afgerond en geverifieerd.** VM aangemaakt (ID 100), Debian 13 geïnstalleerd met vast adres
 10.20.27.171/16, sudo/updates/tijdzone/multi-user.target in orde, SSH-sleutel + hardening (negatieve test
-`Permission denied (publickey)` geslaagd), Docker CE + Compose via officiÃ«le repo, poortinventaris
+`Permission denied (publickey)` geslaagd), Docker CE + Compose via officiële repo, poortinventaris
 voor/na gemaakt (geen onverwachte nieuwe poorten).
 **Bewijs:** `docs/operations/installation-runbook.md`, `proxmox/vm-inventory.md`, test MGT-01 (SSH-deel).
 
 ---
 
-## 004 â€” media01: VM en baseline
+## 004 — media01: VM en baseline
 
 **Status: afgerond en geverifieerd.** Zelfde procedure als edge01, VM-ID 101, adres 10.20.27.172/16,
 `--no-install-recommends` gebruikt. Alles getest en in orde.
@@ -93,7 +93,7 @@ voor/na gemaakt (geen onverwachte nieuwe poorten).
 
 ---
 
-## 005 â€” game01: VM en baseline
+## 005 — game01: VM en baseline
 
 **Status: afgerond en geverifieerd.** VM-ID 102, adres 10.20.27.173/16, specs (2 cores, 3584 MB, 12 GB
 disk) bevestigd via de Proxmox-webinterface op 2026-12-04.
@@ -101,7 +101,7 @@ disk) bevestigd via de Proxmox-webinterface op 2026-12-04.
 
 ---
 
-## 006 â€” Tailscale installeren op alle drie VM's
+## 006 — Tailscale installeren op alle drie VM's
 
 **Status: afgerond en geverifieerd.** Tailscale 1.106.3 op alle drie, elk met een eigen tag (`tag:edge`,
 `tag:media`, `tag:game`), `--accept-dns=false`, geen subnetroutes/exit node/auth keys. Tags bevestigd via
@@ -111,7 +111,7 @@ verwachte Tailscale-eigen poorten nieuw).
 
 ---
 
-## 007 â€” Tailscale ACL-policy, groepen en tests
+## 007 — Tailscale ACL-policy, groepen en tests
 
 **Status: afgerond en geverifieerd.** Policy met tags/`group:minecraft-players`/grants/tests opgeslagen in
 de projectconsole; beide identiteiten (Google + GitHub) goedgekeurd; de ingebouwde positieve/negatieve
@@ -120,15 +120,15 @@ de projectconsole; beide identiteiten (Google + GitHub) goedgekeurd; de ingebouw
 
 ---
 
-## 008 â€” Git-repository opzetten
+## 008 — Git-repository opzetten
 
-**Status: afgerond en geverifieerd.** PrivÃ©-repo op GitHub, lokale kloon met SSH-remote, repo-structuur
+**Status: afgerond en geverifieerd.** Privé-repo op GitHub, lokale kloon met SSH-remote, repo-structuur
 volgens opdracht sectie 9 aangemaakt, `.gitignore`/`.env.example`/`README.md` gecommit en gepusht.
 **Bewijs:** eerste commit `Init repo: structuur, gitignore, env-example, README` op GitHub.
 
 ---
 
-## 009 â€” Basisdocumentatie committen
+## 009 — Basisdocumentatie committen
 
 **Status: afgerond en geverifieerd.** IP-plan, installatie-runbook, resourcebudget, VM-inventaris en
 beslissingenlogboek gecommit en gepusht.
@@ -136,7 +136,7 @@ beslissingenlogboek gecommit en gepusht.
 
 ---
 
-## 010 â€” Zones en toegangsregelmatrix
+## 010 — Zones en toegangsregelmatrix
 
 **Status: afgerond en geverifieerd.** Zeven zones (eis 6.3) gedefinieerd en gekoppeld aan de werkelijke
 machines/componenten; toegangsregelmatrix met 19 verkeersstromen (ruim boven het minimum van 12), elk met
@@ -147,7 +147,7 @@ latere stappen (014, 016, 018, 019). Dat is normaal en geen fout.
 
 ---
 
-## 011 â€” Split DNS op edge01
+## 011 — Split DNS op edge01
 
 **Doel:** `*.pixelpeak.test` correct laten resolven voor zowel lokale labclients als tailnetgebruikers (eis
 6.4, test DNS-01).
@@ -170,19 +170,19 @@ latere stappen (014, 016, 018, 019). Dat is normaal en geen fout.
 
 ---
 
-## 012 â€” Traefik op edge01
+## 012 — Traefik op edge01
 
 **Status: afgerond en geverifieerd.** Traefik v3.2 via Compose, static config (`entryPoints`, file-provider,
 dashboard uit) en dynamic config (routers/services) in aparte bestanden. Docker-provider uitgeschakeld
-(API-versiefout, niet nodig â€” zie decisions-log #18). Draait, bindt op poort 80/443 op alle interfaces,
+(API-versiefout, niet nodig — zie decisions-log #18). Draait, bindt op poort 80/443 op alle interfaces,
 geeft correcte 404 bij een onbekende host.
 **Bewijs:** `edge01/compose.yml`, `edge01/traefik/traefik.yml`.
 **Opgelost in stap 013.5 (2026-12-07), onderstaande tekst is historisch:** `docs/access/reverse-proxy.md` bestaat
-nog niet als narratief document â€” maak dat aan zodra er meerdere routes zijn (zie stap 013.5).
+nog niet als narratief document — maak dat aan zodra er meerdere routes zijn (zie stap 013.5).
 
 ---
 
-## 013 â€” Uitnodigingspagina (join-page) + Traefik-route
+## 013 — Uitnodigingspagina (join-page) + Traefik-route
 
 **Doel:** de publieke uitnodigingspagina bouwen (eis 6.7) en bereikbaar maken via Traefik (`join.pixelpeak.test`,
 test WEB-01), met een narratief document voor de reverse-proxy-opzet.
@@ -193,10 +193,10 @@ test WEB-01), met een narratief document voor de reverse-proxy-opzet.
 
 - [x] 013.1 Pagina gebouwd op media01 (nginx-container, inhoud gebaseerd op de meegeleverde `index.html` uit
       de opdrachtzip, aangevuld met deelnamevoorwaarden + verwijzing naar gedragsregels + duidelijke,
-      afgescheiden CTA voor wie al een uitnodiging heeft â€” voldoet aan alle punten van eis 6.7).
-- [x] 013.2 Traefik dynamic route toegevoegd: `Host(\`join.pixelpeak.test\`)` â†’ `http://10.20.27.172:8081`.
+      afgescheiden CTA voor wie al een uitnodiging heeft — voldoet aan alle punten van eis 6.7).
+- [x] 013.2 Traefik dynamic route toegevoegd: `Host(\`join.pixelpeak.test\`)` → `http://10.20.27.172:8081`.
 - [x] 013.3 Eerste end-to-end test (Host-header curl op edge01): `200 OK`. **Let op: deze test dateert van
-      vÃ³Ã³r stap 014 (de firewallregel). Moet opnieuw bevestigd worden.**
+      vóór stap 014 (de firewallregel). Moet opnieuw bevestigd worden.**
 - [x] 013.4 Herbevestigd op 2026-12-06: vanaf de pc bramlaptop (tailnetclient, Split DNS) gaf curl.exe -sI http://join.pixelpeak.test/ een 200 OK via Traefik. Test WEB-01 geslaagd, bewijs in docs/operations/installation-runbook.md sectie 12.
 - [x] 013.5 `docs/access/reverse-proxy.md` aanmaken: overzicht van alle Traefik-routes (nu alleen join, later
       ook jellyfin/admin/map), static vs dynamic config, en de ontwerpkeuze uit decisions-log #17 (0.0.0.0,
@@ -209,7 +209,7 @@ test WEB-01), met een narratief document voor de reverse-proxy-opzet.
 
 ---
 
-## 014 â€” Backendisolatie media01:8081 (WEB-02) (afgerond 2026-12-06)
+## 014 — Backendisolatie media01:8081 (WEB-02) (afgerond 2026-12-06)
 
 **Doel:** alleen `edge01` (10.20.27.171) mag de backendpoort van de uitnodigingspagina op `media01`
 bereiken; elke andere bron moet geweigerd worden (test WEB-02, onderdeel van PRX-01).
@@ -219,44 +219,44 @@ is nog niet volledig werkend), `docs/network/zones-access-matrix.md`.
 **Machine:** `media01`, IP `10.20.27.172` (de firewallregels); `edge01` IP `10.20.27.171` en de pc
 `bramlaptop` voor de test vanaf twee kanten.
 
-- [x] 014.1 Eerste poging: `iptables -I DOCKER-USER -p tcp --dport 8081 ...` â€” **mislukt.** Oorzaak
-      gevonden: Docker voert DNAT uit vÃ³Ã³r de `DOCKER-USER`-keten, dus de zichtbare bestemmingspoort was al
+- [x] 014.1 Eerste poging: `iptables -I DOCKER-USER -p tcp --dport 8081 ...` — **mislukt.** Oorzaak
+      gevonden: Docker voert DNAT uit vóór de `DOCKER-USER`-keten, dus de zichtbare bestemmingspoort was al
       `80` (de interne containerpoort), niet `8081`. Een rechtstreekse `--dport 8081`-match kan daardoor
       nooit raak schieten.
 - [x] 014.2 Fix toegepast: `-m conntrack --ctorigdstport 8081` i.p.v. `--dport 8081` (matcht de
       oorspronkelijke, pre-NAT poort). Regels: `RETURN` voor bron `10.20.27.171`, daarna `DROP` voor de
       rest. Opgeslagen met `iptables-persistent`/`netfilter-persistent save`.
-- [x] 014.3 Test nÃ¡ de fix: vanaf de pc (`bramlaptop`, bron-IP 10.21.2.100) â†’ **correct geweigerd**
-      (timeout). Vanaf `edge01` (bron-IP 10.20.27.171, zou moeten mogen) â†’ **ook een timeout**, hoewel de
-      teller van de `RETURN`-regel wÃ©l opliep (het pakket werd dus herkend als "van edge01", maar de
+- [x] 014.3 Test ná de fix: vanaf de pc (`bramlaptop`, bron-IP 10.21.2.100) → **correct geweigerd**
+      (timeout). Vanaf `edge01` (bron-IP 10.20.27.171, zou moeten mogen) → **ook een timeout**, hoewel de
+      teller van de `RETURN`-regel wél opliep (het pakket werd dus herkend als "van edge01", maar de
       verbinding kwam er toch niet door). **Dit is het huidige, onopgeloste probleem.**
 - [x] 014.4 **Diagnose uitgevoerd op 2026-12-06 (tcpdump + iptables): de DROP-regel gooide ook de antwoordpakketten van de container weg, zie decisions-log #20.** Oorspronkelijke opdracht: diagnose met `tcpdump` op media01 tijdens een
       test vanaf edge01, plus de FORWARD-keten en de iptables-backend (`nft` vs `legacy`) bekijken. Exacte
-      commando's staan in `STATUS.md` onder "Exacte volgende actie" â€” voer die uit vÃ³Ã³r je verder gokt.
+      commando's staan in `STATUS.md` onder "Exacte volgende actie" — voer die uit vóór je verder gokt.
       Mogelijke richtingen om te onderzoeken (niet bevestigd, enkel hypothesen):
       - de FORWARD-keten heeft mogelijk een default-DROP-policy en Docker's eigen ACCEPT-regel voor deze
-        specifieke port-mapping staat misschien nÃ¡ het punt waar onze `RETURN` naar terugkeert, of wordt om
+        specifieke port-mapping staat misschien ná het punt waar onze `RETURN` naar terugkeert, of wordt om
         een andere reden niet meer bereikt;
       - mogelijk gebruikt dit systeem `iptables-nft` en interageert de `conntrack`-match anders dan verwacht
         met Docker's eigen, met `nft` gegenereerde regels;
       - controleer ook of de regels na `netfilter-persistent save` niet per ongeluk dubbel of in een andere
         volgorde zijn teruggeladen.
-      **Verzin de oorzaak niet â€” bevestig ze eerst met de tcpdump-uitvoer voor je een fix voorstelt.**
+      **Verzin de oorzaak niet — bevestig ze eerst met de tcpdump-uitvoer voor je een fix voorstelt.**
 - [x] 014.5 Regels opgeslagen met netfilter-persistent en getest op 2026-12-06, ook na een herstart van media01: edge01 krijgt 200 OK, de pc krijgt een timeout (exitcode 28), join.pixelpeak.test geeft 200 OK via Traefik. Bewijs in docs/operations/installation-runbook.md sectie 12.
 
 **Klaar als:** 014.4 en 014.5 afgerond zijn, met expliciet bewijs voor zowel de positieve (edge01, mag wel)
 als de negatieve (pc/elders, mag niet) test.
 **Bewijs/test-ID's:** WEB-02, en indirect PRX-01/PRX-03.
-**Bestanden om bij te werken:** `docs/operations/installation-runbook.md` (sectie 12 â€” corrigeer het recept
+**Bestanden om bij te werken:** `docs/operations/installation-runbook.md` (sectie 12 — corrigeer het recept
 zodra het werkt, zodat het herbruikbaar is voor stap 016/018/022/024), `docs/architecture/decisions/decisions-log.md`
 (nieuwe beslissing met de echte oorzaak en fix), `STATUS.md`.
 
 ---
 
-## 015 â€” Minecraft-server op game01
+## 015 — Minecraft-server op game01
 
 **Doel:** Minecraft Java-server via Compose op game01, met alle limieten/instellingen uit eis 6.11.
-**Voorwaarden:** 005, 006/007 (Tailscale-policy met Minecraft-groep staat al â€” zie 007).
+**Voorwaarden:** 005, 006/007 (Tailscale-policy met Minecraft-groep staat al — zie 007).
 **Benodigde bestanden:** `docs/architecture/decisions/decisions-log.md`, `docs/access/tailscale-policy.md`.
 **Machine:** `game01`, IP `10.20.27.173`.
 
@@ -267,9 +267,9 @@ Deeltaken (nog te plannen in detail bij aanvang van deze stap):
       Java-heap, containerlimiet max. 2,5 GB RAM, beperkte view-/simulation-distance, geen mods.
 - [x] 015.3 Persistent volume voor de wereld; herstarttest (wereld blijft behouden).
 - [x] 015.4 Poort 25565 **enkel** gepubliceerd op het labadres (10.20.27.173) en bereikbaar via Tailscale
-      voor de Minecraft-groep (de Tailscale-grant staat al, zie stap 007) â€” geen publieke port forwarding.
-- [x] 015.5 Minstens Ã©Ã©n echte verbinding met een gelicentieerde client (of, bij ontbreken daarvan, een
-      vooraf met de docent afgesproken alternatief â€” zie open vraag 6 in `STATUS.md`, mogelijk GEBLOKKEERD).
+      voor de Minecraft-groep (de Tailscale-grant staat al, zie stap 007) — geen publieke port forwarding.
+- [x] 015.5 Minstens één echte verbinding met een gelicentieerde client (of, bij ontbreken daarvan, een
+      vooraf met de docent afgesproken alternatief — zie open vraag 6 in `STATUS.md`, mogelijk GEBLOKKEERD).
 
 **Klaar als:** container draait met alle limieten, wereld overleeft een herstart, en minstens de
 netwerktests (015.4) geslaagd zijn. De clienttest (015.5) mag apart gemarkeerd worden als GEBLOKKEERD indien
@@ -280,39 +280,43 @@ nog geen antwoord van de docent over een licentie/alternatief.
 
 ---
 
-## 016 â€” Backendisolatie/poortcontrole game01
+## 016 — Backendisolatie/poortcontrole game01 (afgerond 2026-12-07)
 
 **Doel:** bevestigen dat RCON (25575) dicht is, geen onnodige poorten open staan, en de Guest/Staff-regels
 uit de zones-matrix (SEC-01, SEC-02) ook technisch kloppen op game01.
 **Voorwaarden:** 014 (werkende firewalltechniek), 015.
 **Machine:** `game01`, IP `10.20.27.173`.
 
-- [ ] 016.1 Poortinventaris vÃ³Ã³r/na Minecraft (`sudo ss -tuln`), vergelijken met de baseline.
-- [ ] 016.2 Bevestigen dat 25575 (RCON) nergens gepubliceerd of bereikbaar is.
-- [ ] 016.3 SEC-01/SEC-02 expliciet testen en documenteren (een niet-Tailscale/niet-geautoriseerde bron kan
-      geen enkele managementpoort of interne zone op game01 bereiken).
+- [x] 016.1 Poortinventaris voor/na Minecraft (`sudo ss -tuln`), vergeleken met de bestaande baseline/na-docker/na-tailscale-bestanden op game01: elke nieuwe poort verklaard (Tailscale-eigen poorten na stap 006, poort 25565 na Minecraft). Geen onverwachte poorten.
+- [x] 016.2 Bevestigd dat 25575 (RCON) nergens gepubliceerd of bereikbaar is: niet aanwezig in `ss -tuln` op game01 zelf, `Connection refused` vanaf edge01 (labpad), `TcpTestSucceeded False` vanaf de pc via het labpad.
+- [x] 016.3 SEC-01/SEC-02 getest: poort 22 (ssh) en 25565 (Minecraft) zijn bereikbaar via het labpad zonder
+      Tailscale; 22 is enkel bruikbaar met de juiste SSH-sleutel (MGT-01, al bewezen op alle drie VM's). Geen
+      andere managementpoort of interne dienst is bereikbaar op game01. De bewuste labpad-blootstelling van
+      25565 is vastgelegd als aanvaard, beperkt risico in decisions-log #26 en verduidelijkt in de matrix.
 
+**Resultaat:** alle drie subtaken afgerond met bewijs, zie `docs/operations/installation-runbook.md` sectie 14.
 **Klaar als:** alle drie subtaken getest zijn met bewijs.
 **Bewijs/test-ID's:** SEC-01, SEC-02, MC-02 (RCON-deel).
-**Bestanden om bij te werken:** `docs/network/zones-access-matrix.md` (test-ID's koppelen aan bewijs).
+**Bestanden om bij te werken:** `docs/network/zones-access-matrix.md` (test-ID's gekoppeld aan bewijs +
+verduidelijking 25565), `docs/operations/installation-runbook.md` (sectie 14), `docs/architecture/decisions/decisions-log.md` (#26), `STATUS.md`.
 
 ---
 
-## 017 â€” Wereldkaartservice op game01 (zonder forward auth)
+## 017 — Wereldkaartservice op game01 (zonder forward auth)
 
 **Doel:** een kleine webservice op game01 die een gegenereerde kaart/momentopname van de Minecraft-wereld
 toont (eis 6.10), eerst technisch werkend, forward auth volgt in stap 025.
 **Voorwaarden:** 015 (er moet een wereld zijn om een kaart van te maken).
 **Machine:** `game01`, IP `10.20.27.173`; route op `edge01`, IP `10.20.27.171`.
 
-- [ ] 017.1 Kaart-/momentopnamemethode kiezen en motiveren (statische generatie van Ã©Ã©n beperkte zone, gÃ©Ã©n
-      live rendering) â€” leg de keuze vast in decisions-log.
+- [ ] 017.1 Kaart-/momentopnamemethode kiezen en motiveren (statische generatie van één beperkte zone, géén
+      live rendering) — leg de keuze vast in decisions-log.
 - [ ] 017.2 Lichte webcontainer die de kaart toont, max. 256 MB RAM voor de webcontainer; als een renderer
       gebruikt wordt: max. 1 vCPU + 1 GB RAM, en niet actief tijdens de performancetest/verdediging (een
-      zwaardere renderer vereist voorafgaande goedkeuring van de docent â€” zie open vraag 7).
+      zwaardere renderer vereist voorafgaande goedkeuring van de docent — zie open vraag 7).
 - [ ] 017.3 Max. 1 GB opslag voor de kaartdata.
-- [ ] 017.4 Traefik dynamic route toevoegen: `Host(\`map.pixelpeak.test\`)` â†’ kaartbackend op game01 (nog
-      zonder forward auth â€” dat is stap 025).
+- [ ] 017.4 Traefik dynamic route toevoegen: `Host(\`map.pixelpeak.test\`)` → kaartbackend op game01 (nog
+      zonder forward auth — dat is stap 025).
 
 **Klaar als:** de kaart zichtbaar is via `map.pixelpeak.test` (nog zonder auth-check) en binnen de
 resourcelimieten blijft.
@@ -322,7 +326,7 @@ resourcelimieten blijft.
 
 ---
 
-## 018 â€” Backendisolatie wereldkaart (game01)
+## 018 — Backendisolatie wereldkaart (game01)
 
 **Doel:** alleen `edge01` mag de kaartbackendpoort op game01 bereiken (test MAP-03, netwerkdeel).
 **Voorwaarden:** 014 (werkende firewalltechniek!), 017.
@@ -337,17 +341,17 @@ resourcelimieten blijft.
 
 ---
 
-## 019 â€” Authentik + PostgreSQL installeren op media01
+## 019 — Authentik + PostgreSQL installeren op media01
 
 **Doel:** Authentik als centrale identity provider, met PostgreSQL, in gescheiden Docker-netwerken (eis 5.3).
 **Voorwaarden:** 004.
 **Machine:** `media01`, IP `10.20.27.172`.
 
 - [ ] 019.1 Drie Docker-netwerken op media01: applicatiecontainers, Authentik server+worker, PostgreSQL
-      (enkel gedeeld met de Authentik-componenten die het nodig hebben) â€” geen databasepoort op de host.
+      (enkel gedeeld met de Authentik-componenten die het nodig hebben) — geen databasepoort op de host.
 - [ ] 019.2 Authentik (server + worker) + PostgreSQL via Compose, met `.env` (buiten Git) voor secrets en
       een bijgewerkte `.env.example`.
-- [ ] 019.3 InitiÃ«le setup/eerste beheerdersaccount van Authentik, bereikbaarheid intern bevestigen.
+- [ ] 019.3 Initiële setup/eerste beheerdersaccount van Authentik, bereikbaarheid intern bevestigen.
 - [ ] 019.4 CPU/geheugenlimieten en restart policy/healthchecks waar zinvol (eis 6.2).
 
 **Klaar als:** Authentik + PostgreSQL draaien, de netwerkscheiding is te bevestigen met `docker network
@@ -357,7 +361,7 @@ inspect`, en er is geen databasepoort op de VM-host gepubliceerd.
 
 ---
 
-## 020 â€” Authentik: groepen, testidentiteiten, enrollmentflow
+## 020 — Authentik: groepen, testidentiteiten, enrollmentflow
 
 **Doel:** de vereiste groepen, minstens vijf testidentiteiten, en de volledige invitation-based
 enrollmentflow (eis 6.6).
@@ -369,7 +373,7 @@ AI enkel relevant als er CLI/API-stappen nodig zijn op de VM zelf).
       `pp-it-admins`.
 - [ ] 020.2 Minstens vijf testidentiteiten (pending, playtester, media, map, IT-admin).
 - [ ] 020.3 Enrollmentflow bouwen: uitnodiging (eenmalig/kort geldig, nooit een herbruikbare link in Git/
-      screenshots) â†’ zelfregistratie â†’ automatisch in `pp-pending-players` zonder rechten â†’ IT-beheerder
+      screenshots) → zelfregistratie → automatisch in `pp-pending-players` zonder rechten → IT-beheerder
       kent nadien pas groepen toe.
 - [ ] 020.4 Testen: geldige uitnodiging werkt (IAM-03), ongeldige/verlopen/hergebruikte uitnodiging wordt
       geweigerd (IAM-04), een pending-account heeft nog geen enkele toegang (IAM-05).
@@ -383,9 +387,9 @@ AI enkel relevant als er CLI/API-stappen nodig zijn op de VM zelf).
 
 ---
 
-## 021 â€” Authentik: lifecycle en audit documenteren
+## 021 — Authentik: lifecycle en audit documenteren
 
-**Doel:** de lifecycle `uitgenodigd â†’ pending â†’ goedgekeurde groep(en) â†’ gedeactiveerd` volledig
+**Doel:** de lifecycle `uitgenodigd → pending → goedgekeurde groep(en) → gedeactiveerd` volledig
 documenteren en testen, inclusief offboarding (eis 6.6 punt 7, test IAM-06).
 **Voorwaarden:** 020.
 **Machine:** `media01`.
@@ -404,14 +408,14 @@ documenteren en testen, inclusief offboarding (eis 6.6 punt 7, test IAM-06).
 
 ---
 
-## 022 â€” Jellyfin op media01 (zonder OIDC)
+## 022 — Jellyfin op media01 (zonder OIDC)
 
 **Doel:** Jellyfin technisch werkend krijgen (container, limieten, library), OIDC-koppeling volgt in 023.
 **Voorwaarden:** 004.
 **Machine:** `media01`, IP `10.20.27.172`.
 
 - [ ] 022.1 Jellyfin-container via Compose, CPU/RAM-limieten, media **read-only** gemount.
-- [ ] 022.2 EÃ©n library met Ã©Ã©n of twee korte testbestanden, max. 1 GB totaal (bv. het Internet
+- [ ] 022.2 Eén library met één of twee korte testbestanden, max. 1 GB totaal (bv. het Internet
       Archive-voorbeeld uit de opdracht), legaal en controleerbaar verkregen.
 - [ ] 022.3 Geen brede publicatie van poort 8096 (voorbereidend op backendisolatie, techniek uit stap 014).
 - [ ] 022.4 Browsergebaseerde direct-playtest (geen transcoding/hardware acceleration nodig).
@@ -423,7 +427,7 @@ gepubliceerd.
 
 ---
 
-## 023 â€” Jellyfin OIDC-koppeling met Authentik
+## 023 — Jellyfin OIDC-koppeling met Authentik
 
 **GEBLOKKEERD (deels): welke versie van de Jellyfin SSO/OIDC-plugin goedgekeurd is, moet de docent nog
 bevestigen (open vraag 4 in STATUS.md).** Zodra bekend, deze stap volledig uitwerken.
@@ -438,8 +442,8 @@ bevestigen (open vraag 4 in STATUS.md).** Zodra bekend, deze stap volledig uitwe
       geweigerde playtester (JEL-02).
 - [ ] 023.3 Login/deny/beheerwijzigingen terugvindbaar in de audit events.
 - [ ] 023.4 Lokaal, gecontroleerd break-glassaccount aanmaken, veilig documenteren **zonder het wachtwoord**.
-- [ ] 023.5 Deactivatie van een testaccount onderzoeken met een nieuwe Ã©n een bestaande sessie.
-- [ ] 023.6 Backendisolatie afronden (poort 8096 enkel bereikbaar vanaf edge01, techniek uit stap 014) â€”
+- [ ] 023.5 Deactivatie van een testaccount onderzoeken met een nieuwe én een bestaande sessie.
+- [ ] 023.6 Backendisolatie afronden (poort 8096 enkel bereikbaar vanaf edge01, techniek uit stap 014) —
       test PRX-02.
 
 **Klaar als:** alle subtaken getest en gedocumenteerd zijn.
@@ -448,7 +452,7 @@ bevestigen (open vraag 4 in STATUS.md).** Zodra bekend, deze stap volledig uitwe
 
 ---
 
-## 024 â€” Adminapp + forward auth + TOTP
+## 024 — Adminapp + forward auth + TOTP
 
 **Doel:** de meegeleverde `app.py` (adminapp) draaiend krijgen achter Traefik forward auth, gebonden aan
 `pp-it-admins`, met TOTP als step-up MFA (eis 6.9).
@@ -471,7 +475,7 @@ bevestigen (open vraag 4 in STATUS.md).** Zodra bekend, deze stap volledig uitwe
 
 ---
 
-## 025 â€” Wereldkaart + forward auth + groep
+## 025 — Wereldkaart + forward auth + groep
 
 **Doel:** de wereldkaart (stap 017) koppelen aan Authentik forward auth, enkel toegankelijk voor
 `pp-map-viewers` (eis 6.10, test MAP-01/MAP-02).
@@ -482,7 +486,7 @@ bevestigen (open vraag 4 in STATUS.md).** Zodra bekend, deze stap volledig uitwe
       (en eventueel `pp-it-admins`, indien gemotiveerd).
 - [ ] 025.2 Testen: een `pp-map-viewers`-lid ziet de kaart (MAP-01); een aangemelde gebruiker met enkel
       `pp-playtesters`/`pp-media-users`/`pp-pending-players` wordt geweigerd (MAP-02).
-- [ ] 025.3 Header-spoofingtest voor de kaartbackend (zelfde opzet als 024.4) â€” bevestigt MAP-03 volledig.
+- [ ] 025.3 Header-spoofingtest voor de kaartbackend (zelfde opzet als 024.4) — bevestigt MAP-03 volledig.
 - [ ] 025.4 Fail-closed testen bij uitval van Authentik/outpost.
 
 **Klaar als:** alle vier subtaken getest en gedocumenteerd zijn.
@@ -491,7 +495,7 @@ bevestigen (open vraag 4 in STATUS.md).** Zodra bekend, deze stap volledig uitwe
 
 ---
 
-## 026 â€” Fail-closed gedrag testen (FAIL-01)
+## 026 — Fail-closed gedrag testen (FAIL-01)
 
 **Doel:** bevestigen dat Jellyfin-login, adminapp en wereldkaart veilig (dicht) reageren bij uitval van
 Authentik/de outpost, en dat de publieke uitnodigingspagina **wel** bereikbaar blijft (die heeft geen
@@ -510,7 +514,7 @@ Authentik-afhankelijkheid).
 
 ---
 
-## 027 â€” Volledige testmatrix invullen (28 tests)
+## 027 — Volledige testmatrix invullen (28 tests)
 
 **Doel:** `docs/testing/acceptance-tests.md` aanmaken met alle 28 verplichte tests, elk met datum,
 uitvoerder, precondities + identiteit, actie, verwacht resultaat, werkelijk resultaat, status
@@ -534,9 +538,9 @@ issue) en negatieve tests even zorgvuldig gedocumenteerd zijn als positieve.
 
 ---
 
-## 028 â€” Incidentrapport
+## 028 — Incidentrapport
 
-**Doel:** Ã©Ã©n incident over meerdere lagen onderzoeken en documenteren (eis 6.12, 9 onderdelen).
+**Doel:** één incident over meerdere lagen onderzoeken en documenteren (eis 6.12, 9 onderdelen).
 **Voorwaarden:** geen harde afhankelijkheid, maar best na 014 (zie hieronder).
 **Machine:** n.v.t. (documentatie), gebaseerd op een echt voorgevallen probleem.
 
@@ -555,7 +559,7 @@ probleem is gebaseerd (geen secrets/gevoelige logs).
 
 ---
 
-## 029 â€” Risicoregister
+## 029 — Risicoregister
 
 **Doel:** resterende risico's benoemen (vereist voor zowel de repo als de verdediging).
 **Voorwaarden:** goed zicht op de hele opzet, dus laat dit vrij laat in het project.
@@ -570,11 +574,11 @@ probleem is gebaseerd (geen secrets/gevoelige logs).
 
 ---
 
-## 030 â€” Architectuurschema
+## 030 — Architectuurschema
 
 **Doel:** een overkoepelend architectuurschema en -overzicht (eis 9, repository-vereiste).
-**Voorwaarden:** de meeste componenten moeten al bestaan om een kloppend schema te tekenen â€” dus laat dit
-laat in het project, nÃ¡ minstens 023/024/025.
+**Voorwaarden:** de meeste componenten moeten al bestaan om een kloppend schema te tekenen — dus laat dit
+laat in het project, ná minstens 023/024/025.
 **Machine:** n.v.t.
 
 - [ ] 030.1 Diagram (tekst/ASCII of afbeelding) met alle VM's, netwerken, Tailscale-paden, Traefik-routes en
@@ -587,7 +591,7 @@ van de vijf toegangspatronen kan volgen.
 
 ---
 
-## 031 â€” Procesdossier afwerken
+## 031 — Procesdossier afwerken
 
 **Doel:** het procesdossier (eis 9.1) samenstellen: chronologische bouwvolgorde, belangrijkste keuzes,
 verwijzingen naar commits/issues/test-ID's, gebruikte bronnen, problemen/mislukte pogingen/bijsturingen,
@@ -595,9 +599,9 @@ controles per laag, korte reflectie.
 **Voorwaarden:** vrijwel alle voorgaande stappen, want dit vat ze samen.
 **Machine:** n.v.t.
 
-- [ ] 031.1 Bouwvolgorde per laag samenvatten (VM's â†’ netwerk â†’ VPN â†’ reverse proxy â†’ identity â†’
-      applicaties â†’ tests), met verwijzing naar de relevante stappen/commits hierboven.
-- [ ] 031.2 Problemen en bijsturingen die technisch relevant waren expliciet benoemen â€” het
+- [ ] 031.1 Bouwvolgorde per laag samenvatten (VM's → netwerk → VPN → reverse proxy → identity →
+      applicaties → tests), met verwijzing naar de relevante stappen/commits hierboven.
+- [ ] 031.2 Problemen en bijsturingen die technisch relevant waren expliciet benoemen — het
       backendisolatie-probleem (stap 014) hoort hier zeker bij, ook los van het incidentrapport (028), want
       dit mag breder zijn dan dat ene rapport.
 - [ ] 031.3 Korte, eerlijke reflectie: wat zou achteraf anders/beter aangepakt worden.
@@ -605,11 +609,11 @@ controles per laag, korte reflectie.
 **Klaar als:** het dossier een samenhangend, controleerbaar verhaal vertelt dat niet louter een kopie is van
 de decisions-log of losse docs, maar ze samenbrengt.
 **Bestanden om bij te werken:** `docs/architecture/overview.md` (procesdossier-sectie) of een apart bestand
-als dat overzichtelijker is â€” beslis dit bij aanvang van deze stap en documenteer de keuze.
+als dat overzichtelijker is — beslis dit bij aanvang van deze stap en documenteer de keuze.
 
 ---
 
-## 032 â€” Bijdrage- en reflectienota
+## 032 — Bijdrage- en reflectienota
 
 **Doel:** eis uit sectie 4/9: een bijdrageoverzicht. Voor een solo-project is dit kort maar nog steeds
 verplicht (en relevant voor de individuele verdediging, sectie 12.2 punt "eigen bijdrage").
@@ -627,12 +631,12 @@ stap 031).
 
 ---
 
-## 033 â€” Eindcheck en voorbereiding mondelinge verdediging
+## 033 — Eindcheck en voorbereiding mondelinge verdediging
 
 **Doel:** de volledige eindcheck (sectie 15 van de opdracht) nalopen, en de verdediging voorbereiden
-(sectie 11: Â±4 min architectuur, Â±8 min live demo, Â±5 min aangewezen negatieve test, rest individuele
+(sectie 11: ±4 min architectuur, ±8 min live demo, ±5 min aangewezen negatieve test, rest individuele
 vragen).
-**Voorwaarden:** letterlijk alle voorgaande stappen (dit is de allerlaatste controle vÃ³Ã³r de bonusronde/
+**Voorwaarden:** letterlijk alle voorgaande stappen (dit is de allerlaatste controle vóór de bonusronde/
 indiening).
 **Machine:** n.v.t. voor de check zelf; demo-oefening op alle drie de VM's.
 
@@ -641,12 +645,12 @@ indiening).
       uitnodigingspagina, Jellyfin, de groepsgebonden wereldkaart en Minecraft verschillende
       beveiligingslagen nodig, en hoe voorkomen jullie dat registratie, VPN-toegang, een reverse proxy of
       een geslaagde login onbedoeld te veel vertrouwen geeft?"*
-- [ ] 033.3 Live demo-oefening: uitnodiging/enrollment, Jellyfin, wereldkaart, Minecraft â€” elk binnen de
+- [ ] 033.3 Live demo-oefening: uitnodiging/enrollment, Jellyfin, wereldkaart, Minecraft — elk binnen de
       tijdslimieten uit sectie 11.
-- [ ] 033.4 Minstens Ã©Ã©n negatieve test/foutscenario goed kunnen tonen en uitleggen (de docent kiest er
-      tijdens de verdediging zelf Ã©Ã©n).
-- [ ] 033.5 Resterende risico's (uit stap 029) kunnen benoemen, en minstens Ã©Ã©n component buiten de eigen
-      hoofdtaak kunnen toelichten (relevant, ook al is dit een solo-project â€” sectie 12.2 vraagt dit
+- [ ] 033.4 Minstens één negatieve test/foutscenario goed kunnen tonen en uitleggen (de docent kiest er
+      tijdens de verdediging zelf één).
+- [ ] 033.5 Resterende risico's (uit stap 029) kunnen benoemen, en minstens één component buiten de eigen
+      hoofdtaak kunnen toelichten (relevant, ook al is dit een solo-project — sectie 12.2 vraagt dit
       expliciet).
 
 **Klaar als:** alle vijf subtaken afgerond zijn en de student zich klaar voelt voor de verdediging.
@@ -654,12 +658,12 @@ indiening).
 
 ---
 
-## 034 â€” (Optioneel, bonus) Uitbreidingen sectie 13
+## 034 — (Optioneel, bonus) Uitbreidingen sectie 13
 
-**Begin hier pas aan als 001 t.e.m. 033 volledig zijn afgerond â€” bonus is maximaal 5 punten en telt pas als
+**Begin hier pas aan als 001 t.e.m. 033 volledig zijn afgerond — bonus is maximaal 5 punten en telt pas als
 alle minimumtests slagen.**
 
-Mogelijke uitbreidingen (kies er een beperkt aantal, elk moet gedocumenteerd, beveiligd Ã©n getest zijn om te
+Mogelijke uitbreidingen (kies er een beperkt aantal, elk moet gedocumenteerd, beveiligd én getest zijn om te
 tellen):
 - [ ] 034.1 TLS met een interne CA of ACME, goed gedocumenteerd.
 - [ ] 034.2 Centrale monitoring van VM's/containers/proxy/IdP/Jellyfin/Minecraft.

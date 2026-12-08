@@ -1,4 +1,4 @@
-﻿# Zones en toegangsregelmatrix
+# Zones en toegangsregelmatrix
 
 ## Zones (eis 6.3)
 
@@ -12,7 +12,7 @@
 | Guest | niet-vertrouwd testclient: geen Tailscale, geen Authentik-login (alleen join.pixelpeak.test) |
 | DMZ/edge | edge01: Traefik, interne DNS, Tailscale-ingress |
 
-âš  Welk labsubnet/testclient exact als Guest/Staff/"publiek" geldt is nog niet door de docent bevestigd (zie open vraag in STATUS.md).
+⚠ Welk labsubnet/testclient exact als Guest/Staff/"publiek" geldt is nog niet door de docent bevestigd (zie open vraag in STATUS.md).
 
 ## Toegangsregelmatrix (minstens 12 stromen, eis 6.3)
 
@@ -42,3 +42,11 @@
 19 stromen, ruim boven het vereiste minimum van 12. De rijen met "n.v.t." bij test-ID worden gekoppeld zodra de testmatrix (`docs/testing/acceptance-tests.md`) volledig is opgesteld (stap 027 in STAPPENPLAN.md).
 
 Status van de technische afdwinging per rij: zie STATUS.md. De backendisolatie van media01:8081 (WEB-02) werkt sinds 2026-12-06 (zie decisions-log #20). De Minecraft-rijen (VPN-02, VPN-03 en het RCON-deel van MC-02) zijn getest op 2026-12-07; zie `docs/operations/installation-runbook.md` sectie 13 en `docs/access/tailscale-policy.md`.
+
+⚠ Verduidelijking SEC-01/poort 25565 (toegevoegd 2026-12-07, zie decisions-log #26): de rij "Guest-testclient
+-> interne zones/management: deny" (SEC-01) blijft het uitgangspunt. Poort 25565 op game01 is echter bewust
+ook op het labadres bereikbaar zonder Tailscale (decisions-log #22), omdat het Minecraft-protocol niet via
+Traefik/HTTP geproxyd wordt en zowel het labpad als het Tailscale-pad moesten werken. Dit is dus een bewust
+aanvaarde, beperkte uitzondering - enkel dat ene protocol/die ene poort, geen andere game01-dienst en geen
+managementtoegang (22 blijft sleutel-only, 25575/RCON is dicht, bevestigd in stap 016) - geen fout in de
+SEC-01-test. Te herevalueren in het risicoregister (stap 029).

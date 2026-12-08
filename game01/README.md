@@ -19,3 +19,9 @@ Machine: `game01`, 10.20.27.173 (Tailscale 100.68.78.106). Beslissingen: `docs/a
 
 - Er is nog geen back-upprocedure voor het volume ingericht.
 - De hoeveelheid vrije ruimte op de root-schijf (12 GB) is beperkt; de wereld groeit.
+
+## Firewall (stap 018)
+
+- De wereldkaart (container `worldmap`, poort 8082) is enkel bereikbaar vanaf edge01 (10.20.27.171). De regels staan in de `DOCKER-USER`-keten en zijn opgeslagen met `netfilter-persistent` (pakket `iptables-persistent`).
+- Controle op game01: `sudo iptables -S DOCKER-USER` moet de RETURN-regel voor 10.20.27.171 tonen en daarna de DROP-regel, beide voor poort 8082.
+- Recept en bewijs: `docs/operations/installation-runbook.md` sectie 15, beslissing: decisions-log #29.

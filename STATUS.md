@@ -1,6 +1,6 @@
 # STATUS
 
-Laatst bijgewerkt: 2026-12-08, door AI-chat die stap 017 (wereldkaart op game01) afrondde. Eerder op 2026-12-07: stap 016, stap 015 en stap 013. Op 2026-12-06: stap 011.4 en stap 014.
+Laatst bijgewerkt: 2026-12-08, door AI-chat die stap 018 (backendisolatie wereldkaart game01) afrondde. Eerder op 2026-12-08: stap 017. Eerder op 2026-12-07: stap 016, stap 015 en stap 013. Op 2026-12-06: stap 011.4 en stap 014.
 Dit bestand is de actuele waarheid. Bij twijfel: dit bestand en de rest van de repo kloppen, niet een aanname.
 
 ## Wat werkt en getest is
@@ -12,7 +12,8 @@ Dit bestand is de actuele waarheid. Bij twijfel: dit bestand en de rest van de r
 - **Split DNS**: dnsmasq-lab + dnsmasq-ts op edge01 draaien, Tailscale Split DNS voor `pixelpeak.test` → `100.123.3.121` geconfigureerd. Getest met `dig`, ook getest vanaf een echte, losse tailnetclient (pc `bramlaptop`, Google-identiteit, 2026-12-06): DNS-01 geslaagd. Het lab-pad (10.20.27.171) is alleen vanaf edge01 zelf getest.
 - **Traefik**: draait op edge01 (static + dynamic config gescheiden, file-provider, dashboard uit). Eén route werkend: `join.pixelpeak.test` → `http://10.20.27.172:8081` (join-page op media01), getest met Host-header curl: **200 OK**. Herbevestigd op 2026-12-06 (WEB-01): vanaf de pc bramlaptop, via echte DNS-lookup en Traefik, 200 OK.
 - **Minecraft-server (game01)**: draait (itzg/minecraft-server:2026.9.2, vanilla 26.1.2, Java 25), limieten en whitelist actief, wereld overleeft herstart, `game.pixelpeak.test` via Split DNS. Getest op 2026-12-07: labpad, VPN-02, VPN-03, MC-01 (join met gelicentieerde client, spelersnaam Bram383383) en RCON dicht vanaf de pc. Bewijs: `docs/operations/installation-runbook.md` sectie 13. Poort 25565 staat bewust op alle interfaces (decisions-log #22). Extra testnode `bramlaptop-1` (GitHub-identiteit) in het tailnet laten staan.
-- **Wereldkaart (stap 017)**: eenmalig Python-script (game01/world-map/generate_map.py) genereert een statische PNG van de effectief verkende zone (WORLD_SURFACE-heightmap, 137 chunks, 192x192 px, 24 KB). Webcontainer nginx:1.27-alpine (256 MB limiet) enkel op het labadres van game01 (10.20.27.173:8082). Traefik-route map.pixelpeak.test toegevoegd (200 OK, labpad), join.pixelpeak.test regressiegetest (200 OK). Nog zonder forward auth (stap 025) en zonder backendisolatie (stap 018).
+- **Wereldkaart (stap 017)**: eenmalig Python-script (game01/world-map/generate_map.py) genereert een statische PNG van de effectief verkende zone (WORLD_SURFACE-heightmap, 137 chunks, 192x192 px, 24 KB). Webcontainer nginx:1.27-alpine (256 MB limiet) enkel op het labadres van game01 (10.20.27.173:8082). Traefik-route map.pixelpeak.test toegevoegd (200 OK, labpad), join.pixelpeak.test regressiegetest (200 OK). Nog zonder forward auth (stap 025). Backendisolatie: zie de bullet hieronder (stap 018).
+- **Backendisolatie wereldkaart (stap 018)**: DOCKER-USER-regels op game01 voor poort 8082 (RETURN voor edge01 10.20.27.171, DROP met --ctdir ORIGINAL voor de rest), opgeslagen met netfilter-persistent (iptables-persistent is nu aanwezig op game01). Getest op 2026-12-08, ook na herstart van game01: edge01 200 OK, pc timeout (exitcode 28), map.pixelpeak.test 200 OK via Traefik, Minecraft 25565 onaangetast. MAP-03 netwerkdeel gedekt, de header-spoofingtest volgt in stap 025. Bewijs: docs/operations/installation-runbook.md sectie 15, beslissing #29.
 - **Poortcontrole game01 (stap 016)**: volledige poortinventaris (baseline -> docker -> tailscale -> minecraft) nagelopen, elke nieuwe poort verklaard, geen onverwachte poorten. RCON (25575) bevestigd dicht op drie manieren (server zelf, labpad vanaf edge01, labpad vanaf de pc). SEC-01/SEC-02 getest: enkel 22 (sleutel-only) en 25565 (bewust, #22/#26) bereikbaar via het labpad, verder niets. Bewijs: docs/operations/installation-runbook.md sectie 14.
 - **Reverse-proxydocument**: `docs/access/reverse-proxy.md` bestaat (commit 0f5fb7b, 2026-12-07). De live config op edge01 is gecontroleerd en identiek aan `edge01/traefik/` in de repo. Nog niet gedaan in Traefik (staat eerlijk in sectie 6 van dat document): security headers, TLS op websecure, forward auth.
 - **Uitnodigingspagina**: gebouwd op media01 (nginx-container, aangepaste versie van de meegeleverde `index.html`, met deelnamevoorwaarden + duidelijke CTA toegevoegd). Inhoud voldoet aan eis 6.7 (geen formulierbackend/wachtwoorden/tokens/persoonsgegevens/database).
@@ -20,9 +21,8 @@ Dit bestand is de actuele waarheid. Bij twijfel: dit bestand en de rest van de r
 
 ## Open problemen (belangrijkste eerst)
 
-1. **docs/network/zones-access-matrix.md (regel 44) is verouderd:** de tekst zegt dat WEB-02 nog niet correct werkt, terwijl het sinds 2026-12-06 opgelost en bewezen is (decisions-log #20). Corrigeren, uiterlijk voor stap 027.
-2. **dnsmasq-lab en dnsmasq-ts botsen bij gelijktijdige (her)start** op hetzelfde pidbestand `/var/run/dnsmasq.pid`: de tweede instantie faalt een seconde en systemd start hem vanzelf opnieuw. Gezien op 2026-12-07, geen blijvende schade. Oplossing: een eigen `pid-file` per instantie in de twee conf-bestanden en services, nog niet gedaan.
-3. **Openstaande vragen aan de docent** (nog niet gesteld/beantwoord — zie hieronder). Tot een antwoord binnen is, werkt het project verder op basis van gedocumenteerde aannames.
+1. **dnsmasq-lab en dnsmasq-ts botsen bij gelijktijdige (her)start** op hetzelfde pidbestand `/var/run/dnsmasq.pid`: de tweede instantie faalt een seconde en systemd start hem vanzelf opnieuw. Gezien op 2026-12-07, geen blijvende schade. Oplossing: een eigen `pid-file` per instantie in de twee conf-bestanden en services, nog niet gedaan.
+2. **Openstaande vragen aan de docent** (nog niet gesteld/beantwoord — zie hieronder). Tot een antwoord binnen is, werkt het project verder op basis van gedocumenteerde aannames.
 
 ## Openstaande vragen aan de docent (nog niet gesteld)
 
@@ -48,10 +48,11 @@ Dit bestand is de actuele waarheid. Bij twijfel: dit bestand en de rest van de r
 - #26: poort 25565 op game01 blijft bewust bereikbaar via het labpad zonder Tailscale (aanvaard bij stap 016).
 - #27: wereldkaart (stap 017) via een eigen, eenmalig Python-script op de bestaande .mca-regionbestanden, geen serverplugin, geen continu renderproces.
 - #28: wereldkaart-webcontainer nginx:1.27-alpine, enkel gebonden op het labadres van game01 (10.20.27.173:8082).
+- #29: backendisolatie wereldkaart (stap 018): zelfde DOCKER-USER-recept als #19/#20, poort 8082 op game01, enkel edge01 mag erbij.
 
 ## Exacte volgende actie
 
-Stap 018 (backendisolatie wereldkaart op game01: enkel edge01 mag de kaartbackendpoort 8082 bereiken, zelfde
-DOCKER-USER-techniek als stap 014/016), te beginnen bij 018.1. Lees daarvoor de sectie van 018 in
-STAPPENPLAN.md en `docs/operations/installation-runbook.md` sectie 12. Stappen 013, 015, 016 en 017 zijn
-afgerond.
+Stap 019 (Authentik + PostgreSQL installeren op media01, IP 10.20.27.172), te beginnen bij 019.1 (drie
+gescheiden Docker-netwerken, geen databasepoort op de host). Lees daarvoor de sectie van 019 in
+STAPPENPLAN.md, `media01/compose.yml`, `.env.example` en eis 5.3 en 6.2 in de opdracht. Stappen 013 t.e.m. 018
+zijn afgerond.

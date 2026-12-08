@@ -47,8 +47,8 @@ Static config in het kort:
 
 De backendpoort 8081 op media01 is enkel bereikbaar vanaf edge01 (DOCKER-USER-regels, recept in
 `docs/operations/installation-runbook.md` sectie 12, oorzaak en fix in decisions-log #19 en #20).
-De backendpoort 8082 op game01 (wereldkaart) is momenteel enkel gebonden op het labadres van game01, maar nog
-niet beperkt tot enkel edge01 als bron - die backendisolatie is stap 018.
+De backendpoort 8082 op game01 (wereldkaart) is gebonden op het labadres van game01 en sinds 2026-12-08 enkel bereikbaar vanaf edge01 (zelfde DOCKER-USER-techniek, runbook sectie 15, decisions-log #29).
+Andere bronnen krijgen een timeout, de route via Traefik (`map.pixelpeak.test`) blijft werken.
 
 ### Gepland (nog niet gebouwd)
 

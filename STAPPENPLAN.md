@@ -25,7 +25,7 @@ staan in `START.md` sectie 4 — volg die strikt.
 - [x] 015 Minecraft-server op game01
 - [x] 016 Backendisolatie/poortcontrole game01 (RCON, SEC-01/SEC-02) - afgerond 2026-12-07
 - [x] 017 Wereldkaartservice op game01 (zonder forward auth) - afgerond 2026-12-08
-- [ ] 018 Backendisolatie wereldkaart (game01)
+- [x] 018 Backendisolatie wereldkaart (game01) - afgerond 2026-12-08
 - [ ] 019 Authentik + PostgreSQL installeren op media01
 - [ ] 020 Authentik: groepen, testidentiteiten, enrollmentflow
 - [ ] 021 Authentik: lifecycle en audit documenteren
@@ -337,10 +337,11 @@ resourcelimieten blijft. Behaald.
 **Voorwaarden:** 014 (werkende firewalltechniek!), 017.
 **Machine:** `game01`, IP `10.20.27.173`.
 
-- [ ] 018.1 Zelfde techniek als stap 014 toepassen (nu hopelijk bevestigd werkend) op de kaartbackendpoort.
-- [ ] 018.2 Testen vanaf edge01 (moet werken) en vanaf een andere bron (moet geweigerd worden).
+- [x] 018.1 Zelfde techniek als stap 014 (bevestigd werkend, decisions-log #20) toegepast op kaartbackendpoort 8082 op game01: RETURN voor 10.20.27.171, DROP met --ctdir ORIGINAL voor de rest, opgeslagen met netfilter-persistent (iptables-persistent moest op game01 nog geinstalleerd worden).
+- [x] 018.2 Getest vanaf edge01 (200 OK) en vanaf de pc bramlaptop (timeout, exitcode 28), voor en na een herstart van game01. Ook map.pixelpeak.test via Traefik (200 OK) en Minecraft 25565 (True) als regressietest.
 
-**Klaar als:** beide testen geslaagd en gedocumenteerd.
+**Klaar als:** beide testen geslaagd en gedocumenteerd. Behaald.
+**Resultaat (afgerond 2026-12-08):** enkel edge01 bereikt game01:8082, de pc krijgt een timeout, ook na herstart van game01. Bewijs: `docs/operations/installation-runbook.md` sectie 15, beslissing: decisions-log #29. MAP-03 is enkel voor het netwerkdeel bewezen, de header-spoofingtest volgt in stap 025.
 **Bewijs/test-ID's:** MAP-03 (netwerkdeel; de header-spoofingtest volgt in stap 025).
 **Bestanden om bij te werken:** `docs/operations/installation-runbook.md`, `docs/network/zones-access-matrix.md`.
 

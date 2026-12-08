@@ -123,3 +123,38 @@ Bewijs:
 Conclusie: geen onverwachte poorten op game01, RCON overal dicht (SEC-01/SEC-02/MC-02 gedekt). De enige "open"
 afwijking (25565 bereikbaar via labpad zonder Tailscale) is een bewuste, gedocumenteerde keuze (decisions-log
 #22 en #26), geen lek.
+
+## 15. Backendisolatie wereldkaart game01 (stap 018)
+
+Machine: `game01`, 10.20.27.173 (de regels) en `edge01`, 10.20.27.171 plus pc `bramlaptop` (de tests). Zelfde recept als sectie 12, andere poort: 8082 (nginx-container `worldmap`, gepubliceerd als `10.20.27.173:8082->80`). Beslissing: decisions-log #29.
+
+Nulmeting voor de regels (2026-12-08): `sudo iptables -S DOCKER-USER` toonde enkel `-N DOCKER-USER` (een lege keten) en `iptables-persistent` was op game01 nog niet aanwezig (`dpkg -s` gaf "is not installed").
+
+Uitvoeren op `game01`, IP `10.20.27.173` (SSH-sessie als gebruiker `bram`):
+
+    sudo iptables -I DOCKER-USER -p tcp -m conntrack --ctorigdstport 8082 --ctdir ORIGINAL -j DROP
+    sudo iptables -I DOCKER-USER -s 10.20.27.171 -p tcp -m conntrack --ctorigdstport 8082 -j RETURN
+    sudo DEBIAN_FRONTEND=noninteractive apt install -y iptables-persistent
+    sudo netfilter-persistent save
+
+Resultaat in `sudo iptables -S DOCKER-USER` (volgorde telt: eerst RETURN, dan DROP), ook na een herstart van game01 ongewijzigd en niet dubbel:
+
+    -A DOCKER-USER -s 10.20.27.171/32 -p tcp -m conntrack --ctorigdstport 8082 -j RETURN
+    -A DOCKER-USER -p tcp -m conntrack --ctorigdstport 8082 --ctdir ORIGINAL -j DROP
+
+Controle dat de regels opgeslagen zijn: `sudo grep -c 'ctorigdstport 8082' /etc/iptables/rules.v4` geeft `2`.
+
+Bewijs (2026-12-08):
+
+| Test | Machine | Commando | Resultaat |
+|---|---|---|---|
+| Positief (edge01 mag) | edge01, 10.20.27.171 | `curl -sI --max-time 3 http://10.20.27.173:8082/ \| head -1` | `HTTP/1.1 200 OK` (voor en na herstart) |
+| Negatief (MAP-03, netwerkdeel) | pc bramlaptop (tunnel wt0, bron 10.21.2.100) | `curl.exe -sI --max-time 3 http://10.20.27.173:8082/` | geen antwoord, exitcode 28 (voor en na herstart) |
+| Via DNS + Traefik | pc bramlaptop | `curl.exe -sI --max-time 5 http://map.pixelpeak.test/` | `HTTP/1.1 200 OK` (voor en na herstart) |
+| Regressie Minecraft (voor herstart) | pc bramlaptop | `Test-NetConnection 10.20.27.173 -Port 25565 -InformationLevel Quiet` | `True` |
+| Regels na herstart | game01, 10.20.27.173 | `sudo iptables -S DOCKER-USER` | de twee 8082-regels, RETURN voor DROP, geen dubbele |
+
+Opmerkingen:
+- De regels matchen enkel poort 8082, dus Minecraft (25565) en SSH (22) worden er niet door geraakt.
+- MAP-03 is hiermee enkel voor het netwerkdeel bewezen. De header-spoofingtest (zelf aangeleverde identity-header) volgt in stap 025.
+- De Minecraft-poort 25565 is na de herstart van game01 niet opnieuw getest met `Test-NetConnection`; de container draaide wel (`docker ps`: minecraft Up).

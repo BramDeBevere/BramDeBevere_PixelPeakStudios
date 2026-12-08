@@ -1,6 +1,15 @@
+# Drie gescheiden Docker-netwerken op media01 (eis 5.3, stap 019.1)
 networks:
+  # applicatiecontainers (join-page, later Jellyfin en adminapp)
   apps:
     name: media01-apps
+  # Authentik server + worker
+  authentik:
+    name: media01-authentik
+  # PostgreSQL: enkel gedeeld met de Authentik-componenten, geen verbinding naar buiten
+  db:
+    name: media01-db
+    internal: true
 
 services:
   join-page:

@@ -353,8 +353,8 @@ resourcelimieten blijft. Behaald.
 **Voorwaarden:** 004.
 **Machine:** `media01`, IP `10.20.27.172`.
 
-- [ ] 019.1 Drie Docker-netwerken op media01: applicatiecontainers, Authentik server+worker, PostgreSQL
-      (enkel gedeeld met de Authentik-componenten die het nodig hebben) — geen databasepoort op de host.
+- [x] 019.1 Drie Docker-netwerken op media01: applicatiecontainers, Authentik server+worker, PostgreSQL
+      (enkel gedeeld met de Authentik-componenten die het nodig hebben) — geen databasepoort op de host. Gedaan 2026-12-08: netwerken apps, authentik en db (internal) gedefinieerd in media01/compose.yml; het bewijs met docker network inspect volgt in 019.2, want Compose maakt ongebruikte netwerken niet aan.
 - [ ] 019.2 Authentik (server + worker) + PostgreSQL via Compose, met `.env` (buiten Git) voor secrets en
       een bijgewerkte `.env.example`.
 - [ ] 019.3 Initiële setup/eerste beheerdersaccount van Authentik, bereikbaarheid intern bevestigen.

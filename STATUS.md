@@ -1,6 +1,6 @@
 # STATUS
 
-Laatst bijgewerkt: 2026-12-08, door AI-chat die stap 018 (backendisolatie wereldkaart game01) afrondde. Eerder op 2026-12-08: stap 017. Eerder op 2026-12-07: stap 016, stap 015 en stap 013. Op 2026-12-06: stap 011.4 en stap 014.
+Laatst bijgewerkt: 2026-12-08, door AI-chat die stap 019 (Authentik + PostgreSQL op media01) startte: 019.1 gedaan, 019.2 deels. Eerder op 2026-12-08: stap 018 en stap 017. Eerder op 2026-12-07: stap 016, stap 015 en stap 013. Op 2026-12-06: stap 011.4 en stap 014.
 Dit bestand is de actuele waarheid. Bij twijfel: dit bestand en de rest van de repo kloppen, niet een aanname.
 
 ## Wat werkt en getest is
@@ -18,6 +18,7 @@ Dit bestand is de actuele waarheid. Bij twijfel: dit bestand en de rest van de r
 - **Reverse-proxydocument**: `docs/access/reverse-proxy.md` bestaat (commit 0f5fb7b, 2026-12-07). De live config op edge01 is gecontroleerd en identiek aan `edge01/traefik/` in de repo. Nog niet gedaan in Traefik (staat eerlijk in sectie 6 van dat document): security headers, TLS op websecure, forward auth.
 - **Uitnodigingspagina**: gebouwd op media01 (nginx-container, aangepaste versie van de meegeleverde `index.html`, met deelnamevoorwaarden + duidelijke CTA toegevoegd). Inhoud voldoet aan eis 6.7 (geen formulierbackend/wachtwoorden/tokens/persoonsgegevens/database).
 - **Backendisolatie media01:8081 (WEB-02)**: opgelost en getest op 2026-12-06, ook na herstart van media01. Alleen edge01 (10.20.27.171) bereikt poort 8081 (200 OK), de pc krijgt een timeout. Recept en bewijs: `docs/operations/installation-runbook.md` sectie 12, oorzaak in decisions-log #20.
+- **Authentik + PostgreSQL (stap 019, deels)**: media01/compose.yml bevat nu postgresql (postgres:16-alpine, enkel netwerk media01-db, geen ports), authentik-server en authentik-worker (ghcr.io/goauthentik/server:2026.8.5, netwerken authentik + db, geen ports) en de named volumes authentik-db en authentik-data. Het bestand is op media01 gekopieerd (2916 bytes, identiek aan de repo). Op media01 staat ~/media01/.env met AUTHENTIK_SECRET_KEY (64 tekens) en POSTGRES_PASSWORD (48 tekens), rechten 600, buiten Git, zelf gegenereerd en nooit in een chat getoond. `sudo docker compose config --quiet` gaf CONFIG_OK. De stack is nog NIET gestart, dus 019.2 blijft open. Beslissing #30 (versies zijn nog niet tegen de officiele compose bevestigd).
 
 ## Open problemen (belangrijkste eerst)
 
@@ -52,7 +53,4 @@ Dit bestand is de actuele waarheid. Bij twijfel: dit bestand en de rest van de r
 
 ## Exacte volgende actie
 
-Stap 019 (Authentik + PostgreSQL installeren op media01, IP 10.20.27.172), te beginnen bij 019.1 (drie
-gescheiden Docker-netwerken, geen databasepoort op de host). Lees daarvoor de sectie van 019 in
-STAPPENPLAN.md, `media01/compose.yml`, `.env.example` en eis 5.3 en 6.2 in de opdracht. Stappen 013 t.e.m. 018
-zijn afgerond.
+Stap 019.2 afronden. Uitvoeren op media01 (10.20.27.172, prompt bram@media01:~/media01$): `sudo docker compose pull`, daarna `sudo docker compose up -d`, dan `sudo docker compose ps` en de logs van postgresql, authentik-server en authentik-worker bekijken. Faalt de pull op de tag 2026.8.5 of op postgres:16-alpine, kies dan een andere tag en pas beslissing #30 aan. Vink 019.2 pas af met bewijs (alle drie de containers Up, postgresql healthy, geen foutmeldingen in de logs, `ss -tuln` toont geen nieuwe poort op de host). Daarna 019.3 (Authentik tijdelijk enkel op 127.0.0.1:9000 binden en de eerste beheerder aanmaken via een SSH-tunnel vanaf de pc: `ssh -L 9000:127.0.0.1:9000 bram@10.20.27.172`) en 019.4 (CPU/geheugenlimieten, healthchecks). Let op: de Authentik-poorten moeten later, voor ze via edge01 gebruikt worden, met het DOCKER-USER-recept uit het runbook (sectie 12) enkel voor edge01 bereikbaar zijn. Lees: STAPPENPLAN.md sectie 019, media01/compose.yml, eis 5.3 en 6.2 in de opdracht.

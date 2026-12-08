@@ -1,4 +1,4 @@
-# Drie gescheiden Docker-netwerken op media01 (eis 5.3, stap 019.1)
+# media01: drie gescheiden Docker-netwerken (eis 5.3, stap 019.1) + Authentik en PostgreSQL (stap 019.2)
 networks:
   # applicatiecontainers (join-page, later Jellyfin en adminapp)
   apps:
@@ -11,6 +11,11 @@ networks:
     name: media01-db
     internal: true
 
+volumes:
+  # Nooit "docker compose down -v" gebruiken: dat wist de database en de Authentik-data
+  authentik-db:
+  authentik-data:
+
 services:
   join-page:
     image: nginx:1.27-alpine
@@ -22,3 +27,65 @@ services:
       - ./join-page/html:/usr/share/nginx/html:ro
     ports:
       - "10.20.27.172:8081:80"
+
+  # PostgreSQL: enkel op het interne db-netwerk, GEEN ports-sectie (geen databasepoort op de host)
+  postgresql:
+    image: postgres:16-alpine
+    container_name: authentik-db
+    restart: unless-stopped
+    networks:
+      - db
+    environment:
+      POSTGRES_USER: authentik
+      POSTGRES_DB: authentik
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD ontbreekt in .env}
+    volumes:
+      - authentik-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -d authentik -U authentik"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  # Authentik server: authentik-netwerk (toegang tot de IdP) + db-netwerk (database). Nog geen ports-sectie.
+  authentik-server:
+    image: ghcr.io/goauthentik/server:2026.8.5
+    container_name: authentik-server
+    restart: unless-stopped
+    command: server
+    networks:
+      - authentik
+      - db
+    environment:
+      AUTHENTIK_SECRET_KEY: ${AUTHENTIK_SECRET_KEY:?AUTHENTIK_SECRET_KEY ontbreekt in .env}
+      AUTHENTIK_POSTGRESQL__HOST: postgresql
+      AUTHENTIK_POSTGRESQL__USER: authentik
+      AUTHENTIK_POSTGRESQL__NAME: authentik
+      AUTHENTIK_POSTGRESQL__PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD ontbreekt in .env}
+    volumes:
+      - authentik-data:/data
+    depends_on:
+      postgresql:
+        condition: service_healthy
+
+  # Authentik worker: zelfde netwerken en image. Geen docker.sock-mount (geen privileges nodig, zie decisions-log).
+  authentik-worker:
+    image: ghcr.io/goauthentik/server:2026.8.5
+    container_name: authentik-worker
+    restart: unless-stopped
+    command: worker
+    networks:
+      - authentik
+      - db
+    environment:
+      AUTHENTIK_SECRET_KEY: ${AUTHENTIK_SECRET_KEY:?AUTHENTIK_SECRET_KEY ontbreekt in .env}
+      AUTHENTIK_POSTGRESQL__HOST: postgresql
+      AUTHENTIK_POSTGRESQL__USER: authentik
+      AUTHENTIK_POSTGRESQL__NAME: authentik
+      AUTHENTIK_POSTGRESQL__PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD ontbreekt in .env}
+    volumes:
+      - authentik-data:/data
+    depends_on:
+      postgresql:
+        condition: service_healthy

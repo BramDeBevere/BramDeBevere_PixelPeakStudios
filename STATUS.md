@@ -1,6 +1,6 @@
 # STATUS
 
-Laatst bijgewerkt: 2026-12-08, door AI-chat die stap 019 (Authentik + PostgreSQL op media01) startte: 019.1 t.e.m. 019.4 gedaan, stap 019 is afgerond (2026-12-09). Eerder op 2026-12-08: stap 018 en stap 017. Eerder op 2026-12-07: stap 016, stap 015 en stap 013. Op 2026-12-06: stap 011.4 en stap 014.
+Laatst bijgewerkt: 2026-12-09, door AI-chat die stap 019 (Authentik + PostgreSQL op media01) afrondde: 019.1 t.e.m. 019.4 gedaan. Eerder op 2026-12-08: stap 018 en stap 017. Eerder op 2026-12-07: stap 016, stap 015 en stap 013. Op 2026-12-06: stap 011.4 en stap 014.
 Dit bestand is de actuele waarheid. Bij twijfel: dit bestand en de rest van de repo kloppen, niet een aanname.
 
 ## Wat werkt en getest is

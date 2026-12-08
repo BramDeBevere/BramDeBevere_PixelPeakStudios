@@ -55,7 +55,7 @@ Andere bronnen krijgen een timeout, de route via Traefik (`map.pixelpeak.test`) 
 | Hostname | Dienst | Gepland in stap | Beveiliging volgens de opdracht |
 |---|---|---|---|
 | `jellyfin.pixelpeak.test` | Jellyfin op media01 | 022/023 | Traefik + Authentik OIDC |
-| `auth.pixelpeak.test` | Authentik op media01 | 019 | login- en enrollmentflows, beheer enkel IT |
+| `auth.pixelpeak.test` | Authentik op media01 | 019 (installatie klaar, route volgt in 024/025) | login- en enrollmentflows, beheer enkel IT |
 | `admin.pixelpeak.test` | Adminapp op media01 | 024 | forward auth + `pp-it-admins` + TOTP |
 
 Dit overzicht moet bij elke nieuwe route in dezelfde stap worden bijgewerkt.

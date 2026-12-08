@@ -195,3 +195,14 @@ Poort tijdelijk enkel op loopback: onder `authentik-server` staat `ports: - "127
 | Limieten (`docker inspect`) | server mem 1073741824 cpus 1.0, worker mem 805306368 cpus 0.5, database mem 402653184 cpus 0.5, join-page mem 67108864 cpus 0.25 |
 | Status na herstart met limieten | database, server en worker (healthy) |
 | Regressie backendisolatie | edge01 naar 10.20.27.172:8081 200 en Traefik join.pixelpeak.test 200; pc naar 8081 000; pc join.pixelpeak.test 200 |
+
+## 17. Authentik-groepen (stap 020.1, 2026-12-09)
+
+Machine: de pc `bramlaptop` (Chrome, via de SSH-tunnel naar `http://localhost:9000/`) en `media01`, 10.20.27.172 (databasecontrole). De Authentik-interface staat in het Nederlands; het menu is deels Engels. De groepen staan onder Map > Groepen (Engels: Directory > Groups).
+
+Aanmaken: knop "New Groep", enkel de naam ingevuld, supergebruiker-privileges uit, geen bovenliggende groep. Groepen: `pp-pending-players`, `pp-playtesters`, `pp-map-viewers`, `pp-media-users`, `pp-it-admins`. Ook pp-it-admins krijgt geen supergebruiker-rechten: die groep geeft enkel toegang tot de adminapp (stap 024).
+
+| Controle | Resultaat |
+|---|---|
+| Lijst Map > Groepen | 8 groepen: 3 standaardgroepen van Authentik en de 5 pp-groepen, alle pp-groepen 0 leden, supergebruiker Nee |
+| `sudo docker exec authentik-db psql -U authentik -d authentik -c "SELECT name, is_superuser FROM authentik_core_group ORDER BY name;"` op media01 | 8 rijen, enkel authentik Admins heeft is_superuser = t, de andere zeven f |

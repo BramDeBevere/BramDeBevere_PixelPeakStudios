@@ -1,6 +1,6 @@
 # STATUS
 
-Laatst bijgewerkt: 2026-12-09, door AI-chat die stap 019 (Authentik + PostgreSQL op media01) afrondde: 019.1 t.e.m. 019.4 gedaan. Eerder op 2026-12-08: stap 018 en stap 017. Eerder op 2026-12-07: stap 016, stap 015 en stap 013. Op 2026-12-06: stap 011.4 en stap 014.
+Laatst bijgewerkt: 2026-12-09, door AI-chat die stap 020 (Authentik: groepen, testidentiteiten, enrollmentflow) startte: 020.1 gedaan. Eerder op 2026-12-09: stap 019 (019.1 t.e.m. 019.4). Eerder op 2026-12-08: stap 018 en stap 017. Eerder op 2026-12-07: stap 016, stap 015 en stap 013. Op 2026-12-06: stap 011.4 en stap 014.
 Dit bestand is de actuele waarheid. Bij twijfel: dit bestand en de rest van de repo kloppen, niet een aanname.
 
 ## Wat werkt en getest is
@@ -20,10 +20,14 @@ Dit bestand is de actuele waarheid. Bij twijfel: dit bestand en de rest van de r
 - **Backendisolatie media01:8081 (WEB-02)**: opgelost en getest op 2026-12-06, ook na herstart van media01. Alleen edge01 (10.20.27.171) bereikt poort 8081 (200 OK), de pc krijgt een timeout. Recept en bewijs: `docs/operations/installation-runbook.md` sectie 12, oorzaak in decisions-log #20.
 - **Authentik + PostgreSQL (stap 019, afgerond 2026-12-09)**: media01/compose.yml bevat nu postgresql (postgres:16-alpine, enkel netwerk media01-db, geen ports), authentik-server en authentik-worker (ghcr.io/goauthentik/server:2026.8.5, netwerken authentik + db; enkel de server publiceert 127.0.0.1:9000) en de named volumes authentik-db en authentik-data. Het bestand is op media01 gekopieerd (2916 bytes, identiek aan de repo). Op media01 staat ~/media01/.env met AUTHENTIK_SECRET_KEY (64 tekens) en POSTGRES_PASSWORD (48 tekens), rechten 600, buiten Git, zelf gegenereerd en nooit in een chat getoond. `sudo docker compose config --quiet` gaf CONFIG_OK. Stack gestart op 2026-12-08: alle drie de Authentik-containers (healthy) na de eerste migraties (de worker gaf tijdens de migraties tijdelijk fouten, zie beslissing #31), media01-db is internal en bevat enkel de drie Authentik-containers, op de host staat enkel 127.0.0.1:9000 (tijdelijk, voor de beheerder via een SSH-tunnel), geen 5432 of 9443, labadres :9000 geeft geen verbinding (getest vanaf edge01 en de pc). Beheerder akadmin is aangemaakt (wachtwoord enkel bij de student). Limieten: server 1024m/1.0 cpu, worker 768m/0.5, database 384m/0.5, join-page 64m/0.25. Regressie na herstart: join-page 8081 200 vanaf edge01, timeout vanaf de pc, join.pixelpeak.test 200. De basis-URL van Authentik staat op http://localhost:9000 en moet veranderen zodra Authentik via Traefik bereikbaar wordt (stap 024/025). Beslissing #32. Beslissingen #30 en #31. Bewijs: runbook sectie 16.
 
+- **Authentik-groepen (stap 020.1, 2026-12-09):** de vijf groepen pp-pending-players, pp-playtesters, pp-map-viewers, pp-media-users en pp-it-admins bestaan, aangemaakt in de Authentik-webinterface (Map > Groepen), zonder supergebruiker-privileges en zonder bovenliggende groep, alle met 0 leden. Bevestigd in de interface (8 groepen) en in de database: enkel authentik Admins heeft is_superuser = t. De interface van Authentik staat in het Nederlands (deels Engels in het menu). Bewijs: runbook sectie 17.
+
 ## Open problemen (belangrijkste eerst)
 
 1. **dnsmasq-lab en dnsmasq-ts botsen bij gelijktijdige (her)start** op hetzelfde pidbestand `/var/run/dnsmasq.pid`: de tweede instantie faalt een seconde en systemd start hem vanzelf opnieuw. Gezien op 2026-12-07, geen blijvende schade. Oplossing: een eigen `pid-file` per instantie in de twee conf-bestanden en services, nog niet gedaan.
 2. **Openstaande vragen aan de docent** (nog niet gesteld/beantwoord — zie hieronder). Tot een antwoord binnen is, werkt het project verder op basis van gedocumenteerde aannames.
+
+3. **Klokverschil tussen media01 en de pc:** het Authentik-dashboard (2026-12-09) toont de waarschuwing "Server en client liggen meer dan 5 seconden uit elkaar". Dit is onzeker en nog niet onderzocht. Het kan TOTP in stap 024 verstoren. Te controleren met timedatectl op media01 en de klok van de pc, voor stap 024.
 
 ## Openstaande vragen aan de docent (nog niet gesteld)
 
@@ -53,4 +57,4 @@ Dit bestand is de actuele waarheid. Bij twijfel: dit bestand en de rest van de r
 
 ## Exacte volgende actie
 
-Stap 020 (Authentik: groepen, testidentiteiten, enrollmentflow), te beginnen bij 020.1 (groepen pp-pending-players, pp-playtesters, pp-map-viewers, pp-media-users, pp-it-admins). Lees STAPPENPLAN.md sectie 020 en eis 6.6 in de opdracht. Authentik bereik je vanaf de pc via een SSH-tunnel: in een apart PowerShell-venster `ssh -N -L 9000:127.0.0.1:9000 bram@10.20.27.172` (laten openstaan), dan in Chrome http://localhost:9000/ en inloggen als akadmin (wachtwoord bij de student, nooit in de chat). Uitnodigingslinks en tokens nooit in Git of screenshots (eis 6.6). Let op: de poort 127.0.0.1:9000 is tijdelijk; voor stap 024/025 moet Authentik via edge01 bereikbaar worden met het DOCKER-USER-recept (runbook sectie 12) en een eigen hostnaam.
+Stap 020, verder bij 020.2 (minstens vijf testidentiteiten: pending, playtester, media, map en IT-admin, aan te maken onder Map > Gebruikers). 020.1 is gedaan (de vijf groepen bestaan). Lees STAPPENPLAN.md sectie 020 en eis 6.6 in de opdracht. Authentik bereik je vanaf de pc via een SSH-tunnel: in een apart PowerShell-venster `ssh -N -L 9000:127.0.0.1:9000 bram@10.20.27.172` (laten openstaan), dan in Chrome http://localhost:9000/ en inloggen als akadmin (wachtwoord bij de student, nooit in de chat). Uitnodigingslinks en tokens nooit in Git of screenshots (eis 6.6). Let op: de poort 127.0.0.1:9000 is tijdelijk; voor stap 024/025 moet Authentik via edge01 bereikbaar worden met het DOCKER-USER-recept (runbook sectie 12) en een eigen hostnaam.

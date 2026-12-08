@@ -376,7 +376,7 @@ enrollmentflow (eis 6.6).
 **Machine:** `media01` via de Authentik-webinterface (toegankelijk voor de student via browser; voor jou als
 AI enkel relevant als er CLI/API-stappen nodig zijn op de VM zelf).
 
-- [ ] 020.1 Groepen aanmaken: `pp-pending-players`, `pp-playtesters`, `pp-map-viewers`, `pp-media-users`,
+- [x] 020.1 (gedaan 2026-12-09, bewijs: runbook sectie 17) Groepen aanmaken: `pp-pending-players`, `pp-playtesters`, `pp-map-viewers`, `pp-media-users`,
       `pp-it-admins`.
 - [ ] 020.2 Minstens vijf testidentiteiten (pending, playtester, media, map, IT-admin).
 - [ ] 020.3 Enrollmentflow bouwen: uitnodiging (eenmalig/kort geldig, nooit een herbruikbare link in Git/

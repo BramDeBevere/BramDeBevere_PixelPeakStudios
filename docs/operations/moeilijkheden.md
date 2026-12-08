@@ -1,0 +1,23 @@
+# Moeilijkheden die we tegenkwamen
+
+Korte en simpele lijst. Per punt: wat gebeurde er, en wat was de oplossing. Voor het procesdossier (stap 031) en het incidentrapport (stap 028). Nieuwe punten onderaan toevoegen.
+
+## Stap 014 en 018: backendisolatie
+
+- **Probleem:** een firewallregel op poort 8081 werkte niet.
+- **Oorzaak:** Docker verandert de poort (DNAT) voor de DOCKER-USER-keten. Daarna blokkeerde de regel ook de antwoordpakketten van de container.
+- **Oplossing:** `--ctorigdstport` in plaats van `--dport`, en `--ctdir ORIGINAL` bij de DROP-regel. Zie decisions-log #19 en #20 en runbook sectie 12.
+
+## PowerShell-scripts die bestanden aanpassen (2026-12-07)
+
+- **Probleem:** een eigen functie `Rd` werd overruled door de ingebouwde alias en maakte zeven bestanden leeg. Ook verknoeide `Get-Content` zonder encoding de accenten.
+- **Oplossing:** geen functienamen die op aliassen lijken, en altijd `[System.IO.File]::ReadAllText` en `WriteAllText` met UTF-8 zonder BOM. Script eerst opslaan als .ps1. Zie START.md sectie 3.
+
+## Stap 019: Authentik en PostgreSQL
+
+- **STATUS.md liep achter:** zei dat 019.1 nog moest, terwijl die al klaar was. Oplossing: STATUS.md bijwerken na elke tussenstand.
+- **Versie niet gecontroleerd:** de officiele Authentik-compose was niet op te halen. De versie 2026.8.5 komt uit de GitHub-releasepagina. De pull en de start slaagden wel. Zie decisions-log #30.
+- **Worker gaf fouten bij de eerste start:** `authentik_tasks_workerstatus does not exist` en `unhealthy`. Oorzaak: de server was nog de databasemigraties aan het uitvoeren. Oplossing: ongeveer 5 minuten wachten, daarna alles `healthy`. Zie decisions-log #31.
+- **`5432/tcp` in `docker compose ps`:** lijkt een gepubliceerde poort, maar is enkel de interne poort van het image. Op de host staat niets (controle met `ss -tuln`).
+- **Setup-pad werd geweigerd:** `/if/flow/initial-setup/` gaf Aanvraag is geweigerd. De root-URL `http://localhost:9000/` werkte wel.
+- **`is_superuser` bestaat niet op de gebruiker:** deze Authentik-versie bewaart het op de groep. Controle via `authentik_core_group`.

@@ -158,3 +158,23 @@ Opmerkingen:
 - De regels matchen enkel poort 8082, dus Minecraft (25565) en SSH (22) worden er niet door geraakt.
 - MAP-03 is hiermee enkel voor het netwerkdeel bewezen. De header-spoofingtest (zelf aangeleverde identity-header) volgt in stap 025.
 - De Minecraft-poort 25565 is na de herstart van game01 niet opnieuw getest met `Test-NetConnection`; de container draaide wel (`docker ps`: minecraft Up).
+
+## 16. Authentik + PostgreSQL op media01 (stap 019.1 en 019.2)
+
+Machine: `media01`, 10.20.27.172, map `~/media01` (bestanden: `compose.yml` in Git, `.env` niet in Git). Keuzes: decisions-log #30 en #31.
+
+Het `.env` maak je op de VM zelf met willekeurige waarden, zonder ze te tonen: `umask 077`, dan `printf ... "$(openssl rand -hex 32)" "$(openssl rand -hex 24)" > .env`. Controle: `ls -l .env` toont `-rw-------`, `awk -F= '{print $1, length($2)}' .env` toont 64 en 48 tekens, `sudo docker compose config --quiet` geeft geen fout. Starten: `sudo docker compose pull`, `sudo docker compose up -d`. Gebruik nooit `docker compose down -v`: dat wist de database en de Authentik-data.
+
+Bewijs (2026-12-08):
+
+| Controle | Resultaat |
+|---|---|
+| `docker compose ps` na ongeveer 5 minuten | authentik-db, authentik-server en authentik-worker (healthy), join-page ongewijzigd Up |
+| `docker network inspect media01-db` | Internal true, enkel authentik-db, authentik-server en authentik-worker |
+| `docker network inspect media01-authentik` | Internal false, enkel authentik-server en authentik-worker |
+| `docker network inspect media01-apps` | Internal false, enkel join-page |
+| `sudo ss -tuln` | geen nieuwe poorten, 5432/9000/9443 niet aanwezig op de host (de database toont enkel 5432/tcp als interne imagepoort in `docker compose ps`) |
+| Logs na het opstarten | 0 workerstatus-regels en 0 error-regels in 40 seconden; 777 migraties in de database |
+| `docker inspect` restart policy | unless-stopped op alle drie; geheugenlimiet nog 0 (volgt in 019.4) |
+
+Opstartruis: de eerste 3 tot 5 minuten geeft de worker fouten omdat de server nog migreert (decisions-log #31).

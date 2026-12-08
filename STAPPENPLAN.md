@@ -355,9 +355,9 @@ resourcelimieten blijft. Behaald.
 
 - [x] 019.1 Drie Docker-netwerken op media01: applicatiecontainers, Authentik server+worker, PostgreSQL
       (enkel gedeeld met de Authentik-componenten die het nodig hebben) — geen databasepoort op de host. Gedaan 2026-12-08: netwerken apps, authentik en db (internal) gedefinieerd in media01/compose.yml; het bewijs met docker network inspect volgt in 019.2, want Compose maakt ongebruikte netwerken niet aan.
-- [ ] 019.2 Authentik (server + worker) + PostgreSQL via Compose, met `.env` (buiten Git) voor secrets en
+- [x] 019.2 Authentik (server + worker) + PostgreSQL via Compose, met `.env` (buiten Git) voor secrets en
       een bijgewerkte `.env.example`.
-      Gedeeltelijk gedaan 2026-12-08: compose.yml uitgebreid (postgresql, authentik-server, authentik-worker, geen ports), .env aangemaakt op media01, .env.example bijgewerkt, CONFIG_OK. Nog te doen: stack starten (pull + up -d) en bewijzen dat alles draait, daarna afvinken.
+      Gedeeltelijk gedaan 2026-12-08: compose.yml uitgebreid (postgresql, authentik-server, authentik-worker, geen ports), .env aangemaakt op media01, .env.example bijgewerkt, CONFIG_OK. Afgerond 2026-12-08: pull en up -d geslaagd, authentik-db, authentik-server en authentik-worker (healthy), netwerken bevestigd met docker network inspect (media01-db intern en enkel de drie Authentik-containers), geen hostpoort 5432/9000/9443 (ss -tuln), restart policy unless-stopped. Bewijs: docs/operations/installation-runbook.md sectie 16.
 - [ ] 019.3 Initiële setup/eerste beheerdersaccount van Authentik, bereikbaarheid intern bevestigen.
 - [ ] 019.4 CPU/geheugenlimieten en restart policy/healthchecks waar zinvol (eis 6.2).
 

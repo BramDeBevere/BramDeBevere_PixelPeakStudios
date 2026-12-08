@@ -178,3 +178,20 @@ Bewijs (2026-12-08):
 | `docker inspect` restart policy | unless-stopped op alle drie; geheugenlimiet nog 0 (volgt in 019.4) |
 
 Opstartruis: de eerste 3 tot 5 minuten geeft de worker fouten omdat de server nog migreert (decisions-log #31).
+
+### 16.1 Eerste beheerder en limieten (stap 019.3 en 019.4, 2026-12-09)
+
+Machine: `media01`, 10.20.27.172, map `~/media01`; tunnel en browser op de pc `bramlaptop`. Keuzes: decisions-log #32.
+
+Poort tijdelijk enkel op loopback: onder `authentik-server` staat `ports: - "127.0.0.1:9000:9000"`. Vanaf de pc: `ssh -N -L 9000:127.0.0.1:9000 bram@10.20.27.172`, daarna in Chrome `http://localhost:9000/`. Het pad `/if/flow/initial-setup/` gaf Aanvraag is geweigerd, de root-URL werkte. Het beheerderswachtwoord kiest de student zelf en wordt nergens gedeeld.
+
+| Controle | Resultaat |
+|---|---|
+| Dashboard na de setup | ingelogd als akadmin, 0 applicaties (verwacht bij een verse installatie) |
+| Database: gebruikers en groepen | akadmin actief, groep authentik Admins heeft is_superuser (deze versie bewaart de vlag op de groep, niet op de gebruiker) |
+| `ss -tuln` op media01 | enkel 127.0.0.1:9000 en 10.20.27.172:8081, geen 5432 of 9443 |
+| `/-/health/ready/` op 127.0.0.1:9000 | 200 |
+| Labadres 10.20.27.172:9000 vanaf media01 zelf, edge01 en de pc | geen verbinding (000) |
+| Limieten (`docker inspect`) | server mem 1073741824 cpus 1.0, worker mem 805306368 cpus 0.5, database mem 402653184 cpus 0.5, join-page mem 67108864 cpus 0.25 |
+| Status na herstart met limieten | database, server en worker (healthy) |
+| Regressie backendisolatie | edge01 naar 10.20.27.172:8081 200 en Traefik join.pixelpeak.test 200; pc naar 8081 000; pc join.pixelpeak.test 200 |

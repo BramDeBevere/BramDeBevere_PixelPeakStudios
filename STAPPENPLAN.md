@@ -26,7 +26,7 @@ staan in `START.md` sectie 4 — volg die strikt.
 - [x] 016 Backendisolatie/poortcontrole game01 (RCON, SEC-01/SEC-02) - afgerond 2026-12-07
 - [x] 017 Wereldkaartservice op game01 (zonder forward auth) - afgerond 2026-12-08
 - [x] 018 Backendisolatie wereldkaart (game01) - afgerond 2026-12-08
-- [ ] 019 Authentik + PostgreSQL installeren op media01
+- [x] 019 Authentik + PostgreSQL installeren op media01 - afgerond 2026-12-09
 - [ ] 020 Authentik: groepen, testidentiteiten, enrollmentflow
 - [ ] 021 Authentik: lifecycle en audit documenteren
 - [ ] 022 Jellyfin op media01 (zonder OIDC)
@@ -358,8 +358,8 @@ resourcelimieten blijft. Behaald.
 - [x] 019.2 Authentik (server + worker) + PostgreSQL via Compose, met `.env` (buiten Git) voor secrets en
       een bijgewerkte `.env.example`.
       Gedeeltelijk gedaan 2026-12-08: compose.yml uitgebreid (postgresql, authentik-server, authentik-worker, geen ports), .env aangemaakt op media01, .env.example bijgewerkt, CONFIG_OK. Afgerond 2026-12-08: pull en up -d geslaagd, authentik-db, authentik-server en authentik-worker (healthy), netwerken bevestigd met docker network inspect (media01-db intern en enkel de drie Authentik-containers), geen hostpoort 5432/9000/9443 (ss -tuln), restart policy unless-stopped. Bewijs: docs/operations/installation-runbook.md sectie 16.
-- [ ] 019.3 Initiële setup/eerste beheerdersaccount van Authentik, bereikbaarheid intern bevestigen.
-- [ ] 019.4 CPU/geheugenlimieten en restart policy/healthchecks waar zinvol (eis 6.2).
+- [x] 019.3 Initiële setup/eerste beheerdersaccount van Authentik, bereikbaarheid intern bevestigen. Gedaan 2026-12-09: authentik-server publiceert tijdelijk enkel 127.0.0.1:9000, eerste beheerder akadmin aangemaakt via SSH-tunnel en http://localhost:9000/ (het pad /if/flow/initial-setup/ gaf Aanvraag is geweigerd), ingelogd op het dashboard, groep authentik Admins is superuser, labadres :9000 geeft geen verbinding. Bewijs: runbook sectie 16.
+- [x] 019.4 CPU/geheugenlimieten en restart policy/healthchecks waar zinvol (eis 6.2). Gedaan 2026-12-09: mem_limit en cpus op alle vier de containers, healthchecks bestaan voor database, server en worker, restart policy unless-stopped. Bewijs: runbook sectie 16.
 
 **Klaar als:** Authentik + PostgreSQL draaien, de netwerkscheiding is te bevestigen met `docker network
 inspect`, en er is geen databasepoort op de VM-host gepubliceerd.

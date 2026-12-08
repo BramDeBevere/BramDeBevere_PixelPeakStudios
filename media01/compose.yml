@@ -20,6 +20,8 @@ services:
   join-page:
     image: nginx:1.27-alpine
     container_name: join-page
+    mem_limit: 64m
+    cpus: 0.25
     restart: unless-stopped
     networks:
       - apps
@@ -32,6 +34,8 @@ services:
   postgresql:
     image: postgres:16-alpine
     container_name: authentik-db
+    mem_limit: 384m
+    cpus: 0.5
     restart: unless-stopped
     networks:
       - db
@@ -52,8 +56,13 @@ services:
   authentik-server:
     image: ghcr.io/goauthentik/server:2026.8.5
     container_name: authentik-server
+    mem_limit: 1024m
+    cpus: 1.0
     restart: unless-stopped
     command: server
+    # tijdelijk (019.3): enkel loopback, bereikbaar via SSH-tunnel vanaf de pc
+    ports:
+      - "127.0.0.1:9000:9000"
     networks:
       - authentik
       - db
@@ -73,6 +82,8 @@ services:
   authentik-worker:
     image: ghcr.io/goauthentik/server:2026.8.5
     container_name: authentik-worker
+    mem_limit: 768m
+    cpus: 0.5
     restart: unless-stopped
     command: worker
     networks:

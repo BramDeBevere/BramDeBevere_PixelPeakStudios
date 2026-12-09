@@ -379,10 +379,10 @@ AI enkel relevant als er CLI/API-stappen nodig zijn op de VM zelf).
 - [x] 020.1 (gedaan 2026-12-09, bewijs: runbook sectie 17) Groepen aanmaken: `pp-pending-players`, `pp-playtesters`, `pp-map-viewers`, `pp-media-users`,
       `pp-it-admins`.
 - [x] 020.2 (gedaan 2026-12-09, bewijs: runbook sectie 18) Minstens vijf testidentiteiten (pending, playtester, media, map, IT-admin).
-- [ ] 020.3 Enrollmentflow bouwen: uitnodiging (eenmalig/kort geldig, nooit een herbruikbare link in Git/
+- [x] 020.3 (gedaan 2026-12-09, bewijs: runbook sectie 19) Enrollmentflow bouwen: uitnodiging (eenmalig/kort geldig, nooit een herbruikbare link in Git/
       screenshots) → zelfregistratie → automatisch in `pp-pending-players` zonder rechten → IT-beheerder
       kent nadien pas groepen toe.
-- [ ] 020.4 Testen: geldige uitnodiging werkt (IAM-03), ongeldige/verlopen/hergebruikte uitnodiging wordt
+- [x] 020.4 (gedaan 2026-12-09, IAM-03 en IAM-04 bewezen, IAM-05 voor zover nu mogelijk, zie runbook sectie 19 en decisions-log #35; het bewijs richting Jellyfin, kaart en adminapp volgt in 023 tot en met 025) Testen: geldige uitnodiging werkt (IAM-03), ongeldige/verlopen/hergebruikte uitnodiging wordt
       geweigerd (IAM-04), een pending-account heeft nog geen enkele toegang (IAM-05).
 - [ ] 020.5 Bewijzen dat `pp-playtesters` op zichzelf geen Jellyfin- of kaarttoegang geeft (apart van de
       bedoelde groepen).

@@ -57,6 +57,28 @@ De vijf testgebruikers zijn van het type Internal User, elk in precies een groep
 | `media01-apps` | Docker-netwerk voor de applicatiecontainers, nu enkel de join-page. |
 | `authentik-db` en `authentik-data` (volumes) | De named volumes in Compose voor de database en de Authentik-data. Nooit `docker compose down -v` gebruiken, dat wist ze. |
 
+## Enrollmentflow (stap 020.3, Flows and Stages)
+
+| Naam | Wat het is |
+|---|---|
+| `pp-enrollment` | De flow (Designation Enrollment, titel PixelPeak Enrollment, Authentication: No requirement) waarmee een kandidaat met een uitnodiging een account aanmaakt |
+| `pp-enrollment-invitation` | Invitation Stage, order 10. Een uitnodiging is verplicht (Continue flow without invitation staat uit) |
+| `pp-enrollment-prompt` | Prompt Stage, order 20, met 5 eigen velden. Validation Policies staat bewust leeg (anders crasht de flow, zie decisions-log #35) |
+| `pp-enrollment-field-username`, `-name`, `-email`, `-password`, `-password-repeat` | De 5 Prompts (velden) met de veldsleutels username, name, email, password en password_repeat |
+| `pp-enrollment-write` | User Write Stage, order 30: maakt de gebruiker aan als Internal User, inactief, in groep `pp-pending-players`. Geen User Login stage erna |
+
+## Uitnodigingen (Directory > Invitations)
+
+`pp-test-enrollment-NN` zijn testuitnodigingen: eenmalig (Single use) en kort geldig. Na gebruik verwijdert Authentik ze zelf. `pp-test-enrollment-expired` was een uitnodiging die bewust verliep, voor de test van een verlopen uitnodiging. De links staan nooit in Git of in de chat.
+
+## Accounts uit de enrollmentflow
+
+| Gebruiker | Wat het is | Groep |
+|---|---|---|
+| `nietmijnpp01` | Testkandidaat die via een uitnodiging registreerde, inactief, bewaard als bewijs voor IAM-03 en IAM-05 | `pp-pending-players` |
+| `pp-demo-candidate11` | Eerdere testregistratie, inactief | `pp-pending-players` |
+| `AnonymousUser` | Systeemaccount van Authentik zelf, niet van ons | geen |
+
 ## Nog te maken
 
-De namen van de enrollmentflow en de uitnodigingen (stap 020.3) en van de applicaties, providers en outpost (stappen 023 tot en met 025) komen hier bij zodra ze bestaan.
+De namen van applicaties, providers en outpost (stappen 023 tot en met 025) komen hier bij zodra ze bestaan.

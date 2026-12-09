@@ -11,7 +11,7 @@ Korte en simpele lijst. Per punt: wat gebeurde er, en wat was de oplossing. Voor
 ## PowerShell-scripts die bestanden aanpassen (2026-12-07)
 
 - **Probleem:** een eigen functie `Rd` werd overruled door de ingebouwde alias en maakte zeven bestanden leeg. Ook verknoeide `Get-Content` zonder encoding de accenten.
-- **Oplossing:** geen functienamen die op aliassen lijken, en altijd `[System.IO.File]::ReadAllText` en `WriteAllText` met UTF-8 zonder BOM. Script eerst opslaan als .ps1. Zie START.md sectie 3.
+- **Oplossing:** geen functienamen die op aliassen lijken, en altijd `[System.IO.File]::ReadAllText` en `WriteAllText` met UTF-8 zonder BOM. Zie START.md sectie 3.
 
 ## Stap 019: Authentik en PostgreSQL
 
@@ -27,3 +27,10 @@ Korte en simpele lijst. Per punt: wat gebeurde er, en wat was de oplossing. Voor
 - **Groep niet te kiezen bij het aanmaken:** het formulier voor een nieuwe gebruiker heeft geen groepenveld. Oplossing: de gebruiker eerst aanmaken en de groep achteraf toevoegen via het tabblad voor groepen van de gebruiker.
 - **Tabelnaam gegokt en fout:** de AI vermoedde een tabel authentik_core_user_ak_groups, maar de koppeltabel heet authentik_core_user_groups. Oplossing: eerst de tabellen opsommen met \dt authentik_core_* en pas daarna de query schrijven. Zie runbook sectie 18.
 - **.ps1-bestand als download was onhandig:** de student wil geen .ps1-bestanden meer. Oplossing: een groot PowerShell-commando in een scriptblok. Zie START.md sectie 3.
+
+## Stap 020.3 en 020.4: enrollmentflow
+
+- **Probleem:** de eerste testregistratie crashte met AnonymousUser en group_attributes.
+- **Oorzaak:** de Prompt Stage had bij Validation Policies 15 policies voorgeselecteerd. Oplossing: de selectie leegmaken (0 items) en opslaan. Zie decisions-log #35 en runbook sectie 19.
+- **Ongeldig wachtwoord bij inloggen:** geen fout. Het nieuwe account is bewust inactief, dus inloggen kan niet tot een beheerder het activeert.
+- **Controlequery gaf 0 rijen:** er werd op een andere gebruikersnaam gezocht dan de student had ingevuld. Eerst de echte naam nagaan (Directory > Users).

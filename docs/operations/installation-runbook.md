@@ -217,3 +217,24 @@ Aanmaken per gebruiker: onder Directory > Users een nieuwe gebruiker maken (wiza
 |---|---|
 | `sudo docker exec authentik-db psql -U authentik -d authentik -c "SELECT u.username, g.name FROM authentik_core_user_groups ug JOIN authentik_core_user u ON u.id = ug.user_id JOIN authentik_core_group g ON g.group_uuid = ug.group_id WHERE u.username LIKE 'pp-test-%' ORDER BY u.username, g.name;"` op media01 | 5 rijen, elke gebruiker precies een groep: pp-test-itadmin pp-it-admins, pp-test-map pp-map-viewers, pp-test-media pp-media-users, pp-test-pending pp-pending-players, pp-test-playtester pp-playtesters |
 | `sudo docker exec authentik-db psql -U authentik -d authentik -c "SELECT name, is_superuser FROM authentik_core_group ORDER BY name;"` op media01 | 8 rijen, enkel authentik Admins heeft is_superuser = t, de andere zeven f |
+
+## 19. Enrollmentflow pp-enrollment testen (stap 020.3 en 020.4, 2026-12-09)
+
+Machine: de pc `bramlaptop` (Chrome, via de SSH-tunnel naar `http://localhost:9000/`) en `media01`, 10.20.27.172 (databasecontrole). Beslissing: decisions-log #35.
+
+**Oorzaak van de eerste crash (AnonymousUser, group_attributes):** de Prompt Stage `pp-enrollment-prompt` had bij Validation Policies standaard 15 policies voorgeselecteerd (zelfde UI-gebrek als bij Fields). Na het leegmaken (Selected Policies: 0 items) en opslaan verdween de fout. De logs wezen naar `default-user-settings-authorization`; welke van de 15 policies precies de bron was, is niet apart getest.
+
+| Test | Wat gedaan | Resultaat |
+|---|---|---|
+| IAM-03 | Registratie in een incognitovenster met een eenmalige, kort geldige uitnodiging (laatste: `pp-test-enrollment-03`) | Account `nietmijnpp01` aangemaakt, is_active = f, precies een groep: `pp-pending-players` (databasequery op media01, 1 rij). Eerdere registratie: `pp-demo-candidate11`, ook inactief |
+| IAM-04 hergebruikt | Dezelfde link opnieuw geopend | Aanvraag is geweigerd, Ongeldige uitnodiging/uitnodiging niet gevonden, geen extra account |
+| IAM-04 ongeldig | Link met een verzonnen token (nullen) in `?itoken=` | Dezelfde weigering |
+| IAM-04 verlopen | `pp-test-enrollment-expired`, ongeveer 3 minuten geldig, na ongeveer 5 minuten geopend | Dezelfde weigering, geen extra account |
+| IAM-05 (voor zover nu mogelijk) | Inloggen als `nietmijnpp01` terwijl het account inactief is | 3x Failed login (Events > Logs, stage default-authentication-password, wachtwoord gemaskeerd). Na activeren lukte inloggen, na deactiveren weer niet: de oorzaak is is_active |
+| IAM-05 (vervolg) | Account tijdelijk actief, `/if/admin/` geopend | Doorverwezen naar het gebruikersdashboard met Geen beschikbare toepassingen: geen beheer, geen applicaties. Groep `pp-pending-players` heeft is_superuser = f |
+
+Auditevents (Events > Logs): Model created door akadmin (uitnodiging), Invitation used en direct daarna Model deleted (een single-use uitnodiging ruimt zichzelf op), Model created, Model updated en User was written to voor het nieuwe account, Failed login.
+
+Beperkingen: (1) in alle events staat als Client IP `::ffff:172.20.0.1`, waarschijnlijk de Docker-gateway en niet het IP van de pc, dus de bron is in de audit niet herleidbaar (oorzaak nog niet onderzocht). (2) IAM-05 richting Jellyfin, kaart, adminapp en Minecraft is pas volledig te bewijzen in de stappen 023 tot en met 025.
+
+Staat na de test: `nietmijnpp01` en `pp-demo-candidate11` bestaan nog, beide inactief, bewust bewaard als bewijs.

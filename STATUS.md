@@ -59,6 +59,8 @@ Dit bestand is de actuele waarheid. Bij twijfel: dit bestand en de rest van de r
 
 ## Lopend onderzoek 020.4 (niet opgelost - hier verdergaan in een nieuwe chat)
 
+TL;DR voor een nieuwe chat: lees dit hele stuk, maar de allereerste letterlijke actie waar we nu staan is: in Chrome, ingelogd als akadmin, naar Flows and Stages > Stages > `pp-enrollment-prompt` > Edit Stage, helemaal naar onderen scrollen voorbij `Fields`, en kijken of er een veld `Validation Policies` bestaat en wat erin staat. Dat is nog niet gecontroleerd en nog niets is hieraan aangepast. Alles daarna (nieuwe test, IAM-04, IAM-05) wacht hierop.
+
 Context: 020.3 (enrollmentflow bouwen) is structureel klaar. 020.4 (testen) is gestart maar loopt vast op een fout tijdens de eerste testregistratie (IAM-03). Dit stuk bevat alles wat al geprobeerd is, zodat een nieuwe chat niets hoeft te herhalen.
 
 ### Wat is opgebouwd (020.3, werkt tot hiertoe zonder foutmelding)
@@ -67,7 +69,7 @@ Context: 020.3 (enrollmentflow bouwen) is structureel klaar. 020.4 (testen) is g
 - Stages, aangemaakt en in deze volgorde gebonden aan de flow (Stage Bindings):
   - Order 10: `pp-enrollment-invitation` (Invitation Stage, "Continue flow without invitation" UIT - verplichte uitnodiging).
   - Order 20: `pp-enrollment-prompt` (Prompt Stage) met 5 eigen Prompts (bewust niet de vergrendelde standaardvelden van Authentik hergebruikt): `pp-enrollment-field-username` (Field Key `username`, Order 100), `pp-enrollment-field-name` (`name`, Order 200), `pp-enrollment-field-email` (`email`, Order 300), `pp-enrollment-field-password` (`password`, Order 400), `pp-enrollment-field-password-repeat` (`password_repeat`, Order 500).
-  - Order 30: `pp-enrollment-write` (User Write Stage). Instellingen: "User creation mode" = Create users when required, "Create users as inactive" = AAN (bewuste keuze: een nieuw, nog niet goedgekeurd account kan dan helemaal niet inloggen - een IT-beheerder moet het account later dus zowel activeren als de juiste groep toekennen), "User type" = Internal, "Group" = `pp-pending-players` (nieuwe gebruikers komen automatisch in deze groep).
+  - Order 30: `pp-enrollment-write` (User Write Stage). Instellingen: "User creation mode" = Create users when required, "Create users as inactive" = AAN (bewuste keuze: een nieuw, nog niet goedgekeurd account kan dan helemaal niet inloggen - een IT-beheerder moet het account later dus zowel activeren als de juiste groep toekennen), "User type" = Internal, "Group" = `pp-pending-players` (nieuwe gebruikers komen automatisch in deze groep). Bewust geen User Login stage na de write-stage toegevoegd: de flow eindigt na de registratie zonder de kandidaat automatisch in te loggen (sowieso niet mogelijk zolang het account inactief staat).
   - Alle drie de Stage Bindings: Invalid response behavior RETRY, Policy engine mode ANY, geen policies toegevoegd op het niveau van de binding zelf (er bestaat op dat scherm geen apart Policies-veld, enkel Order, Evaluate when flow is planned/stage is run, Invalid response behavior, Policy engine mode).
 - Flow-niveau "Policy / Group / User Bindings"-tabblad van `pp-enrollment`: leeg ("No Policies bound").
 - Testuitnodiging: `pp-test-enrollment-01` aangemaakt onder Directory > Invitations, Flow = `pp-enrollment`, Single use AAN, Expires kort (ongeveer 1 uur geldig vanaf aanmaak rond 2026-12-09 10:58 lokale tijd). Link nooit gedeeld/getoond. Nog te controleren of deze nog bestaat (zie verderop).

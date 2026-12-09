@@ -401,7 +401,7 @@ documenteren en testen, inclusief offboarding (eis 6.6 punt 7, test IAM-06).
 **Voorwaarden:** 020.
 **Machine:** `media01`.
 
-- [ ] 021.1 Per overgang documenteren: wie mag ze uitvoeren, welk audit-event verwacht je, welke
+- [x] 021.1 (gedaan 2026-12-09, bewijs: docs/access/enrollment-lifecycle.md sectie Echte auditevents en runbook sectie 21) Per overgang documenteren: wie mag ze uitvoeren, welk audit-event verwacht je, welke
       toegangswijziging hoort erbij.
 - [ ] 021.2 Offboarding testen: Authentik-groepen, Tailscale Minecraft-groep en Minecraft-whitelist worden
       **apart** ingetrokken (herhaal: Authentik-groepen geven geen Minecraft-netwerktoegang, dat is een

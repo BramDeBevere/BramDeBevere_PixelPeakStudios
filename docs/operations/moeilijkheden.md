@@ -40,3 +40,8 @@ Korte en simpele lijst. Per punt: wat gebeurde er, en wat was de oplossing. Voor
 - **Verwacht 0 bindings, werkelijk 12:** de telling van policy-bindings gaf 12 terwijl er geen applicaties zijn. Oplossing: eerst de kolommen bekijken en tellen per type: 0 aan een groep, 0 aan een gebruiker, 12 enkel aan een policy. Waaraan die 12 hangen is niet onderzocht.
 - **Fout IP in een AI-bericht:** de SSH-regel noemde eerst het adres van edge01 voor media01. Direct gecorrigeerd: media01 is 10.20.27.172.
 - **Updatecommando stopte met Anker niet gevonden:** STATUS.md heeft gemengde regeleindes (12 CRLF, de rest LF), het eerste commando ging uit van een uniform regeleinde en sneed een kop weg. Er was niets weggeschreven. Oplossing: het regeleinde per regel bepalen. De regeleindes van STATUS.md zijn niet gelijkgetrokken.
+
+## Stap 021.1: auditevents opzoeken
+
+- **Probleem:** de eerste databasequery op nietmijnpp01 miste de zes Model updated-events van akadmin, omdat in die events enkel de weergavenaam (Niet Mijn) staat en niet de gebruikersnaam. Oplossing: filteren op akadmin en per event de HTTP-methode en het pad tonen (users/13 is nietmijnpp01).
+- **Beperking:** het event van een gebruikerswijziging bevat geen diff, dus activeren of deactiveren volgt uit de volgorde en de logins, niet uit het event zelf.

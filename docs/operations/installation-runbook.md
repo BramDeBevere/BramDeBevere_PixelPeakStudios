@@ -260,3 +260,25 @@ Beperkingen en aandachtspunten:
 1. De 12 bindings die enkel aan een policy hangen zijn niet onderzocht (⚠ vermoedelijk standaardbindings van Authentik, niet bevestigd). Ze hangen niet aan een groep of gebruiker.
 2. De uitleg in de Authentik-interface zegt dat een applicatie zichtbaar is voor een gebruiker met toegang via policies, of wanneer de applicatie geen policies gebonden heeft. Een applicatie zonder binding is dus mogelijk voor elke ingelogde gebruiker bereikbaar (⚠ gedrag nog niet getest). In 023 en 025 moet daarom elke applicatie expliciet aan de juiste groep gebonden worden en moet de weigering getest worden met `pp-test-playtester`.
 3. De `pp-test-*`-gebruikers hebben nog geen wachtwoord. Voor JEL-02 en MAP-02 stelt de student lokaal zelf een wachtwoord in en deelt het nooit in de chat.
+
+## 21. Auditevents van activeren, groep toekennen en deactiveren (stap 021.1, 2026-12-09)
+
+Machine: `media01`, 10.20.27.172 (prompt `bram@media01:~$`, verbinden met `ssh bram@10.20.27.172` vanaf de pc `bramlaptop`) voor de databasecontrole, en de pc `bramlaptop` (Chrome, via de SSH-tunnel naar `http://localhost:9000/`) voor Events > Logs. Doel: de echte auditevents vastleggen voor de overgangen in `docs/access/enrollment-lifecycle.md` (eis 6.6, voorbereiding op IAM-06).
+
+Events > Logs gefilterd op `nietmijnpp01` toonde de events, maar niet wat elke Model updated deed. Daarom een query op de tabel `authentik_events_event`. Het commando voor de events van `akadmin` (laatste 15 minuten, het interval werd per keer aangepast):
+
+```bash
+sudo docker exec authentik-db psql -U authentik -d authentik -c "SELECT to_char(created AT TIME ZONE 'Europe/Brussels','HH24:MI:SS') AS lokaal, action, context->'model'->>'model_name' AS model, context->'model'->>'name' AS naam, context->'http_request'->>'method' AS methode, context->'http_request'->>'path' AS pad FROM authentik_events_event WHERE created > now() - interval '15 minutes' AND \"user\"->>'username' = 'akadmin' AND action IN ('model_created','model_updated','model_deleted') ORDER BY created;"
+```
+
+| Tijd | Event | Model | Pad | Betekenis |
+|---|---|---|---|---|
+| 22:32:06 | model_updated | user (Niet Mijn) | PATCH `/api/v3/core/users/13/` | account geactiveerd door de student |
+| 22:32:46 | model_updated | group (`pp-media-users`) | POST `.../groups/<uuid>/add_user/` | groep toegekend |
+| 22:34:37 | model_updated | user (Niet Mijn) | PATCH `/api/v3/core/users/13/` | account gedeactiveerd |
+
+Controle van de eindstand (zelfde machine, na 22:34, query op `authentik_core_user` en `authentik_core_user_groups`): `nietmijnpp01`, `is_active` = f, groepen `pp-media-users, pp-pending-players`.
+
+Beperkingen: het event van een gebruikerswijziging bevat enkel `model` en `http_request`, geen diff. Wat er veranderde volgt uit de handeling van de student en de logins eromheen. Details en open punten: `docs/access/enrollment-lifecycle.md`.
+
+Staat na de test: `nietmijnpp01` is inactief en zit in `pp-media-users` en `pp-pending-players` (op te ruimen in 021.2).

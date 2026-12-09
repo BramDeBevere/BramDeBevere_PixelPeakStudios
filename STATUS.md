@@ -1,6 +1,6 @@
 # STATUS
 
-Laatst bijgewerkt (nieuwste): 2026-12-09 (avond), stap 020 afgerond (020.5 met voorlopig bewijs, het volledige bewijs volgt in 023 en 025). Volgende stap: 021.
+Laatst bijgewerkt (nieuwste): 2026-12-09 (nacht), stap 021.1 afgerond, volgende actie 021.2. Eerder op 2026-12-09 (avond): stap 020 afgerond (020.5 met voorlopig bewijs, het volledige bewijs volgt in 023 en 025).
 Laatst bijgewerkt: 2026-12-09, door AI-chat die stap 020 (Authentik: groepen, testidentiteiten, enrollmentflow) startte: 020.1 en 020.2 gedaan. Eerder op 2026-12-09: stap 019 (019.1 t.e.m. 019.4). Eerder op 2026-12-08: stap 018 en stap 017. Eerder op 2026-12-07: stap 016, stap 015 en stap 013. Op 2026-12-06: stap 011.4 en stap 014.
 Dit bestand is de actuele waarheid. Bij twijfel: dit bestand en de rest van de repo kloppen, niet een aanname.
 
@@ -26,6 +26,8 @@ Dit bestand is de actuele waarheid. Bij twijfel: dit bestand en de rest van de r
 - **Authentik-testidentiteiten (stap 020.2, 2026-12-09):** vijf gebruikers van het type Internal User bestaan in Authentik: pp-test-pending (groep pp-pending-players), pp-test-playtester (pp-playtesters), pp-test-media (pp-media-users), pp-test-map (pp-map-viewers) en pp-test-itadmin (pp-it-admins), elk in precies een groep en nog zonder wachtwoord. Aangemaakt in de webinterface onder Directory > Users; de groep is achteraf toegevoegd via de gebruiker zelf, want het aanmaakformulier heeft geen groepenveld. Bevestigd in de database: 5 rijen in de koppeltabel authentik_core_user_groups, elke gebruiker een groep, en enkel authentik Admins heeft is_superuser = t. Bewijs: runbook sectie 18. Beslissing #33.
 
 - **pp-playtesters zonder toegang (stap 020.5, voorlopig bewijs, 2026-12-09):** in Authentik bestaan 0 applicaties (database en Applications > Applications: No objects found.) en 0 bindings aan een groep of gebruiker (12 bindings enkel aan een policy, niet onderzocht). Zonder applicatie kan geen groep, ook pp-playtesters niet, toegang geven. De echte weigering volgt in 023.2 (JEL-02) en 025.2 (MAP-02). Beslissing #36, runbook sectie 20. Nieuw: docs/access/identity-access-matrix.md en docs/access/enrollment-lifecycle.md (stap 020 afgerond).
+
+- **Auditevents lifecycle (stap 021.1, 2026-12-09):** de echte events zijn opgezocht en genoteerd in docs/access/enrollment-lifecycle.md (sectie Echte auditevents) en runbook sectie 21. Activeren en deactiveren zijn Model updated, model user, PATCH op /api/v3/core/users/<id>/ (zonder diff in het event). Een groep toekennen is Model updated, model group, POST .../add_user/. Gelukte en mislukte logins zijn Login en Failed login. Staat nu: nietmijnpp01 is inactief en zit in pp-media-users en pp-pending-players (opruimen in 021.2). Open punt: moet pp-pending-players bij goedkeuren weg? ⚠ niet beslist.
 
 ## Open problemen (belangrijkste eerst)
 
@@ -72,6 +74,6 @@ Dit bestand is de actuele waarheid. Bij twijfel: dit bestand en de rest van de r
 
 ## Exacte volgende actie
 
-Stap 021 (Authentik: lifecycle en audit documenteren), te beginnen bij 021.1. `docs/access/enrollment-lifecycle.md` bestaat al als skelet: de overgangen uitgenodigd en pending zijn getest in 020 (auditevents genoteerd), de overgangen goedkeuring en deactivatie hebben nog een ⚠-markering. 021.1: in Events > Logs de echte auditevents van het activeren, groepen toekennen en deactiveren van `nietmijnpp01` opzoeken en in dat bestand invullen. 021.2 (offboarding: Authentik-groepen, Tailscale Minecraft-groep en whitelist apart intrekken) en 021.3 (bestaande sessies) volgen daarna. Let op: de vijf `pp-test-*`-gebruikers hebben nog geen wachtwoord. Heeft een test er een nodig, dan typt de student het zelf lokaal in en deelt het nooit in de chat.
+Stap 021 gaat verder met 021.2 (offboarding). nietmijnpp01 staat inactief in pp-media-users en pp-pending-players. Test dat de Authentik-groepen, de Tailscale-groep group:minecraft-players en de Minecraft-whitelist apart worden ingetrokken en zoek het event van het weghalen van een groep op (verwacht Model updated op de groep, mogelijk een pad met remove_user, ⚠ nog niet gezien). Open vraag: moet pp-pending-players bij goedkeuren verdwijnen? Daarna 021.3 (bestaande en nieuwe sessies, IAM-06). De vijf pp-test-gebruikers hebben nog geen wachtwoord: typ het zelf lokaal in en deel het nooit in de chat.
 
 Daarna blijven stap 022 (Jellyfin zonder OIDC) en 024/025 over. Stap 023 blijft GEBLOKKEERD tot de docent de pluginversie bevestigt. Het klokverschil tussen media01 en de pc (open probleem 3) blijft voor stap 024. In 023 en 025 moet elke applicatie expliciet aan een groep gebonden worden, zie runbook sectie 20.

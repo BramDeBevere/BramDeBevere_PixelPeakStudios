@@ -206,3 +206,14 @@ Aanmaken: knop "New Groep", enkel de naam ingevuld, supergebruiker-privileges ui
 |---|---|
 | Lijst Map > Groepen | 8 groepen: 3 standaardgroepen van Authentik en de 5 pp-groepen, alle pp-groepen 0 leden, supergebruiker Nee |
 | `sudo docker exec authentik-db psql -U authentik -d authentik -c "SELECT name, is_superuser FROM authentik_core_group ORDER BY name;"` op media01 | 8 rijen, enkel authentik Admins heeft is_superuser = t, de andere zeven f |
+
+## 18. Authentik-testidentiteiten (stap 020.2, 2026-12-09)
+
+Machine: de pc `bramlaptop` (Chrome, via de SSH-tunnel naar `http://localhost:9000/if/admin/#/identity/users`) en `media01`, 10.20.27.172 (databasecontrole). Keuzes: decisions-log #33.
+
+Aanmaken per gebruiker: onder Directory > Users een nieuwe gebruiker maken (wizard Create New Gebruiker), type Internal User, enkel gebruikersnaam en naam ingevuld, geen wachtwoord. Het formulier heeft geen groepenveld: open daarna de gebruiker en voeg haar toe aan een bestaande groep via het tabblad voor groepen. Gebruikers en groepen: `pp-test-pending` in `pp-pending-players`, `pp-test-playtester` in `pp-playtesters`, `pp-test-media` in `pp-media-users`, `pp-test-map` in `pp-map-viewers`, `pp-test-itadmin` in `pp-it-admins`. Geen van de vijf zit in authentik Admins.
+
+| Controle | Resultaat |
+|---|---|
+| `sudo docker exec authentik-db psql -U authentik -d authentik -c "SELECT u.username, g.name FROM authentik_core_user_groups ug JOIN authentik_core_user u ON u.id = ug.user_id JOIN authentik_core_group g ON g.group_uuid = ug.group_id WHERE u.username LIKE 'pp-test-%' ORDER BY u.username, g.name;"` op media01 | 5 rijen, elke gebruiker precies een groep: pp-test-itadmin pp-it-admins, pp-test-map pp-map-viewers, pp-test-media pp-media-users, pp-test-pending pp-pending-players, pp-test-playtester pp-playtesters |
+| `sudo docker exec authentik-db psql -U authentik -d authentik -c "SELECT name, is_superuser FROM authentik_core_group ORDER BY name;"` op media01 | 8 rijen, enkel authentik Admins heeft is_superuser = t, de andere zeven f |

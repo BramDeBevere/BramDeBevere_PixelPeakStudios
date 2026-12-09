@@ -378,7 +378,7 @@ AI enkel relevant als er CLI/API-stappen nodig zijn op de VM zelf).
 
 - [x] 020.1 (gedaan 2026-12-09, bewijs: runbook sectie 17) Groepen aanmaken: `pp-pending-players`, `pp-playtesters`, `pp-map-viewers`, `pp-media-users`,
       `pp-it-admins`.
-- [ ] 020.2 Minstens vijf testidentiteiten (pending, playtester, media, map, IT-admin).
+- [x] 020.2 (gedaan 2026-12-09, bewijs: runbook sectie 18) Minstens vijf testidentiteiten (pending, playtester, media, map, IT-admin).
 - [ ] 020.3 Enrollmentflow bouwen: uitnodiging (eenmalig/kort geldig, nooit een herbruikbare link in Git/
       screenshots) → zelfregistratie → automatisch in `pp-pending-players` zonder rechten → IT-beheerder
       kent nadien pas groepen toe.

@@ -21,3 +21,9 @@ Korte en simpele lijst. Per punt: wat gebeurde er, en wat was de oplossing. Voor
 - **`5432/tcp` in `docker compose ps`:** lijkt een gepubliceerde poort, maar is enkel de interne poort van het image. Op de host staat niets (controle met `ss -tuln`).
 - **Setup-pad werd geweigerd:** `/if/flow/initial-setup/` gaf Aanvraag is geweigerd. De root-URL `http://localhost:9000/` werkte wel.
 - **`is_superuser` bestaat niet op de gebruiker:** deze Authentik-versie bewaart het op de groep. Controle via `authentik_core_group`.
+
+## Stap 020.2: testidentiteiten in Authentik
+
+- **Groep niet te kiezen bij het aanmaken:** het formulier voor een nieuwe gebruiker heeft geen groepenveld. Oplossing: de gebruiker eerst aanmaken en de groep achteraf toevoegen via het tabblad voor groepen van de gebruiker.
+- **Tabelnaam gegokt en fout:** de AI vermoedde een tabel authentik_core_user_ak_groups, maar de koppeltabel heet authentik_core_user_groups. Oplossing: eerst de tabellen opsommen met \dt authentik_core_* en pas daarna de query schrijven. Zie runbook sectie 18.
+- **.ps1-bestand als download was onhandig:** de student wil geen .ps1-bestanden meer. Oplossing: een groot PowerShell-commando in een scriptblok. Zie START.md sectie 3.

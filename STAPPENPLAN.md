@@ -28,7 +28,7 @@ staan in `START.md` sectie 4 — volg die strikt.
 - [x] 018 Backendisolatie wereldkaart (game01) - afgerond 2026-12-08
 - [x] 019 Authentik + PostgreSQL installeren op media01 - afgerond 2026-12-09
 - [x] 020 Authentik: groepen, testidentiteiten, enrollmentflow - afgerond 2026-12-09 (020.5 voorlopig bewijs, volledig bewijs in 023 en 025)
-- [ ] 021 Authentik: lifecycle en audit documenteren
+- [x] 021 Authentik: lifecycle en audit documenteren - afgerond 2026-12-10 (IAM-06 voor het Authentik-deel, sessies in apps volgen in 023.5, 024 en 026)
 - [ ] 022 Jellyfin op media01 (zonder OIDC)
 - [ ] 023 Jellyfin OIDC-koppeling met Authentik — GEBLOKKEERD: pluginversie moet docent bevestigen (zie 001.2)
 - [ ] 024 Adminapp + forward auth + TOTP
@@ -406,11 +406,12 @@ documenteren en testen, inclusief offboarding (eis 6.6 punt 7, test IAM-06).
 - [x] 021.2 (gedaan 2026-12-10, bewijs: runbook sectie 22, decisions-log #37 en #38) Offboarding testen: Authentik-groepen, Tailscale Minecraft-groep en Minecraft-whitelist worden
       **apart** ingetrokken (herhaal: Authentik-groepen geven geen Minecraft-netwerktoegang, dat is een
       aparte Tailscale-groep).
-- [ ] 021.3 Bestaande sessies onderzoeken na deactivatie van een testaccount (zowel een nieuwe als een al
+- [x] 021.3 (gedaan 2026-12-10, bewijs: runbook sectie 23, decisions-log #39 en docs/access/enrollment-lifecycle.md) Bestaande sessies onderzoeken na deactivatie van een testaccount (zowel een nieuwe als een al
       lopende sessie).
 
 **Klaar als:** alle drie subtaken getest en gedocumenteerd zijn.
 **Bewijs/test-ID's:** IAM-06.
+**Resultaat (afgerond 2026-12-10):** het deactiveren van `pp-test-media` verwijderde de lopende Authentik-sessie en liet een nieuwe login weigeren (Failed login). Een heractivatie bracht de oude sessie niet terug. Sessies in Jellyfin en de outpost volgen in 023.5, 024 en 026. Bewijs: runbook sectie 23, `docs/access/enrollment-lifecycle.md`, decisions-log #39.
 **Bestanden om bij te werken:** `docs/access/enrollment-lifecycle.md`.
 
 ---

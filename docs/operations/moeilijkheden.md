@@ -52,3 +52,8 @@ Korte en simpele lijst. Per punt: wat gebeurde er, en wat was de oplossing. Voor
 - **Oorzaak:** het serveradres `game.pixelpeak.test` wijst voor het Tailscale-profiel naar `100.68.78.106`, en dat pad was net dichtgezet. Het was dus een netwerkweigering, geen whitelistweigering.
 - **Oplossing:** voor de whitelisttest het labadres `10.20.27.173` gebruiken, dan staat de weigering You are not white-listed on this server! wel in de log.
 - **Aandachtspunt:** de melding heet white-listed met koppelteken. Filter de serverlog daarom op de spelersnaam en niet op het woord whitelist.
+
+## Stap 021.3: sessies na deactivatie
+
+- **Probleem:** de student logde opnieuw in voordat de sessies geteld waren, dus de telling (1 sessie) liet niet zien of de oude sessie was teruggekomen. Oplossing: de sessie-id vergelijken, `baabc1f5` is een ander id dan de oude `b9d8f349`.
+- **Beperking:** het verdwijnen van de sessie laat geen eigen auditevent achter, dus het bewijs komt uit de sessietabel en niet uit Events > Logs.

@@ -1,6 +1,6 @@
 # Enrollment en lifecycle
 
-Status op 2026-12-10 (nacht): stap 021.1 en 021.2 afgerond, 021.3 volgt. Eis: opdracht 6.6. Bewijs: `docs/operations/installation-runbook.md` sectie 19, 21 en 22, beslissingen #35, #37 en #38 in de decisions-log.
+Status op 2026-12-10 (nacht): stap 021 afgerond (021.1, 021.2 en 021.3). Eis: opdracht 6.6. Bewijs: `docs/operations/installation-runbook.md` sectie 19, 21, 22 en 23, beslissingen #35, #37, #38 en #39 in de decisions-log.
 
 ## Toestandsketen
 
@@ -15,7 +15,7 @@ uitgenodigd -> pending -> goedgekeurde groep(en) -> gedeactiveerd
 | niets -> uitgenodigd | IT-beheerder, nu `akadmin`, via Directory > Invitations | Model created (de uitnodiging), gezien | geen account | geen account, enkel een eenmalige en kort geldige link bij de kandidaat | Getest (IAM-03) |
 | uitgenodigd -> pending | de kandidaat zelf, via de flow `pp-enrollment` | Invitation used, Model deleted (de uitnodiging ruimt zichzelf op), Model created, Model updated, User was written to, alle gezien | geen account | inactief account in `pp-pending-players`, kan niet inloggen, geen applicaties, geen beheer | Getest (IAM-03, IAM-05 gedeeltelijk) |
 | pending -> goedgekeurde groep(en) | IT-beheerder (`akadmin`) in twee handelingen: eerst het account activeren (Directory > Users), daarna de groep toekennen (Directory > Groups, groep openen, gebruiker toevoegen) | 1. Model updated, model user, PATCH `/api/v3/core/users/<id>/` (activeren). 2. Model updated, model group, POST `/api/v3/core/groups/<groep-uuid>/add_user/` (groep toekennen). Beide gezien op 2026-12-09, zie sectie Echte auditevents | inactief, geen toegang | actief, enkel de toegekende groep(en). Tailscale-groep en whitelist apart | Getest (021.1), IAM-06 gedeeltelijk |
-| goedgekeurde groep(en) -> gedeactiveerd | IT-beheerder: account op inactief zetten, groepen weghalen, Tailscale en whitelist apart intrekken, sessies onderzoeken | Account deactiveren: Model updated, model user, PATCH `/api/v3/core/users/<id>/` (gezien, het event toont niet welk veld veranderde). Groep weghalen: Model updated, model group, POST `/api/v3/core/groups/<groep-uuid>/remove_user/` (gezien in 021.2). Een poging tot inloggen daarna: Failed login | toegang volgens de groepen | geen login meer | Deactiveren getest (021.1, Failed login ook gezien in 020.4). Groepen weghalen, Tailscale en whitelist getest (021.2), sessies volgen in 021.3 |
+| goedgekeurde groep(en) -> gedeactiveerd | IT-beheerder: account op inactief zetten, groepen weghalen, Tailscale en whitelist apart intrekken, sessies onderzoeken | Account deactiveren: Model updated, model user, PATCH `/api/v3/core/users/<id>/` (gezien, het event toont niet welk veld veranderde). Groep weghalen: Model updated, model group, POST `/api/v3/core/groups/<groep-uuid>/remove_user/` (gezien in 021.2). Een poging tot inloggen daarna: Failed login | toegang volgens de groepen | geen login meer | Deactiveren getest (021.1, Failed login ook gezien in 020.4). Groepen weghalen, Tailscale en whitelist getest (021.2), sessies getest in 021.3 (sectie Sessies hieronder) |
 
 ## Geweigerde uitnodigingen (IAM-04)
 
@@ -64,7 +64,24 @@ Drie lagen, apart ingetrokken en apart bewezen (runbook sectie 22, beslissingen 
 
 Beslist: bij goedkeuren verdwijnt `pp-pending-players` (beslissing #37). Testsubject voor Tailscale en whitelist was de eigen speler, want `nietmijnpp01` heeft daar geen rechten (beslissing #38). Alles is daarna hersteld en opnieuw bewezen.
 
-## Nog te doen in stap 021
+## Sessies (stap 021.3, 2026-12-10)
 
-1. 021.1 en 021.2 zijn gedaan (hierboven).
-2. 021.3: bestaande en nieuwe sessies onderzoeken na deactivatie van een testaccount (IAM-06).
+Getest met `pp-test-media` (runbook sectie 23, beslissing #39): een lopende sessie in een incognitovenster en een nieuwe loginpoging, na deactivatie door `akadmin`.
+
+| Situatie | Wat gebeurt er | Bewijs |
+|---|---|---|
+| Lopende sessie bij deactivatie | De sessie verdwijnt uit de database tussen de PATCH (00:35:29) en de volgende controle (00:35:59): 1 sessie voor, 0 erna. De browser keert terug naar het inlogscherm. | sessietabellen, waarneming van de student |
+| Nieuwe login na deactivatie | Geweigerd, event `login_failed` (00:37:22) | Events > Logs, tabel `authentik_events_event` |
+| Heractivatie | De oude sessie komt niet terug, een nieuwe login geeft een nieuwe sessie (`baabc1f5` tegenover `b9d8f349`) | sessietabellen |
+
+Wat dit voor de lifecycle betekent: deactiveren in Authentik beeindigt zowel een lopende als een nieuwe Authentik-sessie. Het verdwijnen van de sessie laat geen eigen auditevent achter, dus in Events > Logs staat enkel de PATCH op de gebruiker.
+
+Beperkingen:
+
+1. Enkel Authentik-sessies zijn onderzocht. Sessies en tokens in Jellyfin en in de forward-authoutpost volgen in 023.5, 024 en 026.
+2. Dat de sessie door de deactivatie verdwijnt, volgt uit de timing en niet uit een event ⚠.
+3. Of het weghalen van een groep een lopende sessie raakt, is niet getest ⚠.
+
+## Stap 021 afgerond
+
+021.1, 021.2 en 021.3 zijn gedaan. IAM-06 is voor het Authentik-deel bewezen (groepen, Tailscale-groep, whitelist en sessies). Het volledige bewijs met sessies in Jellyfin en de forward auth volgt in 023.5, 024, 025 en 026, de testmatrix in 027.

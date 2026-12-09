@@ -43,7 +43,7 @@ Deze bestonden al bij de installatie, wij hebben ze niet gemaakt.
 | `pp-test-map` | Testidentiteit voor kaarttoegang (MAP-01) | `pp-map-viewers` |
 | `pp-test-itadmin` | Testidentiteit voor de adminapp (IAM-01), geen beheerder van Authentik zelf | `pp-it-admins` |
 
-De vijf testgebruikers zijn van het type Internal User, elk in precies een groep, en hebben nog geen wachtwoord (decisions-log #33).
+De vijf testgebruikers zijn van het type Internal User, elk in precies een groep, en hebben nog geen wachtwoord, behalve `pp-test-media` (gezet in 021.3, enkel bij de student, decisions-log #33 en #39).
 
 ## Containers, netwerken en volumes op media01
 
@@ -75,7 +75,7 @@ De vijf testgebruikers zijn van het type Internal User, elk in precies een groep
 
 | Gebruiker | Wat het is | Groep |
 |---|---|---|
-| `nietmijnpp01` | Testkandidaat die via een uitnodiging registreerde, inactief, bewaard als bewijs voor IAM-03 en IAM-05 | `pp-pending-players` |
+| `nietmijnpp01` | Testkandidaat die via een uitnodiging registreerde, inactief, bewaard als bewijs voor IAM-03 en IAM-05 | geen groepen (sinds 021.2) |
 | `pp-demo-candidate11` | Eerdere testregistratie, inactief | `pp-pending-players` |
 | `AnonymousUser` | Systeemaccount van Authentik zelf, niet van ons | geen |
 

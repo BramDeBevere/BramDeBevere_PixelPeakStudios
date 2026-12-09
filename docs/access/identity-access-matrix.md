@@ -20,7 +20,7 @@ Opmerking: eis 6.10 laat ook `pp-it-admins` toe op de kaart, indien gemotiveerd.
 
 ## Testidentiteiten
 
-Alle vijf zijn Internal User en hebben nog geen wachtwoord (decisions-log #33).
+Alle vijf zijn Internal User. Vier hebben nog geen wachtwoord, `pp-test-media` wel (gezet in 021.3, enkel bij de student, decisions-log #33 en #39).
 
 | Gebruiker | Groep | Bewijst | Test-ID's |
 |---|---|---|---|
@@ -30,13 +30,14 @@ Alle vijf zijn Internal User en hebben nog geen wachtwoord (decisions-log #33).
 | `pp-test-map` | `pp-map-viewers` | kaarttoegang | MAP-01 |
 | `pp-test-itadmin` | `pp-it-admins` | adminapp met TOTP, geen beheer van Authentik | IAM-01 |
 
-Accounts uit de enrollmentflow (`nietmijnpp01`, `pp-demo-candidate11`): inactief, in `pp-pending-players`, bewaard als bewijs voor IAM-03 en IAM-05.
+Accounts uit de enrollmentflow (`nietmijnpp01`, `pp-demo-candidate11`): inactief, bewaard als bewijs voor IAM-03 en IAM-05. `nietmijnpp01` heeft sinds 021.2 geen groepen meer (decisions-log #37), `pp-demo-candidate11` zit nog in `pp-pending-players` (⚠ niet opnieuw gecontroleerd).
 
 ## Bekende beperkingen
 
 1. In de Authentik-events staat als Client IP `::ffff:172.20.0.1` (waarschijnlijk de Docker-gateway). De bron is in de audit daardoor niet herleidbaar tot het IP van de pc. Niet onderzocht.
 2. Er bestaan 12 policy-bindings die niet aan een groep of gebruiker hangen. Niet onderzocht.
 3. Een applicatie zonder gebonden policies is volgens de uitleg in Authentik zichtbaar voor ingelogde gebruikers. Elke applicatie moet dus expliciet aan een groep gebonden worden (⚠ gedrag nog niet getest).
+4. Authentik beeindigt een lopende sessie bij deactivatie van het account (021.3, runbook sectie 23). Sessies en tokens van applicaties (Jellyfin, outpost) zijn apart en nog niet onderzocht (023.5, 024, 026).
 
 ## Nog in te vullen
 

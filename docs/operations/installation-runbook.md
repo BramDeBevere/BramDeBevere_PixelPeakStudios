@@ -305,3 +305,49 @@ Waarnemingen:
 - Tijdzone: de Authentik-query is in Europe/Brussels, de serverlog waarschijnlijk in UTC (⚠ niet apart gecontroleerd). Daarmee klopt de volgorde: de weigering (22:03 in de serverlog) kwam na het opslaan van de policy (22:50 Brussels).
 - Beperking: de drie lagen zijn apart bewezen, maar niet allemaal met hetzelfde account. IAM-06 is pas volledig als ook de sessies zijn onderzocht (021.3) en komt in de testmatrix (027).
 - Opruimen: de back-up `~/game01/.env.bak-021` op game01 bevat een whitelistnaam, staat buiten Git en moet na de test worden verwijderd.
+
+## 23. Sessies na deactivatie van een testaccount (stap 021.3, 2026-12-10)
+
+Machines: `media01`, 10.20.27.172 (databasecontrole) en de pc `bramlaptop` (Chrome via de SSH-tunnel naar `http://localhost:9000/`: een normaal venster als `akadmin` en een incognitovenster als `pp-test-media`). Beslissing: decisions-log #39. Doel: onderzoeken wat er gebeurt met een lopende en een nieuwe Authentik-sessie nadat een account is gedeactiveerd (eis 6.6 punt 7, voorbereiding op IAM-06).
+
+Testsubject: `pp-test-media` (gebruiker 9, groep `pp-media-users`). De student zette zelf een wachtwoord (Set password, enkel bij de student). De sessiesleutel en de sessiedata zijn nooit opgevraagd, want de sleutel werkt als wachtwoord: een sessie is herkend aan de eerste 8 tekens van haar uuid. Authentik bewaart sessies in `authentik_core_session` (verloop, laatste gebruik, IP) en koppelt ze via `authentik_core_authenticatedsession` aan een gebruiker. Commando op media01 (prompt `bram@media01:~$`):
+
+```bash
+sudo docker exec authentik-db psql -U authentik -d authentik -c "SELECT u.username, left(a.uuid::text,8) AS sessie, s.expiring, to_char(s.expires AT TIME ZONE 'Europe/Brussels','DD-MM HH24:MI:SS') AS verloopt, to_char(s.last_used AT TIME ZONE 'Europe/Brussels','HH24:MI:SS') AS laatst_gebruikt, s.last_ip FROM authentik_core_authenticatedsession a JOIN authentik_core_session s ON s.session_key = a.session_id JOIN authentik_core_user u ON u.id = a.user_id ORDER BY s.last_used;"
+```
+
+Tijdlijn (Europe/Brussels, 2026-12-10, uit `authentik_events_event` en de databasecontroles):
+
+| Tijd | Handeling of event | Resultaat |
+|---|---|---|
+| 00:31:55 | `model_updated`, `akadmin`, POST `/api/v3/core/users/9/set_password/` | wachtwoord van `pp-test-media` gezet |
+| 00:33:03 | `login`, `pp-test-media` | sessie A begint in het incognitovenster |
+| 00:34:16 | sessiequery | `pp-test-media` heeft sessie `b9d8f349` (laatst gebruikt 00:33:05, verloopt 11-12 00:33:05, `expiring` = t) |
+| 00:35:29 | `model_updated`, `akadmin`, PATCH `/api/v3/core/users/9/` | account gedeactiveerd |
+| 00:35:59 | telling van de sessies | `is_active` = f, 0 sessies |
+| 00:37:22 | `login_failed`, `pp-test-media` | nieuwe login geweigerd |
+| 00:37:53 | telling van de sessies | nog steeds 0. Sessie A in de browser stuurde terug naar het inlogscherm (waarneming student) |
+| 00:38 | account opnieuw geactiveerd (tijd volgens de student, event niet opgevraagd) | `is_active` = t |
+| 00:39:19 | nieuwe login door de student | nieuwe sessie `baabc1f5`, een ander id dan `b9d8f349` |
+
+Conclusies:
+
+- **Lopende sessie:** na de deactivatie is ze uit de database verdwenen, tussen 00:35:29 (PATCH) en 00:35:59 (0 sessies), en de browser keerde terug naar het inlogscherm. Dat het door de deactivatie komt, volgt uit de volgorde 00:34:16 (1 sessie), 00:35:29 (PATCH), 00:35:59 (0 sessies) en niet uit een event ⚠.
+- **Nieuwe sessie:** een login na de deactivatie wordt geweigerd en geeft het event `login_failed`.
+- **Heractivatie:** de oude sessie is niet teruggekomen, een nieuwe login gaf een nieuwe sessie. De student logde in voor de telling, dus dit volgt uit 0 sessies na de deactivatie en het nieuwe id, niet uit een aparte verversing van sessie A na de heractivatie ⚠.
+
+Waarnemingen:
+
+1. Sessieduur: bij elke rij ligt `verloopt` 24 uur na `laatst_gebruikt` en is `expiring` = t. Afgeleid, want de datum van `laatst_gebruikt` is niet getoond ⚠.
+2. Er stonden 7 sessies van `akadmin`, de oudste verloopt pas op 10-12 01:13. Sessies verdwijnen dus niet bij een nieuwe login, enkel bij verval of (zoals hier) bij deactivatie.
+3. Het verdwijnen van de sessie laat geen eigen event achter: in de query over de laatste 20 minuten (login, login_failed, logout, model_updated, model_deleted) staat geen `logout` en geen `model_deleted`. De audit toont enkel de PATCH. Dat de sessie weg is, is alleen zichtbaar in de sessietabel.
+4. `last_ip` is `::ffff:172.20.0.1`, zoals in sectie 19: de bron is niet herleidbaar.
+5. Klok: de student noteerde de login om 0:32 en de deactivatie tussen 0:35 en 0:36, de database toont 00:33:03 en 00:35:29. Dat past binnen ongeveer een minuut. Het klokverschil van open probleem 3 (meer dan 5 seconden) is hiermee niet onderzocht ⚠.
+
+Beperkingen:
+
+1. Enkel Authentik-sessies zijn onderzocht. Sessies en tokens van applicaties (Jellyfin via OIDC, de proxy-outpost met de tabel `authentik_providers_proxy_proxysession`, Traefik) zijn aparte zaken en volgen in 023.5, 024 en 026. Er bestaan nu geen applicaties.
+2. Hoe Authentik de sessie verwijdert, is niet onderzocht.
+3. Enkel deactiveren via de webinterface is getest. Of het weghalen van een groep een lopende sessie raakt, is niet getest ⚠.
+
+Staat na de test: `pp-test-media` is actief en heeft een wachtwoord (enkel bij de student). Er loopt een sessie `baabc1f5` in het incognitovenster, die verloopt 24 uur na het laatste gebruik of eerder bij uitloggen.

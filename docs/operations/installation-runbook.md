@@ -238,3 +238,25 @@ Auditevents (Events > Logs): Model created door akadmin (uitnodiging), Invitatio
 Beperkingen: (1) in alle events staat als Client IP `::ffff:172.20.0.1`, waarschijnlijk de Docker-gateway en niet het IP van de pc, dus de bron is in de audit niet herleidbaar (oorzaak nog niet onderzocht). (2) IAM-05 richting Jellyfin, kaart, adminapp en Minecraft is pas volledig te bewijzen in de stappen 023 tot en met 025.
 
 Staat na de test: `nietmijnpp01` en `pp-demo-candidate11` bestaan nog, beide inactief, bewust bewaard als bewijs.
+
+## 20. Bewijs pp-playtesters zonder toegang (stap 020.5, 2026-12-09)
+
+Machine: `media01`, 10.20.27.172 (databasecontrole) en de pc `bramlaptop` (Chrome, via de SSH-tunnel naar `http://localhost:9000/`). Beslissing: decisions-log #36.
+
+Doel: aantonen dat lidmaatschap van `pp-playtesters` op zichzelf geen Jellyfin- of kaarttoegang geeft (eis 6.6). Jellyfin bestaat nog niet en de kaart heeft nog geen forward auth. Daarom is nu enkel te bewijzen dat er in Authentik niets bestaat waaraan een groep toegang kan ontlenen. De echte weigering (JEL-02 en MAP-02) volgt in de stappen 023 en 025.
+
+| Controle | Resultaat |
+|---|---|
+| `sudo docker exec authentik-db psql -U authentik -d authentik -c "\dt authentik_core_app*" -c "\dt authentik_policies_policybinding*"` op media01 | Tabellen authentik_core_application, authentik_core_applicationentitlement, authentik_policies_policybinding en authentik_policies_policybindingmodel bestaan |
+| `sudo docker exec authentik-db psql -U authentik -d authentik -c "SELECT count(*) AS applicaties FROM authentik_core_application;"` op media01 | 0 |
+| Query met count(*) FILTER op group_id, user_id en policy_id van authentik_policies_policybinding, op media01 | aan_groep 0, aan_gebruiker 0, aan_policy 12 |
+| Query die de bindings via group_id aan authentik_core_group koppelt, op media01 | 0 rijen: geen enkele groep hangt aan een binding |
+| Chrome, `http://localhost:9000/if/admin/#/core/applications` (menu Applications > Applications) | Lege lijst met de tekst No objects found. |
+
+Conclusie: er is geen applicatie en geen binding aan een groep of gebruiker, dus op 2026-12-09 kan geen enkele groep, ook `pp-playtesters` niet, toegang tot Jellyfin of de kaart geven. Dit is voorlopig bewijs. Het bewijst niet dat latere bindings juist staan.
+
+Beperkingen en aandachtspunten:
+
+1. De 12 bindings die enkel aan een policy hangen zijn niet onderzocht (⚠ vermoedelijk standaardbindings van Authentik, niet bevestigd). Ze hangen niet aan een groep of gebruiker.
+2. De uitleg in de Authentik-interface zegt dat een applicatie zichtbaar is voor een gebruiker met toegang via policies, of wanneer de applicatie geen policies gebonden heeft. Een applicatie zonder binding is dus mogelijk voor elke ingelogde gebruiker bereikbaar (⚠ gedrag nog niet getest). In 023 en 025 moet daarom elke applicatie expliciet aan de juiste groep gebonden worden en moet de weigering getest worden met `pp-test-playtester`.
+3. De `pp-test-*`-gebruikers hebben nog geen wachtwoord. Voor JEL-02 en MAP-02 stelt de student lokaal zelf een wachtwoord in en deelt het nooit in de chat.

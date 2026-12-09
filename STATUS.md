@@ -1,7 +1,7 @@
 # STATUS
 
-Laatst bijgewerkt (nieuwste): 2026-12-09 (avond), stap 020.3 en 020.4 afgerond (IAM-03 en IAM-04 bewezen, IAM-05 voor zover nu mogelijk), stap 020.5 volgt. Het onderzoek naar de crash is opgelost, zie de sectie Enrollmentflow hieronder.
-Laatst bijgewerkt: 2026-12-09, door AI-chat die stap 020 (Authentik: groepen, testidentiteiten, enrollmentflow) startte: 020.1 en 020.2 gedaan. Eerder op 2026-12-09: stap 019 (019.1 t.e.m. 019.4). Eerder op 2026-12-08: stap 018 en stap 017. Eerder op 2026-12-07: stap 016, stap 015 en stap 013. Op 2026-12-06: stap 011.4 en stap 014. Verdergezet op 2026-12-09 (avond): 020.3 (flow, stages, binding, testuitnodiging) opgebouwd, 020.4 (eerste testregistratie, IAM-03) loopt vast op een nog niet opgeloste Authentik-fout, zie de nieuwe sectie "Lopend onderzoek 020.4" onderaan dit bestand.
+Laatst bijgewerkt (nieuwste): 2026-12-09 (avond), stap 020 afgerond (020.5 met voorlopig bewijs, het volledige bewijs volgt in 023 en 025). Volgende stap: 021.
+Laatst bijgewerkt: 2026-12-09, door AI-chat die stap 020 (Authentik: groepen, testidentiteiten, enrollmentflow) startte: 020.1 en 020.2 gedaan. Eerder op 2026-12-09: stap 019 (019.1 t.e.m. 019.4). Eerder op 2026-12-08: stap 018 en stap 017. Eerder op 2026-12-07: stap 016, stap 015 en stap 013. Op 2026-12-06: stap 011.4 en stap 014.
 Dit bestand is de actuele waarheid. Bij twijfel: dit bestand en de rest van de repo kloppen, niet een aanname.
 
 ## Wat werkt en getest is
@@ -25,12 +25,16 @@ Dit bestand is de actuele waarheid. Bij twijfel: dit bestand en de rest van de r
 
 - **Authentik-testidentiteiten (stap 020.2, 2026-12-09):** vijf gebruikers van het type Internal User bestaan in Authentik: pp-test-pending (groep pp-pending-players), pp-test-playtester (pp-playtesters), pp-test-media (pp-media-users), pp-test-map (pp-map-viewers) en pp-test-itadmin (pp-it-admins), elk in precies een groep en nog zonder wachtwoord. Aangemaakt in de webinterface onder Directory > Users; de groep is achteraf toegevoegd via de gebruiker zelf, want het aanmaakformulier heeft geen groepenveld. Bevestigd in de database: 5 rijen in de koppeltabel authentik_core_user_groups, elke gebruiker een groep, en enkel authentik Admins heeft is_superuser = t. Bewijs: runbook sectie 18. Beslissing #33.
 
+- **pp-playtesters zonder toegang (stap 020.5, voorlopig bewijs, 2026-12-09):** in Authentik bestaan 0 applicaties (database en Applications > Applications: No objects found.) en 0 bindings aan een groep of gebruiker (12 bindings enkel aan een policy, niet onderzocht). Zonder applicatie kan geen groep, ook pp-playtesters niet, toegang geven. De echte weigering volgt in 023.2 (JEL-02) en 025.2 (MAP-02). Beslissing #36, runbook sectie 20. Nieuw: docs/access/identity-access-matrix.md en docs/access/enrollment-lifecycle.md (stap 020 afgerond).
+
 ## Open problemen (belangrijkste eerst)
 
 1. **dnsmasq-lab en dnsmasq-ts botsen bij gelijktijdige (her)start** op hetzelfde pidbestand `/var/run/dnsmasq.pid`: de tweede instantie faalt een seconde en systemd start hem vanzelf opnieuw. Gezien op 2026-12-07, geen blijvende schade. Oplossing: een eigen `pid-file` per instantie in de twee conf-bestanden en services, nog niet gedaan.
 2. **Openstaande vragen aan de docent** (nog niet gesteld/beantwoord — zie hieronder). Tot een antwoord binnen is, werkt het project verder op basis van gedocumenteerde aannames.
 
 3. **Klokverschil tussen media01 en de pc:** het Authentik-dashboard (2026-12-09) toont de waarschuwing "Server en client liggen meer dan 5 seconden uit elkaar". Dit is onzeker en nog niet onderzocht. Het kan TOTP in stap 024 verstoren. Te controleren met timedatectl op media01 en de klok van de pc, voor stap 024.
+
+4. **12 policy-bindings in Authentik niet onderzocht (2026-12-09):** ze hangen niet aan een groep of gebruiker, vermoedelijk standaardbindings van Authentik zelf, maar dat is niet bevestigd. Laag risico, te bekijken bij stap 021 of 025.
 
 ## Openstaande vragen aan de docent (nog niet gesteld)
 
@@ -68,4 +72,6 @@ Dit bestand is de actuele waarheid. Bij twijfel: dit bestand en de rest van de r
 
 ## Exacte volgende actie
 
-Stap 020.5: bewijzen dat `pp-playtesters` op zichzelf geen Jellyfin- of kaarttoegang geeft. Jellyfin bestaat nog niet en de kaart heeft nog geen forward auth, dus nu kan enkel getoond worden dat in Authentik nog geen applicatie of policy aan een groep gebonden is (Applications > Applications). Een volledig bewijs kan pas in 023 en 025. Zet dat ook als aanname in de decisions-log. Daarna 020 afronden: `docs/access/identity-access-matrix.md` en `docs/access/enrollment-lifecycle.md` aanmaken (zie STAPPENPLAN.md sectie 020). Het klokverschil tussen media01 en de pc (open probleem 3) blijft voor stap 024.
+Stap 021 (Authentik: lifecycle en audit documenteren), te beginnen bij 021.1. `docs/access/enrollment-lifecycle.md` bestaat al als skelet: de overgangen uitgenodigd en pending zijn getest in 020 (auditevents genoteerd), de overgangen goedkeuring en deactivatie hebben nog een ⚠-markering. 021.1: in Events > Logs de echte auditevents van het activeren, groepen toekennen en deactiveren van `nietmijnpp01` opzoeken en in dat bestand invullen. 021.2 (offboarding: Authentik-groepen, Tailscale Minecraft-groep en whitelist apart intrekken) en 021.3 (bestaande sessies) volgen daarna. Let op: de vijf `pp-test-*`-gebruikers hebben nog geen wachtwoord. Heeft een test er een nodig, dan typt de student het zelf lokaal in en deelt het nooit in de chat.
+
+Daarna blijven stap 022 (Jellyfin zonder OIDC) en 024/025 over. Stap 023 blijft GEBLOKKEERD tot de docent de pluginversie bevestigt. Het klokverschil tussen media01 en de pc (open probleem 3) blijft voor stap 024. In 023 en 025 moet elke applicatie expliciet aan een groep gebonden worden, zie runbook sectie 20.

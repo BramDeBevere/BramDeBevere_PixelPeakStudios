@@ -34,3 +34,9 @@ Korte en simpele lijst. Per punt: wat gebeurde er, en wat was de oplossing. Voor
 - **Oorzaak:** de Prompt Stage had bij Validation Policies 15 policies voorgeselecteerd. Oplossing: de selectie leegmaken (0 items) en opslaan. Zie decisions-log #35 en runbook sectie 19.
 - **Ongeldig wachtwoord bij inloggen:** geen fout. Het nieuwe account is bewust inactief, dus inloggen kan niet tot een beheerder het activeert.
 - **Controlequery gaf 0 rijen:** er werd op een andere gebruikersnaam gezocht dan de student had ingevuld. Eerst de echte naam nagaan (Directory > Users).
+
+## Stap 020.5: bewijs voor pp-playtesters
+
+- **Verwacht 0 bindings, werkelijk 12:** de telling van policy-bindings gaf 12 terwijl er geen applicaties zijn. Oplossing: eerst de kolommen bekijken en tellen per type: 0 aan een groep, 0 aan een gebruiker, 12 enkel aan een policy. Waaraan die 12 hangen is niet onderzocht.
+- **Fout IP in een AI-bericht:** de SSH-regel noemde eerst het adres van edge01 voor media01. Direct gecorrigeerd: media01 is 10.20.27.172.
+- **Updatecommando stopte met Anker niet gevonden:** STATUS.md heeft gemengde regeleindes (12 CRLF, de rest LF), het eerste commando ging uit van een uniform regeleinde en sneed een kop weg. Er was niets weggeschreven. Oplossing: het regeleinde per regel bepalen. De regeleindes van STATUS.md zijn niet gelijkgetrokken.

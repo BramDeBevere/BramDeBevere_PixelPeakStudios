@@ -27,7 +27,7 @@ staan in `START.md` sectie 4 — volg die strikt.
 - [x] 017 Wereldkaartservice op game01 (zonder forward auth) - afgerond 2026-12-08
 - [x] 018 Backendisolatie wereldkaart (game01) - afgerond 2026-12-08
 - [x] 019 Authentik + PostgreSQL installeren op media01 - afgerond 2026-12-09
-- [ ] 020 Authentik: groepen, testidentiteiten, enrollmentflow
+- [x] 020 Authentik: groepen, testidentiteiten, enrollmentflow - afgerond 2026-12-09 (020.5 voorlopig bewijs, volledig bewijs in 023 en 025)
 - [ ] 021 Authentik: lifecycle en audit documenteren
 - [ ] 022 Jellyfin op media01 (zonder OIDC)
 - [ ] 023 Jellyfin OIDC-koppeling met Authentik — GEBLOKKEERD: pluginversie moet docent bevestigen (zie 001.2)
@@ -384,7 +384,7 @@ AI enkel relevant als er CLI/API-stappen nodig zijn op de VM zelf).
       kent nadien pas groepen toe.
 - [x] 020.4 (gedaan 2026-12-09, IAM-03 en IAM-04 bewezen, IAM-05 voor zover nu mogelijk, zie runbook sectie 19 en decisions-log #35; het bewijs richting Jellyfin, kaart en adminapp volgt in 023 tot en met 025) Testen: geldige uitnodiging werkt (IAM-03), ongeldige/verlopen/hergebruikte uitnodiging wordt
       geweigerd (IAM-04), een pending-account heeft nog geen enkele toegang (IAM-05).
-- [ ] 020.5 Bewijzen dat `pp-playtesters` op zichzelf geen Jellyfin- of kaarttoegang geeft (apart van de
+- [x] 020.5 (gedaan 2026-12-09, voorlopig bewijs: 0 applicaties en 0 groepsbindings, zie runbook sectie 20 en decisions-log #36; de echte weigering volgt in 023.2 en 025.2) Bewijzen dat `pp-playtesters` op zichzelf geen Jellyfin- of kaarttoegang geeft (apart van de
       bedoelde groepen).
 
 **Klaar als:** alle vijf subtaken getest en gedocumenteerd zijn.

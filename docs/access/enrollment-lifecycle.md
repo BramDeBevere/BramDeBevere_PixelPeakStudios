@@ -1,6 +1,6 @@
 # Enrollment en lifecycle
 
-Status op 2026-12-09 (avond): stap 021.1 afgerond, 021.2 en 021.3 volgen. Eis: opdracht 6.6. Bewijs: `docs/operations/installation-runbook.md` sectie 19 en 21, beslissing #35 in de decisions-log.
+Status op 2026-12-10 (nacht): stap 021.1 en 021.2 afgerond, 021.3 volgt. Eis: opdracht 6.6. Bewijs: `docs/operations/installation-runbook.md` sectie 19, 21 en 22, beslissingen #35, #37 en #38 in de decisions-log.
 
 ## Toestandsketen
 
@@ -15,7 +15,7 @@ uitgenodigd -> pending -> goedgekeurde groep(en) -> gedeactiveerd
 | niets -> uitgenodigd | IT-beheerder, nu `akadmin`, via Directory > Invitations | Model created (de uitnodiging), gezien | geen account | geen account, enkel een eenmalige en kort geldige link bij de kandidaat | Getest (IAM-03) |
 | uitgenodigd -> pending | de kandidaat zelf, via de flow `pp-enrollment` | Invitation used, Model deleted (de uitnodiging ruimt zichzelf op), Model created, Model updated, User was written to, alle gezien | geen account | inactief account in `pp-pending-players`, kan niet inloggen, geen applicaties, geen beheer | Getest (IAM-03, IAM-05 gedeeltelijk) |
 | pending -> goedgekeurde groep(en) | IT-beheerder (`akadmin`) in twee handelingen: eerst het account activeren (Directory > Users), daarna de groep toekennen (Directory > Groups, groep openen, gebruiker toevoegen) | 1. Model updated, model user, PATCH `/api/v3/core/users/<id>/` (activeren). 2. Model updated, model group, POST `/api/v3/core/groups/<groep-uuid>/add_user/` (groep toekennen). Beide gezien op 2026-12-09, zie sectie Echte auditevents | inactief, geen toegang | actief, enkel de toegekende groep(en). Tailscale-groep en whitelist apart | Getest (021.1), IAM-06 gedeeltelijk |
-| goedgekeurde groep(en) -> gedeactiveerd | IT-beheerder: account op inactief zetten, groepen weghalen, Tailscale en whitelist apart intrekken, sessies onderzoeken | Account deactiveren: Model updated, model user, PATCH `/api/v3/core/users/<id>/` (gezien, het event toont niet welk veld veranderde). Groep weghalen: nog niet opgezocht (021.2). Een poging tot inloggen daarna: Failed login | toegang volgens de groepen | geen login meer | Deactiveren getest (021.1, Failed login ook gezien in 020.4). Groepen weghalen, Tailscale, whitelist en sessies volgen in 021.2 en 021.3 |
+| goedgekeurde groep(en) -> gedeactiveerd | IT-beheerder: account op inactief zetten, groepen weghalen, Tailscale en whitelist apart intrekken, sessies onderzoeken | Account deactiveren: Model updated, model user, PATCH `/api/v3/core/users/<id>/` (gezien, het event toont niet welk veld veranderde). Groep weghalen: Model updated, model group, POST `/api/v3/core/groups/<groep-uuid>/remove_user/` (gezien in 021.2). Een poging tot inloggen daarna: Failed login | toegang volgens de groepen | geen login meer | Deactiveren getest (021.1, Failed login ook gezien in 020.4). Groepen weghalen, Tailscale en whitelist getest (021.2), sessies volgen in 021.3 |
 
 ## Geweigerde uitnodigingen (IAM-04)
 
@@ -50,10 +50,21 @@ Beperkingen:
 1. Het event van een gebruikerswijziging bevat enkel `model` en `http_request`, geen diff. Dat het om activeren of deactiveren gaat, volgt uit de handeling van de student op dat moment (22:32:06 en 22:34:37) en uit `is_active` voor en na, niet uit het event zelf.
 2. De student kon `nietmijnpp01` pas aan de groep toevoegen nadat het account actief was. Dat de lijst enkel actieve gebruikers toont is ⚠ niet apart getest.
 3. Het Client IP in de events is nog `172.20.0.1` (zie runbook sectie 19), dus de bron van de beheerhandeling is niet herleidbaar.
-4. Bij goedkeuren blijft `pp-pending-players` staan naast de nieuwe groep. ⚠ Of de beheerder die groep bij goedkeuren moet weghalen, staat niet in eis 6.6 punt 5 ("alleen de noodzakelijke groep of groepen"). Open punt voor 021.2.
+4. Bij goedkeuren blijft `pp-pending-players` staan naast de nieuwe groep. ⚠ Of de beheerder die groep bij goedkeuren moet weghalen, staat niet in eis 6.6 punt 5 ("alleen de noodzakelijke groep of groepen"). Beslist in 021.2: bij goedkeuren verdwijnt `pp-pending-players` (beslissing #37).
+
+## Offboarding (stap 021.2, 2026-12-10)
+
+Drie lagen, apart ingetrokken en apart bewezen (runbook sectie 22, beslissingen #37 en #38):
+
+| Laag | Handeling door de IT-beheerder | Auditevent of bewijs | Effect |
+|---|---|---|---|
+| Authentik-groepen | Groep weghalen bij de gebruiker (Directory > Users, de gebruiker, tabblad voor groepen) | Model updated, model group, POST `/api/v3/core/groups/<groep-uuid>/remove_user/`, een event per groep, zonder diff (gezien 22:45:59 en 22:46:44) | account zonder groepen, nog altijd inactief |
+| Tailscale-groep | Identiteit uit `group:minecraft-players` halen in de policy (Tailscale-console) en de policytest van die identiteit meepassen | Policy opgeslagen om 22:50, de ingebouwde tests slagen | `game01` verdwijnt uit `tailscale status`, 25565 False |
+| Minecraft-whitelist | Naam uit `MC_WHITELIST` in `game01/.env` halen en de container opnieuw aanmaken (RCON staat uit en `OVERRIDE_WHITELIST` schrijft de lijst bij elke start opnieuw) | `whitelist.json` zonder de naam, join geeft You are not white-listed on this server! | speler geweigerd, ook als het netwerk open is |
+
+Beslist: bij goedkeuren verdwijnt `pp-pending-players` (beslissing #37). Testsubject voor Tailscale en whitelist was de eigen speler, want `nietmijnpp01` heeft daar geen rechten (beslissing #38). Alles is daarna hersteld en opnieuw bewezen.
 
 ## Nog te doen in stap 021
 
-1. 021.1 is gedaan (hierboven).
-2. 021.2: offboarding testen. `nietmijnpp01` staat inactief in `pp-media-users` en `pp-pending-players`. Authentik-groepen, Tailscale-groep `group:minecraft-players` en Minecraft-whitelist apart intrekken, en het event van het weghalen van een groep opzoeken.
-3. 021.3: bestaande en nieuwe sessies onderzoeken na deactivatie (IAM-06).
+1. 021.1 en 021.2 zijn gedaan (hierboven).
+2. 021.3: bestaande en nieuwe sessies onderzoeken na deactivatie van een testaccount (IAM-06).

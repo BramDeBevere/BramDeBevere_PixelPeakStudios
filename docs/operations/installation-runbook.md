@@ -282,3 +282,26 @@ Controle van de eindstand (zelfde machine, na 22:34, query op `authentik_core_us
 Beperkingen: het event van een gebruikerswijziging bevat enkel `model` en `http_request`, geen diff. Wat er veranderde volgt uit de handeling van de student en de logins eromheen. Details en open punten: `docs/access/enrollment-lifecycle.md`.
 
 Staat na de test: `nietmijnpp01` is inactief en zit in `pp-media-users` en `pp-pending-players` (op te ruimen in 021.2).
+
+## 22. Offboarding: Authentik-groepen, Tailscale-groep en Minecraft-whitelist apart intrekken (stap 021.2, 2026-12-09 tot 2026-12-10)
+
+Machines: `media01`, 10.20.27.172 (databasecontrole), de pc `bramlaptop` (Chrome via de SSH-tunnel naar `http://localhost:9000/`, Tailscale-console, Minecraft-client, PowerShell) en `game01`, 10.20.27.173 (whitelist en serverlog). Beslissingen: decisions-log #37 en #38. Doel: aantonen dat de drie lagen apart worden ingetrokken (eis 6.6 punt 6 en 7, voorbereiding op IAM-06).
+
+Testsubject: Authentik gebruikt het inactieve account `nietmijnpp01`. Dat account heeft geen Tailscale- en geen whitelistrecht, dus voor die twee lagen is de eigen speler gebruikt (Tailscale-identiteit `BramDeBevere@github`, profiel 2270, node `bramlaptop-1`, Minecraft-naam `Bram383383`). Alles is tijdelijk ingetrokken en daarna hersteld.
+
+| Laag | Beginstand | Handeling | Resultaat |
+|---|---|---|---|
+| Authentik-groepen | `nietmijnpp01`, is_active = f, 2 groepen: `pp-media-users` en `pp-pending-players` | Eerst `pp-media-users` weggehaald, daarna `pp-pending-players` (Directory > Users, de gebruiker, tabblad voor groepen) | Events (Europe/Brussels): 22:45:59 en 22:46:44, beide `model_updated`, model group, POST `/api/v3/core/groups/<groep-uuid>/remove_user/`, per groep een andere uuid. Eindstand (query met LEFT JOIN op `authentik_core_user_groups`): is_active = f, 0 groepen |
+| Tailscale-groep | profiel 2270: `game01` staat in `tailscale status`, `Test-NetConnection 100.68.78.106 -Port 25565` geeft True via Tailscale | Policy opgeslagen om 22:50 met `group:minecraft-players` leeg (`[]`) en de test van `BramDeBevere@github` omgekeerd (tag:game:25565 van accept naar deny) | Tailscale accepteerde de lege groep en de tests slaagden. Daarna: `game01` niet meer in `tailscale status`, route via Wi-Fi, 25565 False |
+| Minecraft-whitelist | `grep -c Bram383383` gaf 1 op `/data/whitelist.json` in de container en 1 op `~/game01/.env` | Naam uit `MC_WHITELIST` in `.env` (back-up `.env.bak-021`), daarna `docker compose up -d --force-recreate minecraft` | `whitelist.json` bevat de naam niet meer (0). Join via het labadres `10.20.27.173`: `You are not white-listed on this server!`, twee keer (serverlog 22:03:57 en 22:04:32). Server bleef healthy met een lege `MC_WHITELIST` |
+
+Herstel en bewijs daarvan: `.env` teruggezet uit de back-up (1) en `whitelist.json` weer 1 na `--force-recreate`. De oorspronkelijke policy teruggezet (het tijdstip is niet genoteerd): `game01` weer in `tailscale status`, 25565 True via Tailscale. Join met `game.pixelpeak.test`: `logged in`, `joined the game` en `left the game` (serverlog 23:20:45 tot 23:21:11), geen weigering.
+
+Waarnemingen:
+
+- Een groep weghalen is een eigen event op de groep (`remove_user/`), net als `add_user/` bij toekennen. Het event bevat geen diff.
+- De eerste joinpogingen met `game.pixelpeak.test` gaven een timeout en lieten geen regel in de serverlog achter. Voor profiel 2270 wijst die naam naar `100.68.78.106` (Tailscale-pad), en dat pad was net dichtgezet. Dat is dus een netwerkweigering, geen whitelistweigering. Voor de whitelisttest is daarom het adres `10.20.27.173` gebruikt.
+- De serverlog toont het echte clientadres: via het labpad `10.21.2.100`, via Tailscale `100.80.23.120`. Sectie 13 noemde `172.18.0.1` (Docker-bridge). Waarom het nu anders is, is niet onderzocht.
+- Tijdzone: de Authentik-query is in Europe/Brussels, de serverlog waarschijnlijk in UTC (⚠ niet apart gecontroleerd). Daarmee klopt de volgorde: de weigering (22:03 in de serverlog) kwam na het opslaan van de policy (22:50 Brussels).
+- Beperking: de drie lagen zijn apart bewezen, maar niet allemaal met hetzelfde account. IAM-06 is pas volledig als ook de sessies zijn onderzocht (021.3) en komt in de testmatrix (027).
+- Opruimen: de back-up `~/game01/.env.bak-021` op game01 bevat een whitelistnaam, staat buiten Git en moet na de test worden verwijderd.

@@ -45,3 +45,10 @@ Korte en simpele lijst. Per punt: wat gebeurde er, en wat was de oplossing. Voor
 
 - **Probleem:** de eerste databasequery op nietmijnpp01 miste de zes Model updated-events van akadmin, omdat in die events enkel de weergavenaam (Niet Mijn) staat en niet de gebruikersnaam. Oplossing: filteren op akadmin en per event de HTTP-methode en het pad tonen (users/13 is nietmijnpp01).
 - **Beperking:** het event van een gebruikerswijziging bevat geen diff, dus activeren of deactiveren volgt uit de volgorde en de logins, niet uit het event zelf.
+
+## Stap 021.2: offboarding
+
+- **Probleem:** de join gaf connection timed out en liet geen regel in de serverlog achter, terwijl de whitelist al was ingetrokken.
+- **Oorzaak:** het serveradres `game.pixelpeak.test` wijst voor het Tailscale-profiel naar `100.68.78.106`, en dat pad was net dichtgezet. Het was dus een netwerkweigering, geen whitelistweigering.
+- **Oplossing:** voor de whitelisttest het labadres `10.20.27.173` gebruiken, dan staat de weigering You are not white-listed on this server! wel in de log.
+- **Aandachtspunt:** de melding heet white-listed met koppelteken. Filter de serverlog daarom op de spelersnaam en niet op het woord whitelist.

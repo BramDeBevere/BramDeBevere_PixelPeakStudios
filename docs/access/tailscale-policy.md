@@ -125,3 +125,7 @@ Opmerkingen:
 - `tailscale status` toont bij het Google-profiel een naamloze peer (offline, zonder IP). Gecontroleerd met `tailscale status --json`: lege hostnaam, geen IP, niet online, dus niet game01.
 - De pc bereikt het lab via een WireGuard-tunnel (adapter `wt0`, route 10.20.0.0/16, tunneladres 100.78.127.227). Dat adres is geen Tailscale-adres: `Find-NetRoute` naar 10.20.x.x toont dus `wt0`, niet `Tailscale`.
 - Laat de node `bramlaptop-1` staan: hij is nodig om VPN-02 te herhalen.
+
+## Offboarding-test stap 021.2 (2026-12-09 tot 2026-12-10)
+
+Voor het bewijs dat de Tailscale-groep apart wordt ingetrokken is `BramDeBevere@github` tijdelijk uit `group:minecraft-players` gehaald (policy opgeslagen om 22:50, de test van die identiteit tijdelijk omgekeerd: tag:game:25565 van accept naar deny, anders weigert de console het opslaan). Gevolg voor profiel 2270: `game01` verdween uit `tailscale status` en poort 25565 gaf False. Daarna is de oorspronkelijke policy teruggezet (hierboven) en was `game01` weer bereikbaar (True via Tailscale). Details: `docs/operations/installation-runbook.md` sectie 22, beslissing #38.

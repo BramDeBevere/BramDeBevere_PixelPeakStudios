@@ -1,6 +1,6 @@
 # STATUS
 
-Laatst bijgewerkt: 2026-12-09, door AI-chat die stap 020 (Authentik: groepen, testidentiteiten, enrollmentflow) startte: 020.1 en 020.2 gedaan. Eerder op 2026-12-09: stap 019 (019.1 t.e.m. 019.4). Eerder op 2026-12-08: stap 018 en stap 017. Eerder op 2026-12-07: stap 016, stap 015 en stap 013. Op 2026-12-06: stap 011.4 en stap 014.
+Laatst bijgewerkt: 2026-12-09, door AI-chat die stap 020 (Authentik: groepen, testidentiteiten, enrollmentflow) startte: 020.1 en 020.2 gedaan. Eerder op 2026-12-09: stap 019 (019.1 t.e.m. 019.4). Eerder op 2026-12-08: stap 018 en stap 017. Eerder op 2026-12-07: stap 016, stap 015 en stap 013. Op 2026-12-06: stap 011.4 en stap 014. Verdergezet op 2026-12-09 (avond): 020.3 (flow, stages, binding, testuitnodiging) opgebouwd, 020.4 (eerste testregistratie, IAM-03) loopt vast op een nog niet opgeloste Authentik-fout, zie de nieuwe sectie "Lopend onderzoek 020.4" onderaan dit bestand.
 Dit bestand is de actuele waarheid. Bij twijfel: dit bestand en de rest van de repo kloppen, niet een aanname.
 
 ## Wat werkt en getest is
@@ -57,6 +57,47 @@ Dit bestand is de actuele waarheid. Bij twijfel: dit bestand en de rest van de r
 - #28: wereldkaart-webcontainer nginx:1.27-alpine, enkel gebonden op het labadres van game01 (10.20.27.173:8082).
 - #29: backendisolatie wereldkaart (stap 018): zelfde DOCKER-USER-recept als #19/#20, poort 8082 op game01, enkel edge01 mag erbij.
 
-## Exacte volgende actie
+## Lopend onderzoek 020.4 (niet opgelost - hier verdergaan in een nieuwe chat)
 
-Stap 020, verder bij 020.3 (enrollmentflow bouwen: uitnodiging, zelfregistratie, automatisch in pp-pending-players, daarna pas groepen door een IT-beheerder). 020.1 en 020.2 zijn gedaan (de vijf groepen en de vijf testgebruikers pp-test-*, nog zonder wachtwoord; een wachtwoord krijgen ze pas als een test het nodig heeft, de student typt het zelf in en deelt het nooit in de chat). Lees STAPPENPLAN.md sectie 020 en eis 6.6 in de opdracht. De Authentik-interface staat in het Engels (veld Locale bij akadmin, door de student ingesteld op 2026-12-09): gebruik de Engelse menunamen, bv. Directory > Users en Directory > Groups. Authentik bereik je vanaf de pc via een SSH-tunnel: in een apart PowerShell-venster `ssh -N -L 9000:127.0.0.1:9000 bram@10.20.27.172` (laten openstaan), dan in Chrome http://localhost:9000/ en inloggen als akadmin (wachtwoord bij de student, nooit in de chat). Uitnodigingslinks en tokens nooit in Git of screenshots (eis 6.6). Let op: de poort 127.0.0.1:9000 is tijdelijk; voor stap 024/025 moet Authentik via edge01 bereikbaar worden met het DOCKER-USER-recept (runbook sectie 12) en een eigen hostnaam.
+Context: 020.3 (enrollmentflow bouwen) is structureel klaar. 020.4 (testen) is gestart maar loopt vast op een fout tijdens de eerste testregistratie (IAM-03). Dit stuk bevat alles wat al geprobeerd is, zodat een nieuwe chat niets hoeft te herhalen.
+
+### Wat is opgebouwd (020.3, werkt tot hiertoe zonder foutmelding)
+
+- Flow: `pp-enrollment` (Name "PixelPeak enrollment", Title "PixelPeak Enrollment", Designation Enrollment, Authentication "No requirement").
+- Stages, aangemaakt en in deze volgorde gebonden aan de flow (Stage Bindings):
+  - Order 10: `pp-enrollment-invitation` (Invitation Stage, "Continue flow without invitation" UIT - verplichte uitnodiging).
+  - Order 20: `pp-enrollment-prompt` (Prompt Stage) met 5 eigen Prompts (bewust niet de vergrendelde standaardvelden van Authentik hergebruikt): `pp-enrollment-field-username` (Field Key `username`, Order 100), `pp-enrollment-field-name` (`name`, Order 200), `pp-enrollment-field-email` (`email`, Order 300), `pp-enrollment-field-password` (`password`, Order 400), `pp-enrollment-field-password-repeat` (`password_repeat`, Order 500).
+  - Order 30: `pp-enrollment-write` (User Write Stage). Instellingen: "User creation mode" = Create users when required, "Create users as inactive" = AAN (bewuste keuze: een nieuw, nog niet goedgekeurd account kan dan helemaal niet inloggen - een IT-beheerder moet het account later dus zowel activeren als de juiste groep toekennen), "User type" = Internal, "Group" = `pp-pending-players` (nieuwe gebruikers komen automatisch in deze groep).
+  - Alle drie de Stage Bindings: Invalid response behavior RETRY, Policy engine mode ANY, geen policies toegevoegd op het niveau van de binding zelf (er bestaat op dat scherm geen apart Policies-veld, enkel Order, Evaluate when flow is planned/stage is run, Invalid response behavior, Policy engine mode).
+- Flow-niveau "Policy / Group / User Bindings"-tabblad van `pp-enrollment`: leeg ("No Policies bound").
+- Testuitnodiging: `pp-test-enrollment-01` aangemaakt onder Directory > Invitations, Flow = `pp-enrollment`, Single use AAN, Expires kort (ongeveer 1 uur geldig vanaf aanmaak rond 2026-12-09 10:58 lokale tijd). Link nooit gedeeld/getoond. Nog te controleren of deze nog bestaat (zie verderop).
+
+### Wat faalde (eerste testregistratie, IAM-03)
+
+Incognitovenster, uitnodigingslink geopend, formulier ingevuld: gebruikersnaam `pp-demo-candidate1`, naam `Demo Candidate`, e-mail `pp-demo-candidate1@example.invalid`, wachtwoord lokaal gekozen (niet gedeeld). Na "Doorgaan": foutpagina met onder andere `'flow_plan'` en `'AnonymousUser' object has no attribute 'group_attributes'`, plus een generieke melding "Access the authentik setup by navigating to http://localhost:9000/".
+
+### Wat al onderzocht en uitgesloten is (niet opnieuw proberen)
+
+1. Server-/workerlogs (`sudo docker logs --since 10m authentik-server` / `authentik-worker` op media01) gaven de kern van de fout: een structured-log-regel met `"action": "policy_exception"`, `"binding": {"name": "Binding - #10 to Policy default-user-settings-authorization", ...}`, `"policy_uuid": "246cdcdb-4804-4d2a-be74-bcdb22f2e296"`, exception `AttributeError: 'AnonymousUser' object has no attribute 'group_attributes'`, bij `POST /api/v3/flows/executor/pp-enrollment/`, met onze eigen `prompt_data` (username/name/email) erbij.
+2. Edit Binding van `pp-enrollment-invitation` (Order 10) volledig bekeken (tot onderaan): geen apart "Policies"-veld aanwezig op een Stage Binding zelf. Dus niet hier gekoppeld.
+3. Tabblad "Policy / Group / User Bindings" van de flow `pp-enrollment` zelf: "No Policies bound." - ook hier niet gekoppeld.
+4. Customization > Policies: alle standaardpolicies (ook volledig ongerelateerde) tonen een badge "Assigned to 2 object(s)." - dit bleek geen betrouwbaar of aanklikbaar gebruikscijfer (aanklikken selecteert enkel de rij via de checkbox, geen uitklapfunctie). Niet op afgaan.
+5. De policy `default-user-settings-authorization` zelf geopend (Expression Policy): code bevestigt dat ze `request.user.group_attributes(...)` aanroept om te controleren of een ingelogde gebruiker zijn eigen e-mail/naam/gebruikersnaam mag wijzigen - duidelijk geschreven voor de standaard `default-user-settings`-flow (iemand die al is ingelogd), niet voor een anonieme kandidaat tijdens enrollment. Dat verklaart de crash (AnonymousUser heeft geen `group_attributes`), maar nog niet waarom deze policy in onze flow terechtkomt.
+6. Database-controle op media01 (`sudo docker exec authentik-db psql -U authentik -d authentik -c "..."`): policy-UUID bevestigd (`246cdcdb-4804-4d2a-be74-bcdb22f2e296`). Query `SELECT ... FROM authentik_policies_policybinding WHERE policy_id = '<uuid>'` gaf 0 rows - deze policy staat dus nergens in de generieke, gewone PolicyBinding-tabel van de hele installatie gekoppeld aan eender welk object. Tabelstructuur van `authentik_policies_policybinding`, `authentik_flows_flowstagebinding` en `authentik_flows_flow` is wel al opgevraagd en genoteerd (kolomnamen) voor het geval een vervolgquery nodig is.
+7. Officiele Authentik-documentatie (pagina's "User write stage" en "Collect user attributes", goauthentik.io): geen van beide vermeldt `default-user-settings-authorization`, een autorisatiecontrole op username/name/email, of een AnonymousUser/group_attributes-waarschuwing bij een zelfgebouwde enrollmentflow met Prompt+User Write stage. Dus geen gedocumenteerd, verwacht gedrag.
+8. GitHub-issues van goauthentik/authentik doorzocht op deze foutmelding en policynaam: niets rechtstreeks relevant gevonden (een onverwant issue over Plex-source-enrollment toont ook ooit een AnonymousUser-symptoom, maar in een andere context, geen toepasbare fix).
+
+### Werkhypothese, nog niet bevestigd - dit is de volgende concrete stap
+
+In dit project is al een keer eerder hetzelfde UI-gebrek vastgesteld: bij het aanmaken van `pp-enrollment-prompt` stond het veld "Fields" standaard met alle 17 bestaande Prompts voorgeselecteerd in plaats van leeg (moesten we manueel corrigeren). Vermoeden: de Prompt Stage zelf (`pp-enrollment-prompt`, via Edit Stage - niet de Stage Binding, niet de Flow) heeft waarschijnlijk een apart veld "Validation Policies", verderop in hetzelfde formulier, onder "Fields" - een stuk van het formulier dat we bij het aanmaken nooit volledig gezien hebben (net zoals bij het User Write Stage-formulier het "Group"-veld pas zichtbaar werd na doorscrollen). Als dat veld standaard iets voorselecteert, net zoals bij "Fields", zou dat verklaren waarom de policy meedraait zonder in de gewone PolicyBinding-tabel te staan (zo'n stage-specifiek veld gebruikt typisch een eigen, apart koppeltabel, geen generieke PolicyBinding-rij - vandaar 0 rows in de database hierboven).
+
+Eerstvolgende actie (nog niet uitgevoerd):
+1. Op de pc, in Chrome, als akadmin: Flows and Stages > Stages > `pp-enrollment-prompt` > Edit Stage (potloodicoon), helemaal naar onderen scrollen voorbij "Fields", en controleren of er een veld "Validation Policies" bestaat en wat erin staat.
+2. Staat daar `default-user-settings-authorization` (of iets anders) voorgeselecteerd: leegmaken en Update klikken.
+3. Daarna de registratietest herhalen (IAM-03): eerst controleren of `pp-test-enrollment-01` nog bestaat onder Directory > Invitations (Single use stond aan - mogelijk is de uitnodiging al verbruikt ondanks de crash; zo niet, een nieuwe testuitnodiging aanmaken, zelfde werkwijze als hierboven, link nooit in de chat plakken).
+4. Ook controleren onder Directory > Users of er toch al een halve/kapotte gebruiker `pp-demo-candidate1` is aangemaakt ondanks de foutmelding - zo ja, beslissen (verwijderen voor een schone herhaling, of bewust laten staan als bewijs) voor opnieuw te testen.
+5. Pas als de registratie echt lukt: verder met de rest van 020.4 (IAM-04: ongeldige/verlopen/hergebruikte uitnodiging geweigerd; IAM-05: pending-account heeft nog geen toegang) en 020.5.
+
+Nog te doen zodra 020 volledig is afgerond: decisions-log-vermelding over de echte oorzaak (nu nog niet vastgelegd, want nog niet bevestigd), `authentik-namen.md` aanvullen met de flow/stages/prompts/policy-naam en de testuitnodiging/testaccount, `docs/access/identity-access-matrix.md` en `docs/access/enrollment-lifecycle.md` aanmaken (zie STAPPENPLAN.md sectie 020), en een korte regel in `docs/operations/moeilijkheden.md` over deze moeilijkheid.
+
+## Exacte volgende actie

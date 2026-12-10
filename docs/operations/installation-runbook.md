@@ -351,3 +351,21 @@ Beperkingen:
 3. Enkel deactiveren via de webinterface is getest. Of het weghalen van een groep een lopende sessie raakt, is niet getest ⚠.
 
 Staat na de test: `pp-test-media` is actief en heeft een wachtwoord (enkel bij de student). Er loopt een sessie `baabc1f5` in het incognitovenster, die verloopt 24 uur na het laatste gebruik of eerder bij uitloggen.
+
+## 24. Jellyfin-container op media01 (stap 022.1, 2026-12-10)
+
+Machine: `media01`, 10.20.27.172, map `~/media01` (bestand: `compose.yml` in Git). Keuze: decisions-log #40.
+
+Container `jellyfin` toegevoegd aan `media01/compose.yml` op het netwerk `media01-apps`, met `mem_limit: 1024m`, `cpus: 1.0`, `restart: unless-stopped`. Mediamap `./jellyfin/media` read-only gemount op `/media`, configuratie en cache in named volumes `jellyfin-config`/`jellyfin-cache`. Poort 8096 enkel gepubliceerd op het labadres (`10.20.27.172:8096:8096`), nog geen OIDC (dat volgt in stap 023).
+
+Bewijs (2026-12-10):
+
+| Controle | Resultaat |
+|---|---|
+| `docker compose ps jellyfin` | `Up` |
+| `docker inspect jellyfin --format '{{.HostConfig.Memory}} {{.HostConfig.NanoCpus}}'` | `1073741824 1000000000` (1024m / 1.0 cpu) |
+| `docker exec jellyfin mount \| grep /media` | `/dev/sda1 on /media type ext4 (ro,relatime,errors=remount-ro)` -- read-only bevestigd in de mount-namespace van de container (een `mount` op de VM zelf toont een bind-mount niet) |
+| `ss -tuln \| grep 8096` | enkel `10.20.27.172:8096` (geen `0.0.0.0`/`*`); dekt meteen ook 022.3 |
+
+Nog te doen (022.2 t.e.m. 022.4): testbestand in een library (max. 1 GB), browsergebaseerde direct-playtest.
+

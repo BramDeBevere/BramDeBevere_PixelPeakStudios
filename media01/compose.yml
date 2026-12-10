@@ -16,6 +16,10 @@ volumes:
   authentik-db:
   authentik-data:
 
+  # Jellyfin: configuratie en cache, apart van de read-only mediamap (stap 022.1)
+  jellyfin-config:
+  jellyfin-cache:
+
 services:
   join-page:
     image: nginx:1.27-alpine
@@ -100,3 +104,20 @@ services:
     depends_on:
       postgresql:
         condition: service_healthy
+
+  # Jellyfin: mediaserver, nog zonder OIDC (dat komt in stap 023). Media read-only gemount (eis 6.8).
+  jellyfin:
+    image: jellyfin/jellyfin:10.10.7
+    container_name: jellyfin
+    mem_limit: 1024m
+    cpus: 1.0
+    restart: unless-stopped
+    networks:
+      - apps
+    volumes:
+      - jellyfin-config:/config
+      - jellyfin-cache:/cache
+      - ./jellyfin/media:/media:ro
+    ports:
+      # tijdelijk op het labadres (stap 022.3); backendisolatie-techniek van stap 014 volgt in 023.6
+      - "10.20.27.172:8096:8096"

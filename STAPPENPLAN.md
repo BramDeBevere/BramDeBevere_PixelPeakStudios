@@ -422,7 +422,7 @@ documenteren en testen, inclusief offboarding (eis 6.6 punt 7, test IAM-06).
 **Voorwaarden:** 004.
 **Machine:** `media01`, IP `10.20.27.172`.
 
-- [ ] 022.1 Jellyfin-container via Compose, CPU/RAM-limieten, media **read-only** gemount.
+- [x] 022.1 Jellyfin-container via Compose, CPU/RAM-limieten, media **read-only** gemount. (afgerond 2026-12-10, bewijs: runbook sectie 24, beslissing #40)
 - [ ] 022.2 Eén library met één of twee korte testbestanden, max. 1 GB totaal (bv. het Internet
       Archive-voorbeeld uit de opdracht), legaal en controleerbaar verkregen.
 - [ ] 022.3 Geen brede publicatie van poort 8096 (voorbereidend op backendisolatie, techniek uit stap 014).

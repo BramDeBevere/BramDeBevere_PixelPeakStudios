@@ -49,7 +49,7 @@ De vijf testgebruikers zijn van het type Internal User, elk in precies een groep
 
 | Naam | Wat het is |
 |---|---|
-| `authentik-server` | De Authentik-webserver. Publiceert tijdelijk enkel `127.0.0.1:9000`, bereikbaar via een SSH-tunnel. |
+| `authentik-server` | De Authentik-webserver. Publiceert `127.0.0.1:9000` (SSH-tunnel) en sinds stap 023.1 ook `10.20.27.172:9000`, enkel bereikbaar vanaf edge01 (route `auth.pixelpeak.test`). |
 | `authentik-worker` | De achtergrondtaken van Authentik, zelfde image als de server. |
 | `authentik-db` | De PostgreSQL-database van Authentik, zonder poort op de host. |
 | `media01-authentik` | Docker-netwerk met enkel de server en de worker. |
@@ -80,6 +80,14 @@ De vijf testgebruikers zijn van het type Internal User, elk in precies een groep
 | `pp-demo-candidate11` | Eerdere testregistratie, inactief | `pp-pending-players` |
 | `AnonymousUser` | Systeemaccount van Authentik zelf, niet van ons | geen |
 
+## Applicatie en provider voor Jellyfin (stap 023.1, Applications)
+
+| Naam | Wat het is |
+|---|---|
+| `pp-jellyfin` (applicatie) | De Authentik-applicatie voor Jellyfin. Nog zonder groepsbinding (stap 023.2) |
+| `pp-jellyfin` (provider, OAuth2/OpenID) | De OIDC-provider achter die applicatie: Confidential, Client ID `pp-jellyfin`, redirect-URI strikt `http://jellyfin.pixelpeak.test/sso/OID/redirect/authentik`. Het client secret staat enkel in Authentik en in de Jellyfin-plugin |
+| `authentik` (providernaam in de Jellyfin-plugin) | De naam waarmee de plugin deze provider kent, het laatste stuk van de redirect-URI. Geen groep of gebruiker in Authentik |
+
 ## Nog te maken
 
-De namen van applicaties, providers en outpost (stappen 023 tot en met 025) komen hier bij zodra ze bestaan.
+De namen van de outpost en van de applicaties voor de adminapp en de kaart (stappen 024 en 025) komen hier bij zodra ze bestaan.

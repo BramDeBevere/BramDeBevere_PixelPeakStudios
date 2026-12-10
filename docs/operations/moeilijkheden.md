@@ -69,3 +69,8 @@ Korte en simpele lijst. Per punt: wat gebeurde er, en wat was de oplossing. Voor
 - **Oorzaak en oplossing:** scp -r maakte de map ~/media01/adminapp aan met rechten 700 en de container draait als gebruiker 65534. Oplossing: chmod 755 op de map en de container opnieuw aanmaken met up -d --force-recreate.
 - **Probleem:** een pc-commando (curl.exe) werd op media01 uitgevoerd, waardoor de voor-meting van poort 8083 ontbrak. Oplossing: de na-test (positief en negatief, ook na herstart) volstaat als bewijs; plak commandos per machine apart.
 - **Probleem:** na een herstart van de pc gaf join.pixelpeak.test vanaf de pc geen uitvoer. Oorzaak: Tailscale stond uit. Controleer bij een lege uitvoer eerst tailscale status.
+
+## Stap 023.1: SSO-plugin en Authentik-route
+
+- **Probleem:** de providernaam in Authentik was per ongeluk `pp-jellyfind` (typfout) en de redirect-URI stond dubbel in de lijst. Oplossing: de naam aangepast via Edit. De dubbele, identieke strikte regel kon niet verwijderd worden en is aanvaard, nog op te ruimen.
+- **Probleem:** `git diff` opende de pager (scherm met ~). Oplossing: q indrukken, of `git --no-pager diff` gebruiken.

@@ -10,6 +10,11 @@ http:
       entryPoints:
         - web
       service: map-svc
+    auth:
+      rule: "Host(`auth.pixelpeak.test`)"
+      entryPoints:
+        - web
+      service: auth-svc
 
   services:
     join-svc:
@@ -20,3 +25,7 @@ http:
       loadBalancer:
         servers:
           - url: "http://10.20.27.173:8082"
+    auth-svc:
+      loadBalancer:
+        servers:
+          - url: "http://10.20.27.172:9000"

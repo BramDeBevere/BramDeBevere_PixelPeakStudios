@@ -30,7 +30,7 @@ staan in `START.md` sectie 4 — volg die strikt.
 - [x] 020 Authentik: groepen, testidentiteiten, enrollmentflow - afgerond 2026-12-09 (020.5 voorlopig bewijs, volledig bewijs in 023 en 025)
 - [x] 021 Authentik: lifecycle en audit documenteren - afgerond 2026-12-10 (IAM-06 voor het Authentik-deel, sessies in apps volgen in 023.5, 024 en 026)
 - [x] 022 Jellyfin op media01 (zonder OIDC) - afgerond 2026-12-10
-- [ ] 023 Jellyfin OIDC-koppeling met Authentik — GEBLOKKEERD: pluginversie moet docent bevestigen (zie 001.2)
+- [ ] 023 Jellyfin OIDC-koppeling met Authentik — versiekeuze opgelost op 2026-12-10: de student liet de AI de pluginversie kiezen (3.5.2.4, decisions-log #43, aanname, de docent moet nog bevestigen, zie 001.2); 023.1 gedaan
 - [ ] 024 Adminapp + forward auth + TOTP (024.1 gedaan 2026-12-10)
 - [ ] 025 Wereldkaart + forward auth + groep
 - [ ] 026 Fail-closed gedrag testen (FAIL-01)
@@ -438,15 +438,15 @@ gepubliceerd.
 
 ## 023 — Jellyfin OIDC-koppeling met Authentik
 
-**GEBLOKKEERD (deels): welke versie van de Jellyfin SSO/OIDC-plugin goedgekeurd is, moet de docent nog
+**Versiekeuze (2026-12-10): de student liet de AI kiezen, plugin 3.5.2.4 op Jellyfin 10.10.7 (decisions-log #43, aanname, de docent moet nog bevestigen). Oorspronkelijk: welke versie van de Jellyfin SSO/OIDC-plugin goedgekeurd is, moet de docent nog
 bevestigen (open vraag 4 in STATUS.md).** Zodra bekend, deze stap volledig uitwerken.
 
 **Doel:** Jellyfin koppelen aan Authentik via OIDC (eis 6.8).
 **Voorwaarden:** 019, 020, 022, **en een bevestigde plugin-versie**.
 **Machine:** `media01`, IP `10.20.27.172`.
 
-- [ ] 023.1 Goedgekeurde OIDC-plugin installeren, strikte redirect URI, relevante scopes/claims zonder
-      volledige tokens te publiceren.
+- [x] 023.1 (gedaan 2026-12-10, bewijs: runbook sectie 27, decisions-log #43) Goedgekeurde OIDC-plugin installeren, strikte redirect URI, relevante scopes/claims zonder
+      volledige tokens te publiceren. Gedaan: plugin 3.5.2.4, strikte redirect-URI, standaardscopes. Niet gedaan: de groepsclaim en de scopes in de provider zijn niet apart gecontroleerd, dat hoort bij 023.2.
 - [ ] 023.2 Alleen `pp-media-users` krijgt toegang; test met een toegelaten media-user (JEL-01) en een
       geweigerde playtester (JEL-02).
 - [ ] 023.3 Login/deny/beheerwijzigingen terugvindbaar in de audit events.

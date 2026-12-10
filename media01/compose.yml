@@ -67,6 +67,8 @@ services:
     # tijdelijk (019.3): enkel loopback, bereikbaar via SSH-tunnel vanaf de pc
     ports:
       - "127.0.0.1:9000:9000"
+      # lab-adres voor Traefik op edge01 (stap 023.1); afgeschermd met DOCKER-USER, zie runbook sectie 27
+      - "10.20.27.172:9000:9000"
     networks:
       - authentik
       - db
@@ -118,6 +120,9 @@ services:
       - jellyfin-config:/config
       - jellyfin-cache:/cache
       - ./jellyfin/media:/media:ro
+    extra_hosts:
+      # lab-DNS kent .test niet: Jellyfin bereikt Authentik via edge01/Traefik (stap 023.1)
+      - "auth.pixelpeak.test:10.20.27.171"
     ports:
       # tijdelijk op het labadres (stap 022.3); backendisolatie-techniek van stap 014 volgt in 023.6
       - "10.20.27.172:8096:8096"

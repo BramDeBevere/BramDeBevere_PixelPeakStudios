@@ -44,6 +44,7 @@ Static config in het kort:
 |---|---|---|---|---|---|
 | `join` | `Host(join.pixelpeak.test)` | `web` | `join-svc` -> `http://10.20.27.172:8081` (media01) | geen login (publieke uitnodigingspagina) | WEB-01, WEB-02 |
 | `map` | `Host(map.pixelpeak.test)` | `web` | `map-svc` -> `http://10.20.27.173:8082` (game01) | nog geen login (forward auth volgt in stap 025) | voorbereidend op MAP-01/MAP-02/MAP-03 |
+| `auth` | `Host(auth.pixelpeak.test)` | `web` | `auth-svc` -> `http://10.20.27.172:9000` (media01) | geen forward auth (dit is de Authentik-loginpagina zelf); backendpoort 9000 enkel bereikbaar vanaf edge01 (DOCKER-USER) | voorbereidend op 023 (OIDC) en 024/025 |
 
 De backendpoort 8081 op media01 is enkel bereikbaar vanaf edge01 (DOCKER-USER-regels, recept in
 `docs/operations/installation-runbook.md` sectie 12, oorzaak en fix in decisions-log #19 en #20).
@@ -55,7 +56,6 @@ Andere bronnen krijgen een timeout, de route via Traefik (`map.pixelpeak.test`) 
 | Hostname | Dienst | Gepland in stap | Beveiliging volgens de opdracht |
 |---|---|---|---|
 | `jellyfin.pixelpeak.test` | Jellyfin op media01 | 022/023 | Traefik + Authentik OIDC |
-| `auth.pixelpeak.test` | Authentik op media01 | 019 (installatie klaar, route volgt in 024/025) | login- en enrollmentflows, beheer enkel IT |
 | `admin.pixelpeak.test` | Adminapp op media01 | 024 | forward auth + `pp-it-admins` + TOTP |
 
 Dit overzicht moet bij elke nieuwe route in dezelfde stap worden bijgewerkt.
@@ -80,6 +80,8 @@ Dit overzicht moet bij elke nieuwe route in dezelfde stap worden bijgewerkt.
 | WEB-01 (`join.pixelpeak.test` via DNS + Traefik, vanaf bramlaptop) | 200 OK | 2026-12-06 | `docs/operations/installation-runbook.md` sectie 12 |
 | WEB-02 (backend 8081 enkel vanaf edge01) | edge01: 200 OK, pc: timeout | 2026-12-06 | idem, en decisions-log #20 |
 | Live config = repo-config | identiek | 2026-12-07 | dit document |
+| `auth.pixelpeak.test` via DNS + Traefik, vanaf bramlaptop | 302 naar de Authentik-loginflow | 2026-12-10 | `docs/operations/installation-runbook.md` sectie 27 |
+| Backend 9000 enkel vanaf edge01 | edge01: 302, pc: timeout (exitcode 28) | 2026-12-10 | idem |
 
 ## 6. Nog niet gedaan (eerlijk overzicht)
 

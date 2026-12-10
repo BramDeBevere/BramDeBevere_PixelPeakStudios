@@ -434,3 +434,36 @@ Bewijs (2026-12-10):
 **Fout onderweg.** De container herstartte eerst voortdurend met `Permission denied` op `/app/app.py`: `scp -r` maakte `~/media01/adminapp` aan met rechten 700 (eigenaar `bram`) en de container draait als gebruiker 65534. Bevestigd met `ls -ldn` (`drwx------`), opgelost met `chmod 755 ~/media01/adminapp` en `docker compose up -d --force-recreate adminapp`.
 
 **Eerlijke beperkingen.** (1) De voor-meting vanaf de pc ontbreekt: dat commando is per ongeluk op media01 uitgevoerd (`command not found`) en de regels stonden daarna al. Het bewijs is de na-test, positief en negatief, ook na een herstart. (2) De eerste regressietest van `join.pixelpeak.test` vanaf de pc gaf geen uitvoer omdat Tailscale na een herstart van de pc nog uit stond; na het aanzetten gaf hij 200. Het actieve profiel op de pc was `BramDeBevere@` (de node `bramlaptop-1`, GitHub-identiteit). (3) De adminapp heeft nog geen Traefik-route en geen forward auth (024.2); ze is alleen bereikbaar vanaf edge01. De app neemt een zelfgezette `X-Authentik-Username` blind over (lokaal getest), dus rechtstreekse toegang blijft dicht tot 024.4 het bewijst.
+
+## 27. Jellyfin SSO-plugin en Authentik-route voor OIDC (stap 023.1, 2026-12-10)
+
+Machines: `media01` (10.20.27.172), `edge01` (10.20.27.171) en de pc `bramlaptop` (Chrome en PowerShell). Keuze: decisions-log #43. De pluginversie is een aanname: open vraag 4 aan de docent is nog niet beantwoord, de student liet de keuze aan de AI.
+
+**Pluginkeuze.** De manifest van 9p4 (`https://raw.githubusercontent.com/9p4/jellyfin-plugin-sso/manifest-release/manifest.json`, opgehaald met curl op media01) geeft targetAbi `10.9.0.0` voor 3.5.2.4 en `10.11.0.0` voor 4.0.0.3 en 4.0.0.4. Jellyfin blijft daarom op 10.10.7 met plugin 3.5.2.4. De repository met die manifest is toegevoegd in Jellyfin (Dashboard, Plugins) en versie 3.5.2.4 is bewust gekozen in de Catalogue.
+
+**Netwerk.** Authentik moet voor de browser en voor de Jellyfin-container op hetzelfde adres bereikbaar zijn: `http://auth.pixelpeak.test`. (1) DOCKER-USER-regels voor poort 9000 op media01, zelfde recept als sectie 12 en 26: `sudo iptables -I DOCKER-USER -p tcp -m conntrack --ctorigdstport 9000 --ctdir ORIGINAL -j DROP`, daarna `sudo iptables -I DOCKER-USER -s 10.20.27.171 -p tcp -m conntrack --ctorigdstport 9000 -j RETURN` en `sudo netfilter-persistent save`. Eerst de afscherming en pas daarna de poort, zodat die nooit even open stond. (2) `media01/compose.yml` (5116 bytes): authentik-server publiceert naast `127.0.0.1:9000` nu ook `10.20.27.172:9000`, en de jellyfin-service kreeg `extra_hosts` met `auth.pixelpeak.test:10.20.27.171`, omdat het lab-DNS .test niet kent. (3) `edge01/traefik/dynamic.yml` (638 bytes): router `auth` (Host `auth.pixelpeak.test`, entrypoint web) naar service `auth-svc` op `http://10.20.27.172:9000`, zonder forward auth. Op edge01 eerst vergeleken met de live versie (diff: enkel de twee nieuwe blokken) en daarna geinstalleerd met `sudo install -m 644` in `/etc/traefik/dynamic/dynamic.yml`. Traefik las het zelf opnieuw in.
+
+**Authentik.** Applicatie `pp-jellyfin` (aangemaakt met Create with Provider) met provider `pp-jellyfin`: OAuth2/OpenID, Client type Confidential, Client ID `pp-jellyfin`, Invalidation Flow `default-provider-invalidation-flow` (Logged out of application), Authentication Flow leeg. Redirect-URI `http://jellyfin.pixelpeak.test/sso/OID/redirect/authentik` met matching mode Strict (de wizard toonde de regel tweemaal). Het client secret staat enkel in Authentik en in de plugin, niet in Git of in een chat.
+
+**Plugininstellingen** (Dashboard, Plugins, SSO-Auth, herstart nodig): provider `authentik`, OID Endpoint `http://auth.pixelpeak.test/application/o/pp-jellyfin`, Client ID `pp-jellyfin`, Enabled aan, Disable OpenID HTTPS Discovery (Insecure) aan omdat er geen TLS is (bonus, sectie 13), validatie van endpoints en issuer blijft aan. Roles, Admin Roles, Role Claim, folderinstellingen en extra scopes zijn leeg: dat is stap 023.2. Er is dus nog geen groepscontrole.
+
+Bewijs (2026-12-10):
+
+| Controle | Machine | Resultaat |
+|---|---|---|
+| manifest opgehaald met curl (version en targetAbi uitgelezen) | media01 | 3.5.2.4 heeft 10.9.0.0, 4.0.0.3 en 4.0.0.4 hebben 10.11.0.0, 3.5.2.3 en lager hebben 10.8.0.0 |
+| logregels na installatie en herstart | media01 | `Plugin installed: SSO Authentication 3.5.2.4` en `Loaded plugin: SSO-Auth 3.5.2.4`, geen foutregels |
+| `sudo iptables -S DOCKER-USER` | media01 | RETURN voor 10.20.27.171 en DROP voor 9000 staan boven die van 8083 en 8081 |
+| `docker compose config --quiet`, `wc -c compose.yml`, `docker compose up -d` | media01 | CONFIG_OK, 5116 bytes, enkel authentik-server en jellyfin opnieuw gestart, alle zes de containers Up, Authentik en Jellyfin (healthy) |
+| `sudo ss -tuln` voor 9000 en 8096 | media01 | 9000 op 127.0.0.1 en op 10.20.27.172, 8096 enkel op 10.20.27.172 |
+| `curl -sI --max-time 5 http://10.20.27.172:9000/` | edge01 | `HTTP/1.1 302 Found`, server uvicorn |
+| `curl.exe -sI --max-time 3 http://10.20.27.172:9000/` | pc bramlaptop | geen antwoord, exitcode 28 |
+| `diff` van de live en de nieuwe dynamic.yml | edge01 | enkel de blokken `auth:` en `auth-svc:` |
+| `curl -sI` met Host-header voor auth, join en map op 127.0.0.1 | edge01 | auth 302, join 200, map 200 |
+| `curl.exe -sI http://auth.pixelpeak.test/` | pc bramlaptop | 302 met Location `/flows/-/default/authentication/?next=/` |
+| `grep auth.pixelpeak.test /etc/hosts` en `curl -sI http://auth.pixelpeak.test/` in de container | media01 (docker exec jellyfin) | `10.20.27.171 auth.pixelpeak.test` en 302 |
+| `.well-known/openid-configuration` van pp-jellyfin, vanuit de container | media01 | JSON met issuer `http://auth.pixelpeak.test/application/o/pp-jellyfin/` en endpoints op auth.pixelpeak.test |
+| `SSO-Auth.xml` zonder de secretregel | media01 | provider authentik, endpoint, Client ID, Enabled true, DisableHttps true, validatie aan, Roles leeg |
+| `grep -o` op OidSecret met `wc -c` | media01 | 140 (zonder de waarde te tonen) |
+
+**Eerlijke beperkingen.** (1) Er is nog geen login getest en nog geen Traefik-route `jellyfin.pixelpeak.test`, dus de redirect-URI is nog niet doorlopen. (2) De dubbele redirect-regel in de provider is niet opgeruimd (geen extra toegang, ze moet exact matchen). (3) De scopes in de provider zijn niet apart gecontroleerd; de plugin vraagt de standaardscopes (OidScopes leeg) en of de groepsclaim in de respons zit, is nog niet onderzocht. (4) Zonder TLS reizen de OIDC-gegevens onversleuteld over het lab- en tailnetpad; aanvaard als lab-beperking tot de bonus (034.1). (5) Het secret is enkel op lengte gecontroleerd (140 min 12 voor het element en het regeleinde geeft 128 tekens, afgeleid), niet op juistheid; een echte login volgt in 023.2. (6) Poort 8096 is nog rechtstreeks bereikbaar (023.6). (7) De basis-URL van Authentik staat nog op `http://localhost:9000` en is niet aangepast, onzeker of dat nodig is.

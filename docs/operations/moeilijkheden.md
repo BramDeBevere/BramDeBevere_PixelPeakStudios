@@ -82,3 +82,7 @@ Korte en simpele lijst. Per punt: wat gebeurde er, en wat was de oplossing. Voor
 - **Probleem:** de nieuwe SSO-gebruiker zag een lege lijst (Vraag een beheerder om een bibliotheek aan te maken). **Oorzaak en oplossing:** de plugin geeft nieuwe gebruikers geen maprechten en herschrijft ze niet voor bestaande gebruikers. Map `pp-testmedia` aanvinken onder Enabled Folders, de Jellyfin-gebruiker verwijderen en opnieuw inloggen.
 - **Probleem:** de live `compose.yml` van Traefik op edge01 (map `/home/bram/traefik`) week af van de repo (docker.sock-mount). **Oplossing:** de repo-versie met de certificatenmount uitgerold; vergelijk live en repo vooraf met `diff`.
 - **Probleem:** een SQL-query gaf een kolomfout (de kolom `expression` staat in de tabel van de property mappings) en de verwachte secretlengte (140 uit 023.1) kwam uit een andere meetmethode dan het commando (152). **Oplossing:** query aangepast; 152 is de juiste uitgangswaarde (128 tekens plus 24).
+
+## Stap 023.3: auditevents
+
+- **Probleem:** de weigering van pp-test-playtester stond niet als event in Events > Logs. **Oplossing:** vergelijken met een geslaagde login: geen authorize_application en in de serverlog authorize 200 zonder token-aanvraag, tegenover 302 met token en userinfo.

@@ -514,3 +514,24 @@ Bewijs (2026-12-10; de logtijden van Jellyfin zijn UTC, afgeleid uit een herstar
 7. Poort 8096 is nog rechtstreeks bereikbaar (023.6). `jellyfin.pixelpeak.test` zelf draait over http; de redirect-URI blijft http.
 8. De live `compose.yml` van Traefik (map `/home/bram/traefik` op edge01) week af van de repo: ze had een mount op `/var/run/docker.sock`. Bij het uitrollen van de certificatenmount is ze gelijkgetrokken met de repo, de docker.sock-mount is verdwenen (de Docker-provider staat uit, #18). Reservekopie: `/home/bram/traefik/compose.yml.voor-certs`.
 9. De Jellyfin-gebruiker `pp-test-media` is eenmalig verwijderd en opnieuw aangemaakt via SSO, zodat de nieuwe maprechten gelden.
+
+## 29. Auditevents voor login, weigering en beheer (stap 023.3, 2026-12-10)
+
+Machine: `media01` (10.20.27.172, prompt `bram@media01:~$`). Eis: opdracht 6.8, login-, deny- en beheerwijzigingen zijn terug te vinden in de audit events. Geen nieuwe beslissing, er is enkel onderzocht.
+
+Drie bronnen, alle op media01: (1) de tabel `authentik_events_event`, opgevraagd met `sudo docker exec authentik-db psql -U authentik -d authentik -c "..."` en tijden in Europe/Brussels (zelfde opzet als sectie 21): eerst alle events behalve model_created, model_updated en model_deleted van de laatste 24 uur, daarna de beheerevents van `akadmin` voor de modellen `application`, `oauth2provider` en `policybinding`; (2) `sudo docker logs authentik-server --since ... --until ...`, tijden in UTC (de login van 13:40:20 lokaal stond in het venster 12:40 UTC); (3) de Jellyfin-log (sectie 28).
+
+| Situatie | Bewijs | Resultaat |
+|---|---|---|
+| Toegelaten login (JEL-01) | events van pp-test-media, serverlog 12:37 UTC | `login` en direct daarna `authorize_application` (13:29:53/54, 13:32:46/47 en 13:37:14/15 lokaal). Serverlog: authorize 302, daarna `/application/o/token/` 200 en `/application/o/userinfo/` 200 |
+| Geweigerde playtester (JEL-02) | events van pp-test-playtester, serverlog 12:40 UTC | enkel `login` (13:40:20 lokaal, client_id pp-jellyfin), geen `authorize_application`. Serverlog: authorize 200, geen token- of userinfo-aanvraag. Geen eigen weigeringsevent, ook geen policy- of suspicious-event |
+| Mislukte login | events | `login_failed` voor gebruikersnaam pp-testmedia (13:36:35 en 13:36:43, bestaat niet, afgeleid: vergissing met de librarynaam) en voor akadmin (12:06:01) |
+| Beheerwijzigingen | events van akadmin | model_created provider (toen nog pp-jellyfind) en application pp-jellyfin 12:12:32 (PUT `/api/v3/core/transactional/applications/`); model_updated application 12:13:19; model_updated provider 12:20:46 en 12:22:38 (PATCH `/api/v3/providers/oauth2/2/`); model_created policybinding 12:47:50 (POST `/api/v3/policies/bindings/`) |
+
+**Eerlijke beperkingen.**
+
+1. De weigering is enkel indirect aantoonbaar: een login zonder `authorize_application`, en in de serverlog authorize 200 zonder token-aanvraag. Dat 200 de weigerpagina is, is afgeleid uit het verschil met de geslaagde login en uit wat de student in de browser zag (sectie 28).
+2. De events van een beheerwijziging tonen model, methode en pad maar geen diff.
+3. Wijzigingen in de Jellyfin-pluginconfiguratie en in Jellyfin zelf staan niet in Authentik.
+4. Het Client IP is 172.18.0.1 (Docker-gateway), dus de bron van een login of beheerhandeling is niet herleidbaar.
+5. Er bestaat een applicatie `pp-admin` (aangemaakt 14:28:57 lokaal) die niet in de repo staat; zie STATUS.md, open probleem 9.

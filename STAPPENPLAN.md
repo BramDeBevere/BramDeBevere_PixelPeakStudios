@@ -30,7 +30,7 @@ staan in `START.md` sectie 4 — volg die strikt.
 - [x] 020 Authentik: groepen, testidentiteiten, enrollmentflow - afgerond 2026-12-09 (020.5 voorlopig bewijs, volledig bewijs in 023 en 025)
 - [x] 021 Authentik: lifecycle en audit documenteren - afgerond 2026-12-10 (IAM-06 voor het Authentik-deel, sessies in apps volgen in 023.5, 024 en 026)
 - [x] 022 Jellyfin op media01 (zonder OIDC) - afgerond 2026-12-10
-- [ ] 023 Jellyfin OIDC-koppeling met Authentik — versiekeuze opgelost op 2026-12-10: de student liet de AI de pluginversie kiezen (3.5.2.4, decisions-log #43, aanname, de docent moet nog bevestigen, zie 001.2); 023.1 en 023.2 gedaan (2026-12-10)
+- [ ] 023 Jellyfin OIDC-koppeling met Authentik — versiekeuze opgelost op 2026-12-10: de student liet de AI de pluginversie kiezen (3.5.2.4, decisions-log #43, aanname, de docent moet nog bevestigen, zie 001.2); 023.1, 023.2 en 023.3 gedaan (2026-12-10)
 - [ ] 024 Adminapp + forward auth + TOTP (024.1 gedaan 2026-12-10)
 - [ ] 025 Wereldkaart + forward auth + groep
 - [ ] 026 Fail-closed gedrag testen (FAIL-01)
@@ -449,7 +449,7 @@ bevestigen (open vraag 4 in STATUS.md).** Zodra bekend, deze stap volledig uitwe
       volledige tokens te publiceren. Gedaan: plugin 3.5.2.4, strikte redirect-URI, standaardscopes. Niet gedaan: de groepsclaim en de scopes in de provider zijn niet apart gecontroleerd, dat hoort bij 023.2.
 - [x] 023.2 (gedaan 2026-12-10, bewijs: runbook sectie 28, decisions-log #44; de weigering komt van de Authentik-binding, de rolcontrole in de plugin is niet apart getest) Alleen `pp-media-users` krijgt toegang; test met een toegelaten media-user (JEL-01) en een
       geweigerde playtester (JEL-02).
-- [ ] 023.3 Login/deny/beheerwijzigingen terugvindbaar in de audit events.
+- [x] 023.3 (gedaan 2026-12-10, bewijs: runbook sectie 29; de weigering heeft geen eigen event en is enkel indirect terug te vinden) Login/deny/beheerwijzigingen terugvindbaar in de audit events.
 - [ ] 023.4 Lokaal, gecontroleerd break-glassaccount aanmaken, veilig documenteren **zonder het wachtwoord**.
 - [ ] 023.5 Deactivatie van een testaccount onderzoeken met een nieuwe én een bestaande sessie.
 - [ ] 023.6 Backendisolatie afronden (poort 8096 enkel bereikbaar vanaf edge01, techniek uit stap 014) —

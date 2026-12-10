@@ -467,3 +467,50 @@ Bewijs (2026-12-10):
 | `grep -o` op OidSecret met `wc -c` | media01 | 140 (zonder de waarde te tonen) |
 
 **Eerlijke beperkingen.** (1) Er is nog geen login getest en nog geen Traefik-route `jellyfin.pixelpeak.test`, dus de redirect-URI is nog niet doorlopen. (2) De dubbele redirect-regel in de provider is niet opgeruimd (geen extra toegang, ze moet exact matchen). (3) De scopes in de provider zijn niet apart gecontroleerd; de plugin vraagt de standaardscopes (OidScopes leeg) en of de groepsclaim in de respons zit, is nog niet onderzocht. (4) Zonder TLS reizen de OIDC-gegevens onversleuteld over het lab- en tailnetpad; aanvaard als lab-beperking tot de bonus (034.1). (5) Het secret is enkel op lengte gecontroleerd (140 min 12 voor het element en het regeleinde geeft 128 tekens, afgeleid), niet op juistheid; een echte login volgt in 023.2. (6) Poort 8096 is nog rechtstreeks bereikbaar (023.6). (7) De basis-URL van Authentik staat nog op `http://localhost:9000` en is niet aangepast, onzeker of dat nodig is.
+
+## 28. Jellyfin: groepsbinding, rolcontrole, TLS voor Authentik en de logintests JEL-01 en JEL-02 (stap 023.2, 2026-12-10)
+
+Machines: `media01` (10.20.27.172), `edge01` (10.20.27.171) en de pc `bramlaptop` (Chrome en PowerShell). Beslissing: decisions-log #44. Eisen: opdracht 6.8 en 6.6.
+
+**Aanpak in volgorde.** (1) De applicatie `pp-jellyfin` in Authentik aan de groep `pp-media-users` gebonden (Applications > Applications > pp-jellyfin, tabblad Policy / Group / User Bindings, binding van het type Group, negate uit, order 0). (2) Gecontroleerd dat de groepsclaim bestaat: de scope-mapping `profile` bevat `groups` en is aan de provider gekoppeld. (3) In de Jellyfin SSO-plugin (Settings, eerst Load Provider, dan wijzigen) voor provider `authentik`: Roles `pp-media-users`, Role Claim `groups`, Enable Authorization by Plugin aan, onder Enabled Folders enkel `pp-testmedia`, Enable All Folders uit, Admin Roles leeg. (4) Traefik-route `jellyfin.pixelpeak.test` naar `http://10.20.27.172:8096` (dynamic.yml). (5) De eerste login mislukte met `HTTPS required`: de plugin weigert een http-endpoint ook als Disable OpenID HTTPS Discovery aanstaat. Daarom TLS voor `auth.pixelpeak.test` met een eigen interne CA (recept hieronder). (6) Logintests JEL-01 en JEL-02.
+
+**TLS-recept (edge01, map `~/pki`, sleutels nooit in Git of chat):**
+
+```
+openssl req -x509 -newkey rsa:3072 -nodes -keyout pp-ca.key -out pp-ca.crt -days 365 -subj "/CN=PixelPeak Lab CA" -addext "basicConstraints=critical,CA:TRUE" -addext "keyUsage=critical,keyCertSign,cRLSign"
+openssl req -newkey rsa:2048 -nodes -keyout auth.key -out auth.csr -subj "/CN=auth.pixelpeak.test"
+printf "subjectAltName=DNS:auth.pixelpeak.test\nbasicConstraints=CA:FALSE\nkeyUsage=digitalSignature,keyEncipherment\nextendedKeyUsage=serverAuth\n" > auth.ext
+openssl x509 -req -in auth.csr -CA pp-ca.crt -CAkey pp-ca.key -CAcreateserial -out auth.crt -days 365 -extfile auth.ext
+```
+
+Daarna `auth.crt` (644) en `auth.key` (600, eigenaar root) naar `/etc/traefik/certs` op edge01, de mount `/etc/traefik/certs:/etc/traefik/certs:ro` in `edge01/compose.yml`, in `dynamic.yml` de router `auth-secure` (entrypoint `websecure`, `tls: {}`) en een blok `tls.certificates`. Het openbare CA-certificaat staat in de repo als `edge01/tls/pp-ca.crt`. Voor Jellyfin een bundel maken met `sudo docker exec jellyfin cat /etc/ssl/certs/ca-certificates.crt > jellyfin/pp-ca-bundle.crt` en `cat pp-ca.crt >> jellyfin/pp-ca-bundle.crt` (afgeleid bestand, niet in Git), in `media01/compose.yml` gemount op `/etc/ssl/pp-ca-bundle.crt` met `SSL_CERT_FILE` naar dat bestand. Enkel de eigen CA gebruiken zou de metadata-plugins breken, vandaar het bundel.
+
+Bewijs (2026-12-10; de logtijden van Jellyfin zijn UTC, afgeleid uit een herstart om 12:08 UTC die om 13:08 lokaal gebeurde; de Authentik-events hieronder staan in lokale tijd):
+
+| Controle | Machine | Resultaat |
+|---|---|---|
+| query op `authentik_policies_policybinding` gekoppeld aan `authentik_core_application` | media01 | voor: `pp-jellyfin` 0 bindings. Na: 1 binding op groep `pp-media-users`, negate f, enabled t, order 0 |
+| scope-mappings met `groups` in de expressie, en de mappings van provider `pp-jellyfin` | media01 | enkel `profile` bevat `groups`; de provider heeft `email`, `openid` en `profile` |
+| `SSO-Auth.xml` zonder de secretregel | media01 | blok `authentik`: Enabled true, EnableAuthorization true, Roles `pp-media-users`, RoleClaim `groups`, EnableAllFolders false, EnabledFolders 1 map, DisableHttps false, OidEndpoint met `https://`. Secretlengte 152 (volledige regel: 128 tekens plus 24 voor de tags en het regeleinde), onveranderd |
+| `curl -sI -H "Host: ..." http://127.0.0.1/` voor jellyfin, join, map en auth | edge01 | 302, 200, 200, 302 (ook na de herstart van Traefik) |
+| Jellyfin-log bij `GET /sso/OID/start/authentik` (12:12 en 12:13 UTC) | media01 | `Error loading discovery document ... HTTPS required` terwijl DisableHttps true stond |
+| `openssl verify -CAfile pp-ca.crt auth.crt` en `openssl x509 ... -ext subjectAltName` | edge01 | `auth.crt: OK`, issuer `PixelPeak Lab CA`, geldig 2026-12-10 tot 2027-12-10, `DNS:auth.pixelpeak.test` |
+| `openssl x509 -noout -fingerprint -sha256` op het CA-certificaat | edge01 en media01 | identiek: AD:F0:47:0F:68:44:29:BB:AA:5F:EA:57:F0:C0:83:3F:B9:ED:B7:90:26:61:B6:11:D3:D3:95:E0:FF:7F:34:70 |
+| `curl -sI --cacert pp-ca.crt --resolve auth.pixelpeak.test:443:127.0.0.1 https://auth.pixelpeak.test/` | edge01 | `HTTP/2 302` |
+| `docker exec jellyfin curl -sI --cacert /etc/ssl/pp-ca-bundle.crt https://auth.pixelpeak.test/` | media01 | `HTTP/2 302`; `SSL_CERT_FILE` staat goed in de container |
+| JEL-01: login via `http://jellyfin.pixelpeak.test/sso/OID/start/authentik` met `pp-test-media`, nieuw incognitovenster | pc bramlaptop | na de certificaatwaarschuwing en de Authentik-login terug in Jellyfin. Log: `SSO user pp-test-media ... creating...` en `Auth request created...`. Eerste keer een lege lijst (geen maprechten); na het aanvinken van `pp-testmedia`, het verwijderen van de Jellyfin-gebruiker en een nieuwe login: bibliotheek `pp-testmedia` zichtbaar en `brementown-musicians` speelt af (gezien door de student, screenshot) |
+| JEL-02: login met `pp-test-playtester` (lid van enkel `pp-playtesters`) | pc bramlaptop | Authentik toont Toestemming geweigerd / Verzoek is geweigerd, de gebruiker komt niet in Jellyfin |
+| Jellyfin-log van de laatste 10 minuten, geteld met `grep -ci pp-test-playtester` | media01 | 0 (er is geen Jellyfin-gebruiker aangemaakt) |
+| Authentik-events van `pp-test-playtester` (query op `authentik_events_event`) | media01 | enkel `password_set` (13:39:45) en `login` (13:40:20); geen apart event voor de weigering zichtbaar |
+
+**Eerlijke beperkingen.**
+
+1. De weigering bij JEL-02 komt van de Authentik-binding (eerste laag). De rolcontrole in de plugin is niet apart getest, dus niet bewezen dat die ook zou weigeren als de binding ontbrak. Dat `pp-test-media` wel binnenkwam met Roles ingevuld wijst erop dat de groepsclaim in de respons zit (afgeleid).
+2. Het weigeringsevent is niet gevonden in de Authentik-events van `pp-test-playtester` (enkel password_set en login). Waar de weigering terug te vinden is, hoort bij 023.3.
+3. De waarschuwing `User ... was found with invalid/missing Authentication Provider ... Assigning user to InvalidAuthProvider` verschijnt bij elke SSO-login. Login en afspelen werken. Niet onderzocht (⚠ vermoedelijk gedrag van de plugin).
+4. Dat plugin 3.5.2.4 het vinkje Disable OpenID HTTPS Discovery negeert is een sterk vermoeden (dezelfde melding in een issue van de plugin, broncode niet gelezen); de werkende login over https ondersteunt het.
+5. Er staat nog een tweede, uitgeschakeld item met een lege naam (`<string />`) in `SSO-Auth.xml`, ontstaan doordat de instellingen eerst zonder Load Provider zijn opgeslagen. Niet opgeruimd.
+6. De http-router `auth` bestaat nog naast `auth-secure`: de Authentik-loginpagina is dus nog via http bereikbaar. De browser toont een certificaatwaarschuwing omdat de pc de CA niet vertrouwt (doorgeklikt). Het certificaat verloopt op 2027-12-10.
+7. Poort 8096 is nog rechtstreeks bereikbaar (023.6). `jellyfin.pixelpeak.test` zelf draait over http; de redirect-URI blijft http.
+8. De live `compose.yml` van Traefik (map `/home/bram/traefik` op edge01) week af van de repo: ze had een mount op `/var/run/docker.sock`. Bij het uitrollen van de certificatenmount is ze gelijkgetrokken met de repo, de docker.sock-mount is verdwenen (de Docker-provider staat uit, #18). Reservekopie: `/home/bram/traefik/compose.yml.voor-certs`.
+9. De Jellyfin-gebruiker `pp-test-media` is eenmalig verwijderd en opnieuw aangemaakt via SSO, zodat de nieuwe maprechten gelden.

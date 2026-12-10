@@ -1,6 +1,6 @@
 # STATUS
 
-Laatst bijgewerkt (nieuwste): 2026-12-10 (middag), stap 023.1 afgerond (SSO-plugin 3.5.2.4, route auth.pixelpeak.test, provider pp-jellyfin), volgende actie 023.2. Eerder op 2026-12-10 (ochtend): stap 024.1 afgerond (adminapp draait, poort 8083 afgeschermd), volgende actie 024.2. Eerder op 2026-12-10 (nacht), stap 022 afgerond (022.2 t.e.m. 022.4), volgende actie 024 (023 is geblokkeerd). Eerder op 2026-12-10 (nacht): stap 022.1 afgerond, volgende actie 022.2. Eerder op 2026-12-10 (nacht): stap 021 afgerond (021.3 gedaan), volgende actie 022. Eerder op 2026-12-10 (nacht): stap 021.2 afgerond. Eerder op 2026-12-09 (nacht): stap 021.1 afgerond. Eerder op 2026-12-09 (avond): stap 020 afgerond (020.5 met voorlopig bewijs, het volledige bewijs volgt in 023 en 025).
+Laatst bijgewerkt (nieuwste): 2026-12-10 (avond), stap 023.2 afgerond (Jellyfin-login via Authentik, JEL-01 en JEL-02, TLS voor auth.pixelpeak.test), volgende actie 023.3. Eerder: 2026-12-10 (middag), stap 023.1 afgerond (SSO-plugin 3.5.2.4, route auth.pixelpeak.test, provider pp-jellyfin), volgende actie 023.2. Eerder op 2026-12-10 (ochtend): stap 024.1 afgerond (adminapp draait, poort 8083 afgeschermd), volgende actie 024.2. Eerder op 2026-12-10 (nacht), stap 022 afgerond (022.2 t.e.m. 022.4), volgende actie 024 (023 is geblokkeerd). Eerder op 2026-12-10 (nacht): stap 022.1 afgerond, volgende actie 022.2. Eerder op 2026-12-10 (nacht): stap 021 afgerond (021.3 gedaan), volgende actie 022. Eerder op 2026-12-10 (nacht): stap 021.2 afgerond. Eerder op 2026-12-09 (nacht): stap 021.1 afgerond. Eerder op 2026-12-09 (avond): stap 020 afgerond (020.5 met voorlopig bewijs, het volledige bewijs volgt in 023 en 025).
 Laatst bijgewerkt: 2026-12-09, door AI-chat die stap 020 (Authentik: groepen, testidentiteiten, enrollmentflow) startte: 020.1 en 020.2 gedaan. Eerder op 2026-12-09: stap 019 (019.1 t.e.m. 019.4). Eerder op 2026-12-08: stap 018 en stap 017. Eerder op 2026-12-07: stap 016, stap 015 en stap 013. Op 2026-12-06: stap 011.4 en stap 014.
 Dit bestand is de actuele waarheid. Bij twijfel: dit bestand en de rest van de repo kloppen, niet een aanname.
 
@@ -41,6 +41,8 @@ Dit bestand is de actuele waarheid. Bij twijfel: dit bestand en de rest van de r
 
 - **Jellyfin SSO-plugin en Authentik-route (stap 023.1, 2026-12-10):** plugin 9p4 SSO Authentication 3.5.2.4 draait op Jellyfin 10.10.7 (targetAbi 10.9.0.0 volgens de manifest, laadt zonder fout). Authentik is bereikbaar via `http://auth.pixelpeak.test` (Traefik-route `auth` naar `10.20.27.172:9000`, poort 9000 enkel vanaf edge01: edge01 302, pc timeout met exitcode 28). De Jellyfin-container bereikt Authentik via `extra_hosts` naar edge01 en haalt de discovery op. In Authentik bestaan applicatie en provider `pp-jellyfin` (strikte redirect-URI `http://jellyfin.pixelpeak.test/sso/OID/redirect/authentik`), in de plugin staat de provider `authentik` aan met HTTPS-discovery uit (geen TLS). Nog niet gedaan: geen login getest, geen route `jellyfin.pixelpeak.test`, geen groepsbinding of rolcontrole (023.2), de dubbele redirect-regel in de provider is niet opgeruimd en de scopes in de provider zijn niet apart gecontroleerd. De pluginversie is een aanname, de docent moet bevestigen (open vraag 4). Beslissing #43, bewijs: runbook sectie 27.
 
+- **Jellyfin-login via Authentik en TLS voor auth.pixelpeak.test (stap 023.2, 2026-12-10):** de applicatie `pp-jellyfin` is aan de groep `pp-media-users` gebonden, de plugin heeft Roles `pp-media-users`, Role Claim `groups` en Enable Authorization aan, met enkel de map `pp-testmedia`. Traefik-route `jellyfin.pixelpeak.test` bestaat (http, naar 10.20.27.172:8096). Plugin 3.5.2.4 weigerde een http-endpoint (`HTTPS required`, ook met Disable OpenID HTTPS Discovery aan), daarom heeft `auth.pixelpeak.test` nu TLS met een eigen interne CA (`PixelPeak Lab CA`, certificaat geldig tot 2027-12-10, router `auth-secure`); Jellyfin vertrouwt de CA via een bundel en `SSL_CERT_FILE`, het OID Endpoint is `https://auth.pixelpeak.test/application/o/pp-jellyfin`. JEL-01 bewezen: `pp-test-media` logt in via Authentik, ziet enkel `pp-testmedia` en speelt `brementown-musicians` af. JEL-02 bewezen: `pp-test-playtester` krijgt van Authentik Toestemming geweigerd en er is geen Jellyfin-gebruiker aangemaakt. Beperkingen: de weigering komt van de Authentik-binding, de rolcontrole in de plugin is niet apart getest; in de Authentik-events is geen apart weigeringsevent gezien (023.3); de waarschuwing InvalidAuthProvider is niet onderzocht. De live Traefik-compose (map /home/bram/traefik) week af van de repo (docker.sock-mount) en is gelijkgetrokken. Beslissing #44, bewijs: runbook sectie 28.
+
 ## Open problemen (belangrijkste eerst)
 
 1. **dnsmasq-lab en dnsmasq-ts botsen bij gelijktijdige (her)start** op hetzelfde pidbestand `/var/run/dnsmasq.pid`: de tweede instantie faalt een seconde en systemd start hem vanzelf opnieuw. Gezien op 2026-12-07, geen blijvende schade. Oplossing: een eigen `pid-file` per instantie in de twee conf-bestanden en services, nog niet gedaan.
@@ -51,6 +53,10 @@ Dit bestand is de actuele waarheid. Bij twijfel: dit bestand en de rest van de r
 4. **12 policy-bindings in Authentik niet onderzocht (2026-12-09):** ze hangen niet aan een groep of gebruiker, vermoedelijk standaardbindings van Authentik zelf, maar dat is niet bevestigd. Laag risico, te bekijken bij stap 021 of 025.
 
 5. **game01 stond offline in Tailscale (2026-12-10, ongeveer 11:11):** tailscale status op de pc toonde game01 als offline, last seen 13m ago. Niet onderzocht (buiten 024.1). Controleer of de VM draait en of Minecraft en de wereldkaart bereikbaar zijn voor je 025 of een test op game01 doet.
+
+6. **Leeg SSO-item in de Jellyfin-plugin (2026-12-10):** `SSO-Auth.xml` bevat naast `authentik` een uitgeschakeld item met een lege naam (`<string />`), ontstaan doordat instellingen zonder Load Provider zijn opgeslagen. Onschadelijk (Enabled false), nog niet opgeruimd.
+7. **Waarschuwing InvalidAuthProvider (2026-12-10):** elke SSO-login geeft in de Jellyfin-log `User ... was found with invalid/missing Authentication Provider ... Assigning user to InvalidAuthProvider`. Login en afspelen werken, niet onderzocht.
+8. **TLS-restanten (2026-12-10):** de http-router `auth` bestaat nog naast `auth-secure`, de pc vertrouwt de CA niet (certificaatwaarschuwing, doorgeklikt), het certificaat en de CA verlopen op 2027-12-10 en de CA-sleutel staat enkel op edge01 in `~/pki`.
 
 ## Openstaande vragen aan de docent (nog niet gesteld)
 
@@ -78,6 +84,8 @@ Dit bestand is de actuele waarheid. Bij twijfel: dit bestand en de rest van de r
 - #28: wereldkaart-webcontainer nginx:1.27-alpine, enkel gebonden op het labadres van game01 (10.20.27.173:8082).
 - #29: backendisolatie wereldkaart (stap 018): zelfde DOCKER-USER-recept als #19/#20, poort 8082 op game01, enkel edge01 mag erbij.
 
+- #44: TLS enkel voor `auth.pixelpeak.test` met een eigen interne CA, omdat de Jellyfin SSO-plugin http weigert (stap 023.2).
+
 ## Enrollmentflow (stap 020.3 en 020.4, afgerond 2026-12-09)
 
 - **Oorzaak van de crash gevonden en opgelost:** de Prompt Stage `pp-enrollment-prompt` had bij Validation Policies 15 policies voorgeselecteerd. Leeggemaakt, daarna slaagde de registratie. Beslissing #35, runbook sectie 19.
@@ -88,13 +96,13 @@ Dit bestand is de actuele waarheid. Bij twijfel: dit bestand en de rest van de r
 
 ## Exacte volgende actie
 
-Stap 023.2: Jellyfin alleen toegankelijk voor pp-media-users (JEL-01 en JEL-02). Lees eerst sectie 023.2 in STAPPENPLAN.md en eis 6.8. Nog te onderzoeken: of de groepsclaim in de OIDC-respons zit (de plugin heeft nu geen rolcontrole, Roles is leeg) en welke instellingen Roles en Role Claim nodig zijn. Er is nog geen Traefik-route jellyfin.pixelpeak.test, die de redirect-URI nodig heeft. Daarna Stap 024.2: Traefik-route admin.pixelpeak.test naar de adminapp (http://10.20.27.172:8083) met Authentik forward auth, gebonden aan pp-it-admins. 024.1 is af (zie bullet Adminapp hierboven). Lees eerst sectie 024.2 in STAPPENPLAN.md, eis 6.5 en 6.9 van de opdracht en docs/access/reverse-proxy.md. De route auth.pixelpeak.test met backendisolatie van poort 9000 bestaat sinds 023.1. Voor 024.2 resteren in Authentik een Application, een Proxy Provider (forward auth), een outpost en een binding aan pp-it-admins. De basis-URL van Authentik (http://localhost:9000) is nog niet aangepast, onzeker of dat nodig is. Voeg elke nieuwe naam meteen toe aan docs/access/authentik-namen.md.
+Stap 023.3: login-, deny- en beheerwijzigingen van Jellyfin terugvindbaar in de Authentik-audit events. Lees eerst sectie 023.3 in STAPPENPLAN.md en eis 6.8. Uit 023.2 is bekend dat de Authentik-events van pp-test-playtester enkel password_set en login toonden en geen apart weigeringsevent: zoek eerst welk event de weigering wel vastlegt (⚠ onzeker waar, mogelijk in de gegevens van het event rond de weigering of in de Jellyfin-log). Daarna 023.4 (break-glassaccount, pp-jf-admin bestaat al), 023.5 (sessies, ook in Jellyfin) en 023.6 (poort 8096 afschermen met DOCKER-USER, PRX-02). Stap 024.2 (adminapp met forward auth) blijft na 023 aan de beurt, 024.1 is af. Voeg elke nieuwe naam meteen toe aan docs/access/authentik-namen.md.
 
 Voor 024.3 (TOTP) eerst open probleem 3 onderzoeken: het klokverschil tussen media01 en de pc (`timedatectl` op media01 en de klok van de pc).
 
 Aandachtspunten:
 
-- **Geen deeltaak voor de Jellyfin-route in Traefik (ontbrekend in het stappenplan):** `docs/access/reverse-proxy.md` plant `jellyfin.pixelpeak.test` voor "022/023" en noemt ook de ontbrekende WebSocket-/forwarded-headerconfiguratie, maar 022 en 023 bevatten geen deeltaak die de route aanmaakt. Zonder die route kan VPN-01 niet. De student beslist waar ze komt (bijvoorbeeld bij 023.6).
+- **Jellyfin-route (opgelost in 023.2):** er was geen aparte deeltaak, maar de route `jellyfin.pixelpeak.test` bestaat sinds 2026-12-10 omdat 023.2 haar nodig had (strikte redirect-URI). VPN-01 kan daarmee getest worden. Websocket-/forwarded-headerconfiguratie is niet apart gedaan en niet apart getest.
 - **PRX-02 hangt aan een geblokkeerde stap:** de backendisolatie van 8096 staat in 023.6, maar vraagt geen plugin. Ze kan vooruit gehaald worden; de student beslist dat.
 - **023.4:** `pp-jf-admin` bestaat al als lokale Jellyfin-beheerder; leg bij 023.4 vast of dat het break-glassaccount wordt.
 - **023.5:** ook de sessies in Jellyfin onderzoeken (runbook sectie 23, beperking 1).

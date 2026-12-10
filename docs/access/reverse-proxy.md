@@ -3,7 +3,7 @@
 Dit document beschrijft hoe webverkeer naar de backends loopt, welke routes er zijn, hoe de configuratie
 is opgebouwd en welke ontwerpkeuzes erachter zitten. Het volgt eis 6.5 van de opdracht.
 
-Laatst gecontroleerd tegen de live configuratie op edge01 (10.20.27.171): 2026-12-07.
+Laatst gecontroleerd tegen de live configuratie op edge01 (10.20.27.171): 2026-12-10 (dynamic.yml en compose.yml; de live compose-map is /home/bram/traefik).
 
 ## 1. Rol van Traefik
 
@@ -38,13 +38,15 @@ Static config in het kort:
 
 ## 3. Routes
 
-### Actief (bevestigd op 2026-12-08)
+### Actief (bevestigd op 2026-12-10)
 
 | Router | Regel | Entrypoint | Service (backend) | Beveiliging | Test |
 |---|---|---|---|---|---|
 | `join` | `Host(join.pixelpeak.test)` | `web` | `join-svc` -> `http://10.20.27.172:8081` (media01) | geen login (publieke uitnodigingspagina) | WEB-01, WEB-02 |
 | `map` | `Host(map.pixelpeak.test)` | `web` | `map-svc` -> `http://10.20.27.173:8082` (game01) | nog geen login (forward auth volgt in stap 025) | voorbereidend op MAP-01/MAP-02/MAP-03 |
 | `auth` | `Host(auth.pixelpeak.test)` | `web` | `auth-svc` -> `http://10.20.27.172:9000` (media01) | geen forward auth (dit is de Authentik-loginpagina zelf); backendpoort 9000 enkel bereikbaar vanaf edge01 (DOCKER-USER) | voorbereidend op 023 (OIDC) en 024/025 |
+| `auth-secure` | `Host(auth.pixelpeak.test)` | `websecure` (TLS, certificaat van de PixelPeak Lab CA) | `auth-svc` -> `http://10.20.27.172:9000` (media01) | TLS-terminatie op Traefik, geen forward auth (de loginpagina zelf); nodig omdat de Jellyfin SSO-plugin een http-endpoint weigert (decisions-log #44) | voorbereidend op 023 (OIDC), runbook sectie 28 |
+| `jellyfin` | `Host(jellyfin.pixelpeak.test)` | `web` | `jellyfin-svc` -> `http://10.20.27.172:8096` (media01) | geen Traefik-login; Jellyfin-login via Authentik OIDC (plugin) en alleen `pp-media-users`; backendpoort 8096 nog niet afgeschermd (023.6) | JEL-01, JEL-02 |
 
 De backendpoort 8081 op media01 is enkel bereikbaar vanaf edge01 (DOCKER-USER-regels, recept in
 `docs/operations/installation-runbook.md` sectie 12, oorzaak en fix in decisions-log #19 en #20).
@@ -55,7 +57,6 @@ Andere bronnen krijgen een timeout, de route via Traefik (`map.pixelpeak.test`) 
 
 | Hostname | Dienst | Gepland in stap | Beveiliging volgens de opdracht |
 |---|---|---|---|
-| `jellyfin.pixelpeak.test` | Jellyfin op media01 | 022/023 | Traefik + Authentik OIDC |
 | `admin.pixelpeak.test` | Adminapp op media01 | 024 | forward auth + `pp-it-admins` + TOTP |
 
 Dit overzicht moet bij elke nieuwe route in dezelfde stap worden bijgewerkt.
@@ -82,13 +83,15 @@ Dit overzicht moet bij elke nieuwe route in dezelfde stap worden bijgewerkt.
 | Live config = repo-config | identiek | 2026-12-07 | dit document |
 | `auth.pixelpeak.test` via DNS + Traefik, vanaf bramlaptop | 302 naar de Authentik-loginflow | 2026-12-10 | `docs/operations/installation-runbook.md` sectie 27 |
 | Backend 9000 enkel vanaf edge01 | edge01: 302, pc: timeout (exitcode 28) | 2026-12-10 | idem |
+| `https://auth.pixelpeak.test/` op edge01 met `--cacert` van de eigen CA | HTTP/2 302 | 2026-12-10 | `docs/operations/installation-runbook.md` sectie 28 |
+| Host-header `jellyfin.pixelpeak.test` op Traefik, met join, map en auth als regressie | 302, 200, 200, 302 | 2026-12-10 | idem |
 
 ## 6. Nog niet gedaan (eerlijk overzicht)
 
-- **Geen TLS:** `websecure` (443) is gebonden maar heeft geen routes of certificaten. Alle routes lopen nu
+- **TLS enkel voor `auth.pixelpeak.test` (sinds 023.2):** `websecure` (443) heeft nu een router en een certificaat (interne CA, tot 2027-12-10). Alle andere routes lopen nog
   over HTTP op `web`. TLS is bonus (sectie 13 van de opdracht).
 - **Geen centrale security headers:** eis 6.5 vraagt dit "waar ze de applicatie niet breken". Nog niet
   geconfigureerd.
 - **Geen forward auth/outpost-route:** volgt met Authentik (stappen 019, 024, 025).
-- **Geen WebSocket-/forwarded-headerconfiguratie voor Jellyfin:** volgt in stap 022/023.
+- **Geen aparte WebSocket-/forwarded-headerconfiguratie voor Jellyfin:** de route staat er (023.2), login en afspelen werken zonder; WebSocket-functies zijn niet apart getest.
 - **Lab-pad (10.20.27.171) alleen vanaf edge01 zelf getest;** het tailnetpad is ook vanaf bramlaptop getest.

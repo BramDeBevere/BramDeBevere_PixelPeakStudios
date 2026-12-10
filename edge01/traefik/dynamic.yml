@@ -15,6 +15,17 @@ http:
       entryPoints:
         - web
       service: auth-svc
+    auth-secure:
+      rule: "Host(`auth.pixelpeak.test`)"
+      entryPoints:
+        - websecure
+      service: auth-svc
+      tls: {}
+    jellyfin:
+      rule: "Host(`jellyfin.pixelpeak.test`)"
+      entryPoints:
+        - web
+      service: jellyfin-svc
 
   services:
     join-svc:
@@ -29,3 +40,12 @@ http:
       loadBalancer:
         servers:
           - url: "http://10.20.27.172:9000"
+    jellyfin-svc:
+      loadBalancer:
+        servers:
+          - url: "http://10.20.27.172:8096"
+
+tls:
+  certificates:
+    - certFile: /etc/traefik/certs/auth.crt
+      keyFile: /etc/traefik/certs/auth.key

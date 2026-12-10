@@ -11,6 +11,7 @@ services:
     volumes:
       - /etc/traefik/traefik.yml:/etc/traefik/traefik.yml:ro
       - /etc/traefik/dynamic:/etc/traefik/dynamic:ro
+      - /etc/traefik/certs:/etc/traefik/certs:ro
       - traefik-logs:/var/log/traefik
     networks:
       - edge

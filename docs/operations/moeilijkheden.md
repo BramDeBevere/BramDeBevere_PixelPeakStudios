@@ -74,3 +74,11 @@ Korte en simpele lijst. Per punt: wat gebeurde er, en wat was de oplossing. Voor
 
 - **Probleem:** de providernaam in Authentik was per ongeluk `pp-jellyfind` (typfout) en de redirect-URI stond dubbel in de lijst. Oplossing: de naam aangepast via Edit. De dubbele, identieke strikte regel kon niet verwijderd worden en is aanvaard, nog op te ruimen.
 - **Probleem:** `git diff` opende de pager (scherm met ~). Oplossing: q indrukken, of `git --no-pager diff` gebruiken.
+
+## Stap 023.2: Jellyfin-login via Authentik en TLS
+
+- **Probleem:** de SSO-instellingen kwamen onder een lege providernaam terecht (het formulier toonde lege velden). **Oplossing:** eerst in de keuzelijst `authentik` kiezen en op Load Provider klikken, daarna pas wijzigen en opslaan. Het lege item bleef bestaan.
+- **Probleem:** de login gaf Error processing request (`HTTPS required`), ook met Disable OpenID HTTPS Discovery aan. **Oplossing:** TLS voor `auth.pixelpeak.test` met een eigen interne CA en een CA-bundel voor Jellyfin (beslissing #44).
+- **Probleem:** de nieuwe SSO-gebruiker zag een lege lijst (Vraag een beheerder om een bibliotheek aan te maken). **Oorzaak en oplossing:** de plugin geeft nieuwe gebruikers geen maprechten en herschrijft ze niet voor bestaande gebruikers. Map `pp-testmedia` aanvinken onder Enabled Folders, de Jellyfin-gebruiker verwijderen en opnieuw inloggen.
+- **Probleem:** de live `compose.yml` van Traefik op edge01 (map `/home/bram/traefik`) week af van de repo (docker.sock-mount). **Oplossing:** de repo-versie met de certificatenmount uitgerold; vergelijk live en repo vooraf met `diff`.
+- **Probleem:** een SQL-query gaf een kolomfout (de kolom `expression` staat in de tabel van de property mappings) en de verwachte secretlengte (140 uit 023.1) kwam uit een andere meetmethode dan het commando (152). **Oplossing:** query aangepast; 152 is de juiste uitgangswaarde (128 tekens plus 24).

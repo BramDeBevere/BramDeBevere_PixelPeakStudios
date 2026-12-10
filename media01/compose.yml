@@ -120,6 +120,10 @@ services:
       - jellyfin-config:/config
       - jellyfin-cache:/cache
       - ./jellyfin/media:/media:ro
+      - ./jellyfin/pp-ca-bundle.crt:/etc/ssl/pp-ca-bundle.crt:ro
+    environment:
+      # .NET vertrouwt enkel dit bestand: standaard CA's plus de PixelPeak Lab CA (stap 023.2, runbook sectie 28)
+      SSL_CERT_FILE: /etc/ssl/pp-ca-bundle.crt
     extra_hosts:
       # lab-DNS kent .test niet: Jellyfin bereikt Authentik via edge01/Traefik (stap 023.1)
       - "auth.pixelpeak.test:10.20.27.171"

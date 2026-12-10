@@ -84,7 +84,7 @@ De vijf testgebruikers zijn van het type Internal User, elk in precies een groep
 
 | Naam | Wat het is |
 |---|---|
-| `pp-jellyfin` (applicatie) | De Authentik-applicatie voor Jellyfin. Nog zonder groepsbinding (stap 023.2) |
+| `pp-jellyfin` (applicatie) | De Authentik-applicatie voor Jellyfin. Gebonden aan groep `pp-media-users` (policy binding van het type Group, negate uit, order 0, stap 023.2). Zonder binding is een applicatie mogelijk voor elke ingelogde gebruiker zichtbaar |
 | `pp-jellyfin` (provider, OAuth2/OpenID) | De OIDC-provider achter die applicatie: Confidential, Client ID `pp-jellyfin`, redirect-URI strikt `http://jellyfin.pixelpeak.test/sso/OID/redirect/authentik`. Het client secret staat enkel in Authentik en in de Jellyfin-plugin |
 | `authentik` (providernaam in de Jellyfin-plugin) | De naam waarmee de plugin deze provider kent, het laatste stuk van de redirect-URI. Geen groep of gebruiker in Authentik |
 

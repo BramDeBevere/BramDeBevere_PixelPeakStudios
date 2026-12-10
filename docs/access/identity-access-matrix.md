@@ -32,6 +32,10 @@ Alle vijf zijn Internal User. Vier hebben nog geen wachtwoord, `pp-test-media` w
 
 Accounts uit de enrollmentflow (`nietmijnpp01`, `pp-demo-candidate11`): inactief, bewaard als bewijs voor IAM-03 en IAM-05. `nietmijnpp01` heeft sinds 021.2 geen groepen meer (decisions-log #37), `pp-demo-candidate11` zit nog in `pp-pending-players` (⚠ niet opnieuw gecontroleerd).
 
+## Lokaal account buiten Authentik (stap 023.4)
+
+`pp-jf-admin` is een lokaal Jellyfin-account en het break-glassaccount van Jellyfin. Het is geen Authentik-gebruiker en zit in geen enkele Authentik-groep, dus Authentik dwingt er niets af. Zie `docs/access/break-glass.md`.
+
 ## Bekende beperkingen
 
 1. In de Authentik-events staat als Client IP `::ffff:172.20.0.1` (waarschijnlijk de Docker-gateway). De bron is in de audit daardoor niet herleidbaar tot het IP van de pc. Niet onderzocht.

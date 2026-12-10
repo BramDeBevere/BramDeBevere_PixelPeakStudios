@@ -535,3 +535,28 @@ Drie bronnen, alle op media01: (1) de tabel `authentik_events_event`, opgevraagd
 3. Wijzigingen in de Jellyfin-pluginconfiguratie en in Jellyfin zelf staan niet in Authentik.
 4. Het Client IP is 172.18.0.1 (Docker-gateway), dus de bron van een login of beheerhandeling is niet herleidbaar.
 5. Er bestaat een applicatie `pp-admin` (aangemaakt 14:28:57 lokaal) die niet in de repo staat; zie STATUS.md, open probleem 9.
+
+## 30. Break-glassaccount voor Jellyfin (stap 023.4, 2026-12-10)
+
+Machines: `media01` (10.20.27.172, prompt `bram@media01:~$`) en de pc `bramlaptop` (Chrome, incognitovenster). Eis: opdracht 6.8, een lokaal, gecontroleerd break-glassaccount blijft beschikbaar en wordt veilig gedocumenteerd zonder het wachtwoord. Beslissing: decisions-log #45. Beschrijving: `docs/access/break-glass.md`.
+
+**Aanpak.** Het bestaande lokale account `pp-jf-admin` is het break-glassaccount, er is geen tweede account aangemaakt. Gecontroleerd in de Jellyfin-database via een kopie: `jellyfin.db` gekopieerd naar `/tmp/jfcheck` (map 700, enkel root), alleen-lezen opgevraagd met `python3` (het commando `sqlite3` bestaat niet op media01) en de kopie daarna verwijderd (`ls /tmp/jfcheck` gaf `No such file or directory`). Het wachtwoordveld zelf is niet geprint, enkel of er een wachtwoord is ingesteld.
+
+| Controle | Machine | Resultaat |
+|---|---|---|
+| `sudo docker inspect jellyfin` (mounts) en `command -v python3 sqlite3` | media01 | config op `/var/lib/docker/volumes/media01_jellyfin-config/_data`, enkel `/usr/bin/python3` aanwezig |
+| schema van `Users` en `Permissions` (alleen-lezen kopie) | media01 | `Users.AuthenticationProviderId` en `Permissions.Kind`, `Value`, `UserId` bestaan |
+| gebruikers met provider, wachtwoord ingesteld en rechten | media01 | twee gebruikers. `pp-jf-admin`: provider `Jellyfin.Server.Implementations.Users.DefaultAuthenticationProvider` (lokaal), wachtwoord ingesteld, recht 0 = 1. `pp-test-media`: provider `Jellyfin.Plugin.SSO_Auth.Api.SSOController`, recht 0 = 0. `pp-test-playtester` bestaat niet in Jellyfin |
+| login op `http://10.20.27.172:8096` met `pp-jf-admin`, nieuw incognitovenster | pc bramlaptop | het Controlepaneel is zichtbaar, dus het account heeft beheerrechten. Activiteit: `pp-jf-admin successfully authenticated`, 23:28, IP address 10.21.2.100 |
+| `sudo docker logs jellyfin --since 10m`, gefilterd op `pp-jf-admin` | media01 | `Authentication request for pp-jf-admin has succeeded.` om 22:28:03 (UTC, gelijk aan 23:28 lokaal in het Activiteit-paneel) |
+| `sudo docker logs authentik-server --since 10m`, geteld op `pp-jf-admin` | media01 | `0`: de login liep niet via Authentik |
+
+**Eerlijke beperkingen.**
+
+1. Dit bewijst de lokale login, niet het gedrag tijdens een uitval van Authentik. Dat volgt in 026 (FAIL-01).
+2. De login ging rechtstreeks naar poort 8096, niet via Traefik. Na 023.6 bereikt de pc die poort niet meer en moet de login opnieuw getest worden via `http://jellyfin.pixelpeak.test`.
+3. ⚠ Dat recht 0 de beheerder is, was een aanname uit het Jellyfin-model en is bevestigd door het zichtbare Controlepaneel, niet door documentatie.
+4. ⚠ `pp-test-media` heeft in de database ook een ingevuld wachtwoordveld ondanks de SSO-provider. Niet onderzocht (STATUS.md, open probleem 10).
+5. Het lockoutgedrag bij mislukte pogingen is niet getest. `InvalidLoginAttemptCount` stond op 0.
+6. Het wachtwoord is door de student bevestigd als labwachtwoord dat nergens anders wordt gebruikt (antwoord ja, 2026-12-10). Het is nooit in de chat of de repo gekomen.
+7. `pp-jf-admin` is ook de dagelijkse beheerder van Jellyfin (beslissing #45).

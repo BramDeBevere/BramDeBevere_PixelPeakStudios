@@ -1,6 +1,6 @@
 # STATUS
 
-Laatst bijgewerkt (nieuwste): 2026-12-10 (nacht), stap 023.3 afgerond (auditevents voor login, deny en beheer), volgende actie 023.4. Eerder: 2026-12-10 (avond), stap 023.2 afgerond (Jellyfin-login via Authentik, JEL-01 en JEL-02, TLS voor auth.pixelpeak.test), volgende actie 023.3. Eerder: 2026-12-10 (middag), stap 023.1 afgerond (SSO-plugin 3.5.2.4, route auth.pixelpeak.test, provider pp-jellyfin), volgende actie 023.2. Eerder op 2026-12-10 (ochtend): stap 024.1 afgerond (adminapp draait, poort 8083 afgeschermd), volgende actie 024.2. Eerder op 2026-12-10 (nacht), stap 022 afgerond (022.2 t.e.m. 022.4), volgende actie 024 (023 is geblokkeerd). Eerder op 2026-12-10 (nacht): stap 022.1 afgerond, volgende actie 022.2. Eerder op 2026-12-10 (nacht): stap 021 afgerond (021.3 gedaan), volgende actie 022. Eerder op 2026-12-10 (nacht): stap 021.2 afgerond. Eerder op 2026-12-09 (nacht): stap 021.1 afgerond. Eerder op 2026-12-09 (avond): stap 020 afgerond (020.5 met voorlopig bewijs, het volledige bewijs volgt in 023 en 025).
+Laatst bijgewerkt (nieuwste): 2026-12-10 (nacht), stap 023.4 afgerond (break-glassaccount pp-jf-admin), volgende actie 023.5. Eerder: 2026-12-10 (nacht), stap 023.3 afgerond (auditevents voor login, deny en beheer), volgende actie 023.4. Eerder: 2026-12-10 (avond), stap 023.2 afgerond (Jellyfin-login via Authentik, JEL-01 en JEL-02, TLS voor auth.pixelpeak.test), volgende actie 023.3. Eerder: 2026-12-10 (middag), stap 023.1 afgerond (SSO-plugin 3.5.2.4, route auth.pixelpeak.test, provider pp-jellyfin), volgende actie 023.2. Eerder op 2026-12-10 (ochtend): stap 024.1 afgerond (adminapp draait, poort 8083 afgeschermd), volgende actie 024.2. Eerder op 2026-12-10 (nacht), stap 022 afgerond (022.2 t.e.m. 022.4), volgende actie 024 (023 is geblokkeerd). Eerder op 2026-12-10 (nacht): stap 022.1 afgerond, volgende actie 022.2. Eerder op 2026-12-10 (nacht): stap 021 afgerond (021.3 gedaan), volgende actie 022. Eerder op 2026-12-10 (nacht): stap 021.2 afgerond. Eerder op 2026-12-09 (nacht): stap 021.1 afgerond. Eerder op 2026-12-09 (avond): stap 020 afgerond (020.5 met voorlopig bewijs, het volledige bewijs volgt in 023 en 025).
 Laatst bijgewerkt: 2026-12-09, door AI-chat die stap 020 (Authentik: groepen, testidentiteiten, enrollmentflow) startte: 020.1 en 020.2 gedaan. Eerder op 2026-12-09: stap 019 (019.1 t.e.m. 019.4). Eerder op 2026-12-08: stap 018 en stap 017. Eerder op 2026-12-07: stap 016, stap 015 en stap 013. Op 2026-12-06: stap 011.4 en stap 014.
 Dit bestand is de actuele waarheid. Bij twijfel: dit bestand en de rest van de repo kloppen, niet een aanname.
 
@@ -45,6 +45,8 @@ Dit bestand is de actuele waarheid. Bij twijfel: dit bestand en de rest van de r
 
 - **Auditevents login, weigering en beheer (stap 023.3, 2026-12-10):** een toegelaten Jellyfin-login geeft in Authentik twee events, login en authorize_application (pp-test-media 13:29:54, 13:32:47 en 13:37:15 lokaal). De geweigerde pp-test-playtester (13:40:20) heeft enkel een login en geen authorize_application; de weigering heeft geen eigen event. In de serverlog (UTC) geeft authorize voor de geweigerde gebruiker status 200 zonder token- of userinfo-aanvraag, tegenover 302 gevolgd door token en userinfo (beide 200) voor de toegelaten gebruiker. Mislukte logins zijn login_failed (gebruikersnaam pp-testmedia 13:36:35 en 13:36:43, ⚠ afgeleid: vergissing met de librarynaam; akadmin 12:06:01). Beheerwijzigingen staan als model_created en model_updated met methode en pad, zonder diff: provider en applicatie pp-jellyfin (12:12:32 tot 12:22:38) en de groepsbinding (12:47:50). Beperkingen: de weigering is enkel indirect aantoonbaar; wijzigingen in de Jellyfin-pluginconfiguratie staan niet in Authentik; client_ip is 172.18.0.1. Bewijs: runbook sectie 29.
 
+- **Break-glassaccount (stap 023.4, 2026-12-10):** het bestaande lokale Jellyfin-account `pp-jf-admin` is het break-glassaccount, geen apart tweede account (beslissing #45). In de Jellyfin-database (alleen-lezen kopie, daarna verwijderd): provider DefaultAuthenticationProvider (lokaal), wachtwoord ingesteld, recht 0 aan (administrator, bevestigd doordat het Controlepaneel zichtbaar was); de enige andere Jellyfin-gebruiker `pp-test-media` is een SSO-gebruiker zonder dat recht. Een lokale login via `http://10.20.27.172:8096` slaagde (Controlepaneel zichtbaar, Jellyfin-activiteit en log `Authentication request for pp-jf-admin has succeeded`, bronadres 10.21.2.100) en gaf 0 treffers in de serverlog van Authentik. Het wachtwoord is volgens de student een labwachtwoord dat nergens anders wordt gebruikt en staat niet in de repo. Beperkingen: nog niet getest tijdens een Authentik-uitval (026); de login ging rechtstreeks naar poort 8096 en moet na 023.6 opnieuw getest worden via `jellyfin.pixelpeak.test`; het lockoutgedrag is niet getest; het account is ook de dagelijkse beheerder. Bewijs: runbook sectie 30, `docs/access/break-glass.md`.
+
 ## Open problemen (belangrijkste eerst)
 
 1. **dnsmasq-lab en dnsmasq-ts botsen bij gelijktijdige (her)start** op hetzelfde pidbestand `/var/run/dnsmasq.pid`: de tweede instantie faalt een seconde en systemd start hem vanzelf opnieuw. Gezien op 2026-12-07, geen blijvende schade. Oplossing: een eigen `pid-file` per instantie in de twee conf-bestanden en services, nog niet gedaan.
@@ -61,6 +63,8 @@ Dit bestand is de actuele waarheid. Bij twijfel: dit bestand en de rest van de r
 8. **TLS-restanten (2026-12-10):** de http-router `auth` bestaat nog naast `auth-secure`, de pc vertrouwt de CA niet (certificaatwaarschuwing, doorgeklikt), het certificaat en de CA verlopen op 2027-12-10 en de CA-sleutel staat enkel op edge01 in `~/pki`.
 
 9. **Applicatie pp-admin in Authentik (2026-12-10, 14:28:57 lokaal):** een auditevent toont dat akadmin een applicatie pp-admin aanmaakte (POST /api/v3/core/applications/). Dit staat niet in de repo, STATUS.md of docs/access/authentik-namen.md. Hoort vermoedelijk bij 024.2 (⚠ niet onderzocht). Niet aangeraakt in 023.3; leg het vast bij 024.2.
+
+10. **Wachtwoordveld bij een SSO-gebruiker (2026-12-10):** in de Jellyfin-database heeft `pp-test-media` (provider SSOController) een ingevuld wachtwoordveld. ⚠ Niet onderzocht: wat de plugin daar zet en of daarmee lokaal ingelogd kan worden is onbekend. Te bekijken bij 023.5 of 023.6.
 
 ## Openstaande vragen aan de docent (nog niet gesteld)
 
@@ -89,6 +93,7 @@ Dit bestand is de actuele waarheid. Bij twijfel: dit bestand en de rest van de r
 - #29: backendisolatie wereldkaart (stap 018): zelfde DOCKER-USER-recept als #19/#20, poort 8082 op game01, enkel edge01 mag erbij.
 
 - #44: TLS enkel voor `auth.pixelpeak.test` met een eigen interne CA, omdat de Jellyfin SSO-plugin http weigert (stap 023.2).
+- #45: het bestaande lokale Jellyfin-account `pp-jf-admin` is het break-glassaccount, geen apart tweede account (stap 023.4).
 
 ## Enrollmentflow (stap 020.3 en 020.4, afgerond 2026-12-09)
 
@@ -100,7 +105,7 @@ Dit bestand is de actuele waarheid. Bij twijfel: dit bestand en de rest van de r
 
 ## Exacte volgende actie
 
-Stap 023.4: een lokaal, gecontroleerd break-glassaccount in Jellyfin vastleggen, veilig gedocumenteerd zonder het wachtwoord. pp-jf-admin bestaat al als lokale Jellyfin-beheerder: beslis en leg vast of dat het break-glassaccount wordt. Lees eerst sectie 023.4 in STAPPENPLAN.md en eis 6.8. Daarna 023.5 (sessies, ook in Jellyfin) en 023.6 (poort 8096 afschermen met DOCKER-USER, PRX-02). Stap 024.2 (adminapp met forward auth) blijft na 023 aan de beurt, 024.1 is af. Voeg elke nieuwe naam meteen toe aan docs/access/authentik-namen.md.
+Stap 023.5: de deactivatie van een testaccount onderzoeken met een nieuwe en een bestaande sessie, nu ook in Jellyfin (de Authentik-sessies zijn al onderzocht in 021.3, runbook sectie 23, beperking 1; het weghalen van een groep tijdens een lopende sessie is nog niet getest). Lees eerst sectie 023.5 in STAPPENPLAN.md, eis 6.8 en runbook sectie 23. Daarna 023.6 (poort 8096 afschermen met DOCKER-USER, PRX-02) en test dan de break-glass-login opnieuw via jellyfin.pixelpeak.test (docs/access/break-glass.md). Stap 024.2 (adminapp met forward auth) blijft na 023 aan de beurt, 024.1 is af. Voeg elke nieuwe naam meteen toe aan docs/access/authentik-namen.md.
 
 Voor 024.3 (TOTP) eerst open probleem 3 onderzoeken: het klokverschil tussen media01 en de pc (`timedatectl` op media01 en de klok van de pc).
 
@@ -108,7 +113,7 @@ Aandachtspunten:
 
 - **Jellyfin-route (opgelost in 023.2):** er was geen aparte deeltaak, maar de route `jellyfin.pixelpeak.test` bestaat sinds 2026-12-10 omdat 023.2 haar nodig had (strikte redirect-URI). VPN-01 kan daarmee getest worden. Websocket-/forwarded-headerconfiguratie is niet apart gedaan en niet apart getest.
 - **PRX-02 hangt aan een geblokkeerde stap:** de backendisolatie van 8096 staat in 023.6, maar vraagt geen plugin. Ze kan vooruit gehaald worden; de student beslist dat.
-- **023.4:** `pp-jf-admin` bestaat al als lokale Jellyfin-beheerder; leg bij 023.4 vast of dat het break-glassaccount wordt.
+- **023.4 (gedaan):** `pp-jf-admin` is het break-glassaccount, zie de bullet bij Wat werkt en docs/access/break-glass.md. De volledige test bij Authentik-uitval volgt in 026.
 - **023.5:** ook de sessies in Jellyfin onderzoeken (runbook sectie 23, beperking 1).
 - **023 en 025:** elke applicatie expliciet aan een groep binden (runbook sectie 20).
 - **Opruimen na 021.3:** sluit het incognitovenster van `pp-test-media` (de sessie verloopt vanzelf). `pp-test-media` is actief en heeft een wachtwoord, de andere vier testgebruikers nog niet.

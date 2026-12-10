@@ -86,3 +86,7 @@ Korte en simpele lijst. Per punt: wat gebeurde er, en wat was de oplossing. Voor
 ## Stap 023.3: auditevents
 
 - **Probleem:** de weigering van pp-test-playtester stond niet als event in Events > Logs. **Oplossing:** vergelijken met een geslaagde login: geen authorize_application en in de serverlog authorize 200 zonder token-aanvraag, tegenover 302 met token en userinfo.
+
+## Stap 023.4: break-glassaccount
+
+- **Probleem:** op media01 bestaat het commando sqlite3 niet, dus de Jellyfin-database was niet rechtstreeks te lezen. **Oplossing:** een kopie van jellyfin.db in een map die enkel root leest, alleen-lezen opgevraagd met python3, daarna de kopie verwijderd.

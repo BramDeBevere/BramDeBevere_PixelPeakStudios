@@ -367,5 +367,36 @@ Bewijs (2026-12-10):
 | `docker exec jellyfin mount \| grep /media` | `/dev/sda1 on /media type ext4 (ro,relatime,errors=remount-ro)` -- read-only bevestigd in de mount-namespace van de container (een `mount` op de VM zelf toont een bind-mount niet) |
 | `ss -tuln \| grep 8096` | enkel `10.20.27.172:8096` (geen `0.0.0.0`/`*`); dekt meteen ook 022.3 |
 
-Nog te doen (022.2 t.e.m. 022.4): testbestand in een library (max. 1 GB), browsergebaseerde direct-playtest.
+Afgerond in sectie 25 (022.2 t.e.m. 022.4).
 
+
+## 25. Jellyfin: library met testvideo en direct-playtest (stap 022.2 t.e.m. 022.4, 2026-12-10)
+
+Machine: `media01` (10.20.27.172) en de pc `bramlaptop`. Keuze: decisions-log #41.
+
+**Bron (022.2).** Het voorbeeld uit eis 6.8: `https://archive.org/download/pdcartooncollection/Brementown%20Musicians%20UB%20Iwerks%20ComiColor.mp4`. Vooraf gecontroleerd met een HEAD-verzoek vanaf media01 (HTTP 200, Content-Length 69553394), daarna met curl gedownload naar `~/media01/jellyfin/media/brementown-musicians.mp4` (rechten 644, eigenaar `bram`) op 2026-12-10T00:05:03Z (01:05 lokale tijd). De map is enkel een bind mount, het bestand staat niet in Git (`*.mp4` staat in `.gitignore`).
+
+| Gegeven | Waarde |
+|---|---|
+| Grootte | 69553394 bytes (66,3 MiB), ruim onder de limiet van 1 GB |
+| SHA-256 | `1f2b214ad77b304330fd9d139b81dda9f8e60893a996935db7f0a8d42cca6c5e` |
+| Type (`file`) | ISO Media, MP4 Base Media v1 |
+| Codecs (Playback Info) | H264 Main, AAC LC, 628x480, 1,1 Mbps |
+| Licentie | het Internet Archive-item `pdcartooncollection` (PD Cartoon Collection, publicdate 2015-03-27) geeft `licenseurl` http://creativecommons.org/publicdomain/mark/1.0/ (Public Domain Mark 1.0). Let op: dit is de licentie op itemniveau, per bestand is ze niet apart nagekeken |
+
+**Jellyfin-setup (022.2).** Startwizard doorlopen in Chrome op `http://10.20.27.172:8096` (labpad: de pc bereikt poort 8096 tijdelijk rechtstreeks, tot de backendisolatie van 023.6). Lokale beheerder `pp-jf-admin` (wachtwoord enkel bij de student, niet in de repo). Library `pp-testmedia`, inhoudstype Home Videos and Photos, map `/media`. Remote connections aan en automatic port mapping (UPnP) uit, volgens de instructies in de chat (niet apart gecontroleerd). `/System/Info/Public` gaf `StartupWizardCompleted:false` voor en `true` na de wizard, de student zag de video in de library. De ServerName is nog de container-id (`3be0b2d01464`), cosmetisch.
+
+**Bewijs direct play en poort (022.3 en 022.4, 2026-12-10).**
+
+| Controle | Resultaat |
+|---|---|
+| `sudo docker exec jellyfin ls -l /media` | enkel `brementown-musicians.mp4`, 69553394 bytes, eigenaar 1000:1000 |
+| Playback Info in Chrome (Html Video Player) | afspeelmethode Direct afspelen, protocol http, 0 verloren en 0 beschadigde frames |
+| `sudo docker exec jellyfin ls -A /cache/transcodes` | leeg |
+| `pgrep -a ffmpeg` op media01 | geen regel, `exitcode=1`. Uitgevoerd op verzoek tijdens het afspelen; dat de video op dat moment nog liep is niet apart bevestigd |
+| `sudo ss -tuln \| grep 8096` | lokaal adres enkel `10.20.27.172:8096` (022.3) |
+| `sudo docker exec jellyfin mount \| grep /media` | `/dev/sda1 on /media type ext4 (ro,relatime,errors=remount-ro)` |
+
+**Eerlijke correcties.** Een eerste controle met `ps aux | grep -c "[f]fmpeg"` in de container was ongeldig: `ps` bestaat niet in de Jellyfin-image, de `0` kwam uit een mislukte opdracht en telt niet als bewijs (vervangen door `pgrep` op de host). In de uitvoer van `ss -tuln` staat `0.0.0.0:*` in de kolom van het peer-adres, enkel het lokale adres telt.
+
+**Resultaat.** 022.2, 022.3 en 022.4 voldaan: Jellyfin draait, speelt de testvideo via direct play en poort 8096 staat enkel op het labadres. Nog niet gedaan: backendisolatie van 8096 (PRX-02, 023.6), de Traefik-route `jellyfin.pixelpeak.test` (gepland voor "022/023" in `docs/access/reverse-proxy.md`, maar in geen enkele deeltaak opgenomen) en de OIDC-koppeling (023, geblokkeerd).

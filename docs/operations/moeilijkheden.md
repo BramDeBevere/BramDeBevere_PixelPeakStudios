@@ -57,3 +57,8 @@ Korte en simpele lijst. Per punt: wat gebeurde er, en wat was de oplossing. Voor
 
 - **Probleem:** de student logde opnieuw in voordat de sessies geteld waren, dus de telling (1 sessie) liet niet zien of de oude sessie was teruggekomen. Oplossing: de sessie-id vergelijken, `baabc1f5` is een ander id dan de oude `b9d8f349`.
 - **Beperking:** het verdwijnen van de sessie laat geen eigen auditevent achter, dus het bewijs komt uit de sessietabel en niet uit Events > Logs.
+
+## Stap 022.4: controle op ffmpeg
+
+- **Probleem:** de eerste controle op transcoding (`ps aux | grep -c "[f]fmpeg"` in de container) gaf `0`, maar `ps` bestaat niet in de Jellyfin-image: het resultaat kwam uit een mislukte opdracht.
+- **Oplossing:** `pgrep -a ffmpeg` op de VM zelf (de containerprocessen zijn daar zichtbaar), tijdens het afspelen: geen proces, `exitcode=1`. Controleer eerst of een controlecommando in de container wel bestaat voor je zijn uitvoer als bewijs gebruikt.

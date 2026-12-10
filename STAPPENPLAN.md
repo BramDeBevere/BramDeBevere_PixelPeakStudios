@@ -29,7 +29,7 @@ staan in `START.md` sectie 4 — volg die strikt.
 - [x] 019 Authentik + PostgreSQL installeren op media01 - afgerond 2026-12-09
 - [x] 020 Authentik: groepen, testidentiteiten, enrollmentflow - afgerond 2026-12-09 (020.5 voorlopig bewijs, volledig bewijs in 023 en 025)
 - [x] 021 Authentik: lifecycle en audit documenteren - afgerond 2026-12-10 (IAM-06 voor het Authentik-deel, sessies in apps volgen in 023.5, 024 en 026)
-- [ ] 022 Jellyfin op media01 (zonder OIDC)
+- [x] 022 Jellyfin op media01 (zonder OIDC) - afgerond 2026-12-10
 - [ ] 023 Jellyfin OIDC-koppeling met Authentik — GEBLOKKEERD: pluginversie moet docent bevestigen (zie 001.2)
 - [ ] 024 Adminapp + forward auth + TOTP
 - [ ] 025 Wereldkaart + forward auth + groep
@@ -423,13 +423,14 @@ documenteren en testen, inclusief offboarding (eis 6.6 punt 7, test IAM-06).
 **Machine:** `media01`, IP `10.20.27.172`.
 
 - [x] 022.1 Jellyfin-container via Compose, CPU/RAM-limieten, media **read-only** gemount. (afgerond 2026-12-10, bewijs: runbook sectie 24, beslissing #40)
-- [ ] 022.2 Eén library met één of twee korte testbestanden, max. 1 GB totaal (bv. het Internet
+- [x] 022.2 (gedaan 2026-12-10, bewijs: runbook sectie 25, beslissing #41) Eén library met één of twee korte testbestanden, max. 1 GB totaal (bv. het Internet
       Archive-voorbeeld uit de opdracht), legaal en controleerbaar verkregen.
-- [ ] 022.3 Geen brede publicatie van poort 8096 (voorbereidend op backendisolatie, techniek uit stap 014).
-- [ ] 022.4 Browsergebaseerde direct-playtest (geen transcoding/hardware acceleration nodig).
+- [x] 022.3 (gedaan 2026-12-10, bewijs: runbook sectie 24 en 25) Geen brede publicatie van poort 8096 (voorbereidend op backendisolatie, techniek uit stap 014).
+- [x] 022.4 (gedaan 2026-12-10, bewijs: runbook sectie 25) Browsergebaseerde direct-playtest (geen transcoding/hardware acceleration nodig).
 
 **Klaar als:** Jellyfin draait, speelt het testbestand af via direct play, en 8096 is nog niet breed
 gepubliceerd.
+**Resultaat (afgerond 2026-12-10):** Jellyfin 10.10.7 draait, de library pp-testmedia toont de testvideo (66 MiB), direct play is bewezen en poort 8096 staat enkel op het labadres. De Traefik-route en de backendisolatie van 8096 volgen in 023 (zie STATUS.md). Bewijs: runbook sectie 24 en 25, decisions-log #40 en #41.
 **Bewijs/test-ID's:** voorbereidend op JEL-01, PRX-02.
 **Bestanden om bij te werken:** `media01/compose.yml`.
 

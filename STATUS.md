@@ -1,6 +1,6 @@
 # STATUS
 
-Laatst bijgewerkt (nieuwste): 2026-12-10 (nacht), stap 022.1 afgerond, volgende actie 022.2. Eerder op 2026-12-10 (nacht): stap 021 afgerond (021.3 gedaan), volgende actie 022. Eerder op 2026-12-10 (nacht): stap 021.2 afgerond. Eerder op 2026-12-09 (nacht): stap 021.1 afgerond. Eerder op 2026-12-09 (avond): stap 020 afgerond (020.5 met voorlopig bewijs, het volledige bewijs volgt in 023 en 025).
+Laatst bijgewerkt (nieuwste): 2026-12-10 (nacht), stap 022 afgerond (022.2 t.e.m. 022.4), volgende actie 024 (023 is geblokkeerd). Eerder op 2026-12-10 (nacht): stap 022.1 afgerond, volgende actie 022.2. Eerder op 2026-12-10 (nacht): stap 021 afgerond (021.3 gedaan), volgende actie 022. Eerder op 2026-12-10 (nacht): stap 021.2 afgerond. Eerder op 2026-12-09 (nacht): stap 021.1 afgerond. Eerder op 2026-12-09 (avond): stap 020 afgerond (020.5 met voorlopig bewijs, het volledige bewijs volgt in 023 en 025).
 Laatst bijgewerkt: 2026-12-09, door AI-chat die stap 020 (Authentik: groepen, testidentiteiten, enrollmentflow) startte: 020.1 en 020.2 gedaan. Eerder op 2026-12-09: stap 019 (019.1 t.e.m. 019.4). Eerder op 2026-12-08: stap 018 en stap 017. Eerder op 2026-12-07: stap 016, stap 015 en stap 013. Op 2026-12-06: stap 011.4 en stap 014.
 Dit bestand is de actuele waarheid. Bij twijfel: dit bestand en de rest van de repo kloppen, niet een aanname.
 
@@ -34,6 +34,8 @@ Dit bestand is de actuele waarheid. Bij twijfel: dit bestand en de rest van de r
 - **Sessies na deactivatie (stap 021.3, 2026-12-10):** getest met `pp-test-media` (wachtwoord gezet door de student, enkel bij hem). Een lopende sessie in een incognitovenster verdween uit de database nadat `akadmin` het account deactiveerde (1 sessie om 00:34:16, PATCH 00:35:29, 0 sessies om 00:35:59) en de browser keerde terug naar het inlogscherm. Een nieuwe login gaf een Failed login (00:37:22). Na heractivatie kwam de oude sessie niet terug, de nieuwe login gaf een nieuwe sessie. Een sessie duurt volgens de gegevens 24 uur vanaf het laatste gebruik (afgeleid). Het verdwijnen van de sessie laat geen eigen auditevent achter. Enkel Authentik-sessies zijn onderzocht, sessies in Jellyfin en de outpost volgen in 023.5, 024 en 026. Bewijs: runbook sectie 23, beslissing #39. Stap 021 is afgerond.
 
 - **Jellyfin-container (stap 022.1, 2026-12-10):** container jellyfin (jellyfin/jellyfin:10.10.7) toegevoegd aan media01/compose.yml, netwerk media01-apps, limiet 1024m/1.0 cpu, media read-only gemount (bevestigd met docker exec jellyfin mount, o), poort 8096 enkel op het labadres 10.20.27.172 (ss -tuln toont geen 0.0.0.0/*, dekt meteen 022.3). Nog geen library/testbestand (022.2), nog geen OIDC (stap 023, geblokkeerd). Beslissing #40. Bewijs: runbook sectie 24.
+
+- **Jellyfin-library en direct play (stap 022.2 t.e.m. 022.4, 2026-12-10, stap 022 afgerond):** de testvideo `brementown-musicians.mp4` (Internet Archive-voorbeeld uit eis 6.8, 69553394 bytes, SHA-256 `1f2b214ad77b304330fd9d139b81dda9f8e60893a996935db7f0a8d42cca6c5e`, Public Domain Mark 1.0 op itemniveau) staat in `~/media01/jellyfin/media` en in de library `pp-testmedia` (type Home Videos and Photos). Startwizard voltooid, lokale beheerder `pp-jf-admin` (wachtwoord enkel bij de student). Direct play bewezen met Playback Info in Chrome (Direct afspelen, 0 verloren frames), een lege `/cache/transcodes` en `pgrep -a ffmpeg` zonder proces (`exitcode=1`); poort 8096 staat enkel op `10.20.27.172` (022.3). Aandachtspunten: de ServerName is nog de container-id, en 8096 is nog rechtstreeks bereikbaar vanaf de pc tot 023.6. Beslissing #41, bewijs: runbook sectie 25.
 
 ## Open problemen (belangrijkste eerst)
 
@@ -80,8 +82,15 @@ Dit bestand is de actuele waarheid. Bij twijfel: dit bestand en de rest van de r
 
 ## Exacte volgende actie
 
-Stap 022 (Jellyfin op media01, zonder OIDC), deeltaak 022.2: een library met een of twee korte testbestanden (max. 1 GB totaal, bijvoorbeeld de Internet Archive-video uit opdracht 6.8) legaal en controleerbaar op media01 zetten (map `~/media01/jellyfin/media`, read-only gemount op `/media`) en als library toevoegen in Jellyfin. Daarna 022.3 (poort 8096 staat al enkel op het labadres 10.20.27.172, dus al behaald, enkel nog bevestigen in de detailsectie van STAPPENPLAN.md) en 022.4 (browsergebaseerde direct-playtest, geen transcoding/hardware acceleration). Lees eerst de sectie van 022 in STAPPENPLAN.md en eis 6.8 van de opdracht.
+Stap 024 (Adminapp + forward auth + TOTP), want 022 is af en 023 is GEBLOKKEERD (pluginversie, open vraag 4). Begin bij deeltaak 024.1: `opdracht/app.py` (zie `opdracht/README.md` en eis 6.9) als container op media01, poort niet breed gepubliceerd. Lees eerst de sectie van 024 in STAPPENPLAN.md, eis 6.9 van de opdracht en `opdracht/app.py`.
 
-Opruimen na 021.3: sluit het incognitovenster van `pp-test-media` (de sessie `baabc1f5` verloopt vanzelf). `pp-test-media` is actief en heeft een wachtwoord, de andere vier testgebruikers nog niet.
+Voor 024.3 (TOTP) eerst open probleem 3 onderzoeken: het klokverschil tussen media01 en de pc (`timedatectl` op media01 en de klok van de pc).
 
-Stap 023 blijft GEBLOKKEERD tot de docent de pluginversie bevestigt. Het klokverschil tussen media01 en de pc (open probleem 3) blijft voor stap 024. In 023 en 025 moet elke applicatie expliciet aan een groep gebonden worden, zie runbook sectie 20. In 023.5 moeten ook de sessies in Jellyfin onderzocht worden (runbook sectie 23, beperking 1).
+Aandachtspunten:
+
+- **Geen deeltaak voor de Jellyfin-route in Traefik (ontbrekend in het stappenplan):** `docs/access/reverse-proxy.md` plant `jellyfin.pixelpeak.test` voor "022/023" en noemt ook de ontbrekende WebSocket-/forwarded-headerconfiguratie, maar 022 en 023 bevatten geen deeltaak die de route aanmaakt. Zonder die route kan VPN-01 niet. De student beslist waar ze komt (bijvoorbeeld bij 023.6).
+- **PRX-02 hangt aan een geblokkeerde stap:** de backendisolatie van 8096 staat in 023.6, maar vraagt geen plugin. Ze kan vooruit gehaald worden; de student beslist dat.
+- **023.4:** `pp-jf-admin` bestaat al als lokale Jellyfin-beheerder; leg bij 023.4 vast of dat het break-glassaccount wordt.
+- **023.5:** ook de sessies in Jellyfin onderzoeken (runbook sectie 23, beperking 1).
+- **023 en 025:** elke applicatie expliciet aan een groep binden (runbook sectie 20).
+- **Opruimen na 021.3:** sluit het incognitovenster van `pp-test-media` (de sessie verloopt vanzelf). `pp-test-media` is actief en heeft een wachtwoord, de andere vier testgebruikers nog niet.

@@ -1,6 +1,6 @@
 # STATUS
 
-Laatst bijgewerkt (nieuwste): 2026-12-10 (nacht), stap 022 afgerond (022.2 t.e.m. 022.4), volgende actie 024 (023 is geblokkeerd). Eerder op 2026-12-10 (nacht): stap 022.1 afgerond, volgende actie 022.2. Eerder op 2026-12-10 (nacht): stap 021 afgerond (021.3 gedaan), volgende actie 022. Eerder op 2026-12-10 (nacht): stap 021.2 afgerond. Eerder op 2026-12-09 (nacht): stap 021.1 afgerond. Eerder op 2026-12-09 (avond): stap 020 afgerond (020.5 met voorlopig bewijs, het volledige bewijs volgt in 023 en 025).
+Laatst bijgewerkt (nieuwste): 2026-12-10 (ochtend), stap 024.1 afgerond (adminapp draait, poort 8083 afgeschermd), volgende actie 024.2. Eerder op 2026-12-10 (nacht), stap 022 afgerond (022.2 t.e.m. 022.4), volgende actie 024 (023 is geblokkeerd). Eerder op 2026-12-10 (nacht): stap 022.1 afgerond, volgende actie 022.2. Eerder op 2026-12-10 (nacht): stap 021 afgerond (021.3 gedaan), volgende actie 022. Eerder op 2026-12-10 (nacht): stap 021.2 afgerond. Eerder op 2026-12-09 (nacht): stap 021.1 afgerond. Eerder op 2026-12-09 (avond): stap 020 afgerond (020.5 met voorlopig bewijs, het volledige bewijs volgt in 023 en 025).
 Laatst bijgewerkt: 2026-12-09, door AI-chat die stap 020 (Authentik: groepen, testidentiteiten, enrollmentflow) startte: 020.1 en 020.2 gedaan. Eerder op 2026-12-09: stap 019 (019.1 t.e.m. 019.4). Eerder op 2026-12-08: stap 018 en stap 017. Eerder op 2026-12-07: stap 016, stap 015 en stap 013. Op 2026-12-06: stap 011.4 en stap 014.
 Dit bestand is de actuele waarheid. Bij twijfel: dit bestand en de rest van de repo kloppen, niet een aanname.
 
@@ -37,6 +37,8 @@ Dit bestand is de actuele waarheid. Bij twijfel: dit bestand en de rest van de r
 
 - **Jellyfin-library en direct play (stap 022.2 t.e.m. 022.4, 2026-12-10, stap 022 afgerond):** de testvideo `brementown-musicians.mp4` (Internet Archive-voorbeeld uit eis 6.8, 69553394 bytes, SHA-256 `1f2b214ad77b304330fd9d139b81dda9f8e60893a996935db7f0a8d42cca6c5e`, Public Domain Mark 1.0 op itemniveau) staat in `~/media01/jellyfin/media` en in de library `pp-testmedia` (type Home Videos and Photos). Startwizard voltooid, lokale beheerder `pp-jf-admin` (wachtwoord enkel bij de student). Direct play bewezen met Playback Info in Chrome (Direct afspelen, 0 verloren frames), een lege `/cache/transcodes` en `pgrep -a ffmpeg` zonder proces (`exitcode=1`); poort 8096 staat enkel op `10.20.27.172` (022.3). Aandachtspunten: de ServerName is nog de container-id, en 8096 is nog rechtstreeks bereikbaar vanaf de pc tot 023.6. Beslissing #41, bewijs: runbook sectie 25.
 
+- **Adminapp (stap 024.1, 2026-12-10):** container adminapp (python:3.13-alpine) draait de meegeleverde opdracht/app.py ongewijzigd (SHA-256 identiek aan het origineel), map ./adminapp read-only op /app, netwerk media01-apps, limiet 128m/0.25 cpu, read_only, gebruiker 65534, cap_drop ALL, healthcheck op /healthz. Poort 8083 enkel op 10.20.27.172, afgeschermd met DOCKER-USER (RETURN voor edge01 10.20.27.171, DROP met --ctdir ORIGINAL), opgeslagen met netfilter-persistent. Getest op 2026-12-10, ook na herstart van media01: edge01 200 OK, de pc timeout (exitcode 28), join-page 8081 en join.pixelpeak.test onaangetast (200). De voor-meting vanaf de pc ontbreekt (commando per ongeluk op media01 uitgevoerd). Nog geen Traefik-route en geen forward auth (024.2); de app neemt zelfgezette X-Authentik-headers blind over, dus rechtstreekse toegang blijft dicht tot 024.4 het bewijst. Beslissing #42, bewijs: runbook sectie 26.
+
 ## Open problemen (belangrijkste eerst)
 
 1. **dnsmasq-lab en dnsmasq-ts botsen bij gelijktijdige (her)start** op hetzelfde pidbestand `/var/run/dnsmasq.pid`: de tweede instantie faalt een seconde en systemd start hem vanzelf opnieuw. Gezien op 2026-12-07, geen blijvende schade. Oplossing: een eigen `pid-file` per instantie in de twee conf-bestanden en services, nog niet gedaan.
@@ -45,6 +47,8 @@ Dit bestand is de actuele waarheid. Bij twijfel: dit bestand en de rest van de r
 3. **Klokverschil tussen media01 en de pc:** het Authentik-dashboard (2026-12-09) toont de waarschuwing "Server en client liggen meer dan 5 seconden uit elkaar". Dit is onzeker en nog niet onderzocht. Het kan TOTP in stap 024 verstoren. Te controleren met timedatectl op media01 en de klok van de pc, voor stap 024.
 
 4. **12 policy-bindings in Authentik niet onderzocht (2026-12-09):** ze hangen niet aan een groep of gebruiker, vermoedelijk standaardbindings van Authentik zelf, maar dat is niet bevestigd. Laag risico, te bekijken bij stap 021 of 025.
+
+5. **game01 stond offline in Tailscale (2026-12-10, ongeveer 11:11):** tailscale status op de pc toonde game01 als offline, last seen 13m ago. Niet onderzocht (buiten 024.1). Controleer of de VM draait en of Minecraft en de wereldkaart bereikbaar zijn voor je 025 of een test op game01 doet.
 
 ## Openstaande vragen aan de docent (nog niet gesteld)
 
@@ -82,7 +86,7 @@ Dit bestand is de actuele waarheid. Bij twijfel: dit bestand en de rest van de r
 
 ## Exacte volgende actie
 
-Stap 024 (Adminapp + forward auth + TOTP), want 022 is af en 023 is GEBLOKKEERD (pluginversie, open vraag 4). Begin bij deeltaak 024.1: `opdracht/app.py` (zie `opdracht/README.md` en eis 6.9) als container op media01, poort niet breed gepubliceerd. Lees eerst de sectie van 024 in STAPPENPLAN.md, eis 6.9 van de opdracht en `opdracht/app.py`.
+Stap 024.2: Traefik-route admin.pixelpeak.test naar de adminapp (http://10.20.27.172:8083) met Authentik forward auth, gebonden aan pp-it-admins. 024.1 is af (zie bullet Adminapp hierboven). Lees eerst sectie 024.2 in STAPPENPLAN.md, eis 6.5 en 6.9 van de opdracht en docs/access/reverse-proxy.md. Nog te ontwerpen en onzeker: Authentik publiceert nu enkel 127.0.0.1:9000 en de basis-URL is http://localhost:9000, dus Traefik op edge01 bereikt de outpost nog niet. Daarvoor is waarschijnlijk een route auth.pixelpeak.test nodig (eis 6.5) met dezelfde backendisolatie als 8083, plus in Authentik een Application, een Proxy Provider (forward auth) en een binding aan pp-it-admins. Voeg elke nieuwe naam meteen toe aan docs/access/authentik-namen.md.
 
 Voor 024.3 (TOTP) eerst open probleem 3 onderzoeken: het klokverschil tussen media01 en de pc (`timedatectl` op media01 en de klok van de pc).
 

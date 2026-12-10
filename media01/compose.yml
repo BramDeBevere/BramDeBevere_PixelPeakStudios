@@ -121,3 +121,36 @@ services:
     ports:
       # tijdelijk op het labadres (stap 022.3); backendisolatie-techniek van stap 014 volgt in 023.6
       - "10.20.27.172:8096:8096"
+
+  # Adminapp (stap 024.1): de meegeleverde opdracht/app.py, ongewijzigd. Geen eigen OIDC, toont enkel headers (eis 6.9).
+  # Poort 8083 enkel op het labadres; backendisolatie met DOCKER-USER, zie runbook sectie 12 en 26.
+  adminapp:
+    image: python:3.13-alpine
+    container_name: adminapp
+    command: ["python", "-u", "/app/app.py"]
+    mem_limit: 128m
+    cpus: 0.25
+    restart: unless-stopped
+    read_only: true
+    user: "65534:65534"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"
+      APP_TITLE: "PixelPeak admin"
+      APP_AUDIENCE: "IT-beheerders"
+      APP_SENSITIVITY: "Intern"
+    networks:
+      - apps
+    volumes:
+      - ./adminapp:/app:ro
+    ports:
+      - "10.20.27.172:8083:8080"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen(\"http://127.0.0.1:8080/healthz\", timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

@@ -31,7 +31,7 @@ staan in `START.md` sectie 4 — volg die strikt.
 - [x] 021 Authentik: lifecycle en audit documenteren - afgerond 2026-12-10 (IAM-06 voor het Authentik-deel, sessies in apps volgen in 023.5, 024 en 026)
 - [x] 022 Jellyfin op media01 (zonder OIDC) - afgerond 2026-12-10
 - [ ] 023 Jellyfin OIDC-koppeling met Authentik — GEBLOKKEERD: pluginversie moet docent bevestigen (zie 001.2)
-- [ ] 024 Adminapp + forward auth + TOTP
+- [ ] 024 Adminapp + forward auth + TOTP (024.1 gedaan 2026-12-10)
 - [ ] 025 Wereldkaart + forward auth + groep
 - [ ] 026 Fail-closed gedrag testen (FAIL-01)
 - [ ] 027 Volledige testmatrix invullen (28 tests)
@@ -468,7 +468,7 @@ bevestigen (open vraag 4 in STATUS.md).** Zodra bekend, deze stap volledig uitwe
 **Voorwaarden:** 012, 019, 020.
 **Machine:** `media01` (container) + `edge01` (Traefik-route/forward auth).
 
-- [ ] 024.1 `app.py` als container op media01, poort niet breed gepubliceerd (zelfde isolatietechniek als
+- [x] 024.1 (gedaan 2026-12-10, bewijs: runbook sectie 26, decisions-log #42) `app.py` als container op media01, poort niet breed gepubliceerd (zelfde isolatietechniek als
       stap 014).
 - [ ] 024.2 Traefik-route `admin.pixelpeak.test` met Authentik forward auth (outpost), gebonden aan
       `pp-it-admins`.

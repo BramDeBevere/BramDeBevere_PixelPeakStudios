@@ -62,3 +62,10 @@ Korte en simpele lijst. Per punt: wat gebeurde er, en wat was de oplossing. Voor
 
 - **Probleem:** de eerste controle op transcoding (`ps aux | grep -c "[f]fmpeg"` in de container) gaf `0`, maar `ps` bestaat niet in de Jellyfin-image: het resultaat kwam uit een mislukte opdracht.
 - **Oplossing:** `pgrep -a ffmpeg` op de VM zelf (de containerprocessen zijn daar zichtbaar), tijdens het afspelen: geen proces, `exitcode=1`. Controleer eerst of een controlecommando in de container wel bestaat voor je zijn uitvoer als bewijs gebruikt.
+
+## Stap 024.1: adminapp starten
+
+- **Probleem:** de container herstartte voortdurend met Permission denied op /app/app.py.
+- **Oorzaak en oplossing:** scp -r maakte de map ~/media01/adminapp aan met rechten 700 en de container draait als gebruiker 65534. Oplossing: chmod 755 op de map en de container opnieuw aanmaken met up -d --force-recreate.
+- **Probleem:** een pc-commando (curl.exe) werd op media01 uitgevoerd, waardoor de voor-meting van poort 8083 ontbrak. Oplossing: de na-test (positief en negatief, ook na herstart) volstaat als bewijs; plak commandos per machine apart.
+- **Probleem:** na een herstart van de pc gaf join.pixelpeak.test vanaf de pc geen uitvoer. Oorzaak: Tailscale stond uit. Controleer bij een lege uitvoer eerst tailscale status.

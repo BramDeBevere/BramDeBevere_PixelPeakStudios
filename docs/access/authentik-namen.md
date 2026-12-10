@@ -54,7 +54,8 @@ De vijf testgebruikers zijn van het type Internal User, elk in precies een groep
 | `authentik-db` | De PostgreSQL-database van Authentik, zonder poort op de host. |
 | `media01-authentik` | Docker-netwerk met enkel de server en de worker. |
 | `media01-db` | Intern Docker-netwerk (internal) met enkel de drie Authentik-containers. |
-| `media01-apps` | Docker-netwerk voor de applicatiecontainers, nu enkel de join-page. |
+| `media01-apps` | Docker-netwerk voor de applicatiecontainers: join-page, jellyfin en adminapp. |
+| `adminapp` | De adminapp (meegeleverde app.py), poort 8083 enkel op het labadres van media01 en enkel bereikbaar vanaf edge01. Nog zonder forward auth (stap 024.2). |
 | `authentik-db` en `authentik-data` (volumes) | De named volumes in Compose voor de database en de Authentik-data. Nooit `docker compose down -v` gebruiken, dat wist ze. |
 
 ## Enrollmentflow (stap 020.3, Flows and Stages)

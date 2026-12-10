@@ -400,3 +400,37 @@ Machine: `media01` (10.20.27.172) en de pc `bramlaptop`. Keuze: decisions-log #4
 **Eerlijke correcties.** Een eerste controle met `ps aux | grep -c "[f]fmpeg"` in de container was ongeldig: `ps` bestaat niet in de Jellyfin-image, de `0` kwam uit een mislukte opdracht en telt niet als bewijs (vervangen door `pgrep` op de host). In de uitvoer van `ss -tuln` staat `0.0.0.0:*` in de kolom van het peer-adres, enkel het lokale adres telt.
 
 **Resultaat.** 022.2, 022.3 en 022.4 voldaan: Jellyfin draait, speelt de testvideo via direct play en poort 8096 staat enkel op het labadres. Nog niet gedaan: backendisolatie van 8096 (PRX-02, 023.6), de Traefik-route `jellyfin.pixelpeak.test` (gepland voor "022/023" in `docs/access/reverse-proxy.md`, maar in geen enkele deeltaak opgenomen) en de OIDC-koppeling (023, geblokkeerd).
+
+## 26. Adminapp op media01 en backendisolatie van poort 8083 (stap 024.1, 2026-12-10)
+
+Machine: `media01`, 10.20.27.172, map `~/media01`; tests vanaf `edge01` (10.20.27.171) en de pc `bramlaptop`. Keuze: decisions-log #42.
+
+Container `adminapp` (python:3.13-alpine) draait de meegeleverde `opdracht/app.py` ongewijzigd (SHA-256 `671af282510157f88f03b5e2dbf24797b58f392b83633841a4c62a2606e67b9e`, identiek in `opdracht/`, `media01/adminapp/` en op media01). De map `./adminapp` staat read-only op `/app`, netwerk `media01-apps`, `mem_limit: 128m`, `cpus: 0.25`, `read_only: true`, gebruiker 65534, `cap_drop: ALL`, `no-new-privileges`, healthcheck op `/healthz`, `restart: unless-stopped`. Poort 8083 enkel op het labadres (`10.20.27.172:8083:8080`). Bestanden gekopieerd met `scp.exe` vanaf de pc.
+
+Backendisolatie: het recept uit sectie 12 met poort 8083, uitgevoerd op media01:
+
+    sudo iptables -I DOCKER-USER -p tcp -m conntrack --ctorigdstport 8083 --ctdir ORIGINAL -j DROP
+    sudo iptables -I DOCKER-USER -s 10.20.27.171 -p tcp -m conntrack --ctorigdstport 8083 -j RETURN
+    sudo netfilter-persistent save
+
+Resultaat in `sudo iptables -S DOCKER-USER`: eerst de RETURN en de DROP voor 8083, daarna die voor 8081.
+
+Bewijs (2026-12-10):
+
+| Controle | Machine | Resultaat |
+|---|---|---|
+| `docker compose config --quiet`, `sha256sum`, `wc -c` | media01 | CONFIG_OK, compose.yml 4825 bytes, app.py 3998 bytes, hash identiek |
+| `docker inspect adminapp` | media01 | `mem=134217728 cpu=250000000 ro=true user=65534:65534 restart=unless-stopped` |
+| `docker compose ps adminapp` | media01 | `Up (healthy)`, `10.20.27.172:8083->8080/tcp` |
+| `sudo ss -tuln \| grep 8083` | media01 | enkel `10.20.27.172:8083` |
+| `curl -sI http://10.20.27.172:8083/` | edge01, 10.20.27.171 | `HTTP/1.0 200 OK` |
+| `curl.exe -sI --max-time 3 http://10.20.27.172:8083/` | pc bramlaptop, 10.21.2.100 | geen antwoord, exitcode 28 |
+| Na herstart van media01: `docker compose ps` | media01 | alle zes containers Up, adminapp en Authentik (healthy) |
+| Na herstart: `sudo iptables -S DOCKER-USER` | media01 | de vier regels (8083 en 8081) staan er nog |
+| Na herstart: 8083, 8081 en Traefik `join` (Host-header) | edge01 | drie keer 200 OK |
+| Na herstart: 8083 en 8081 | pc bramlaptop | beide exitcode 28 |
+| `join.pixelpeak.test` (regressie) | pc bramlaptop | 200 OK, DNS 100.123.3.121; via het labpad 10.20.27.171 met Host-header ook 200 |
+
+**Fout onderweg.** De container herstartte eerst voortdurend met `Permission denied` op `/app/app.py`: `scp -r` maakte `~/media01/adminapp` aan met rechten 700 (eigenaar `bram`) en de container draait als gebruiker 65534. Bevestigd met `ls -ldn` (`drwx------`), opgelost met `chmod 755 ~/media01/adminapp` en `docker compose up -d --force-recreate adminapp`.
+
+**Eerlijke beperkingen.** (1) De voor-meting vanaf de pc ontbreekt: dat commando is per ongeluk op media01 uitgevoerd (`command not found`) en de regels stonden daarna al. Het bewijs is de na-test, positief en negatief, ook na een herstart. (2) De eerste regressietest van `join.pixelpeak.test` vanaf de pc gaf geen uitvoer omdat Tailscale na een herstart van de pc nog uit stond; na het aanzetten gaf hij 200. Het actieve profiel op de pc was `BramDeBevere@` (de node `bramlaptop-1`, GitHub-identiteit). (3) De adminapp heeft nog geen Traefik-route en geen forward auth (024.2); ze is alleen bereikbaar vanaf edge01. De app neemt een zelfgezette `X-Authentik-Username` blind over (lokaal getest), dus rechtstreekse toegang blijft dicht tot 024.4 het bewijst.

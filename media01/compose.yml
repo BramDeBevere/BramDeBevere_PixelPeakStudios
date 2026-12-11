@@ -128,7 +128,7 @@ services:
       # lab-DNS kent .test niet: Jellyfin bereikt Authentik via edge01/Traefik (stap 023.1)
       - "auth.pixelpeak.test:10.20.27.171"
     ports:
-      # tijdelijk op het labadres (stap 022.3); backendisolatie-techniek van stap 014 volgt in 023.6
+      # enkel op het labadres (stap 022.3); afgeschermd met DOCKER-USER, enkel edge01 (stap 023.6, runbook sectie 32)
       - "10.20.27.172:8096:8096"
 
   # Adminapp (stap 024.1): de meegeleverde opdracht/app.py, ongewijzigd. Geen eigen OIDC, toont enkel headers (eis 6.9).

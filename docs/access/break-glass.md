@@ -29,12 +29,13 @@ Het account bestond al, is lokaal en werkt dus ook als Authentik of de SSO-koppe
 
 ## Hoe log je in
 
-Vandaag rechtstreeks via `http://10.20.27.172:8096` (labpad). ⚠ Na 023.6 (backendisolatie van poort 8096) bereikt de pc die poort niet meer, dan moet dit opnieuw getest worden via `http://jellyfin.pixelpeak.test` (Traefik).
+Via Traefik: `http://jellyfin.pixelpeak.test` (lokaal inloggen met gebruikersnaam en wachtwoord, dus niet via de SSO-URL). Sinds 023.6 (2026-12-11) is poort 8096 voor de pc dicht, dus de rechtstreekse URL `http://10.20.27.172:8096` werkt niet meer vanaf de pc; die poort is enkel nog bereikbaar vanaf edge01.
 
 ## Wat bewezen is en wat niet
 
 - Bewezen (2026-12-10): lokale provider, wachtwoord ingesteld, beheerrechten, login slaagt zonder Authentik, gebruik is terug te vinden in Jellyfin (runbook sectie 30).
-- Niet bewezen: het gedrag tijdens een echte uitval van Authentik (stap 026), de login na 023.6, het lockoutgedrag bij mislukte pogingen.
+- Bewezen (2026-12-11, na 023.6): lokale login via `http://jellyfin.pixelpeak.test`, Controlepaneel zichtbaar, Jellyfin-log `Authentication request for pp-jf-admin has succeeded` (11:24:33 UTC), Activiteit toont als bronadres edge01 (10.20.27.171, de proxy en niet de pc). Bewijs: runbook sectie 32.
+- Niet bewezen: het gedrag tijdens een echte uitval van Authentik (stap 026), het lockoutgedrag bij mislukte pogingen.
 
 ## Onderhoud
 

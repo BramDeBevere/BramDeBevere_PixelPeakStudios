@@ -46,7 +46,7 @@ Static config in het kort:
 | `map` | `Host(map.pixelpeak.test)` | `web` | `map-svc` -> `http://10.20.27.173:8082` (game01) | nog geen login (forward auth volgt in stap 025) | voorbereidend op MAP-01/MAP-02/MAP-03 |
 | `auth` | `Host(auth.pixelpeak.test)` | `web` | `auth-svc` -> `http://10.20.27.172:9000` (media01) | geen forward auth (dit is de Authentik-loginpagina zelf); backendpoort 9000 enkel bereikbaar vanaf edge01 (DOCKER-USER) | voorbereidend op 023 (OIDC) en 024/025 |
 | `auth-secure` | `Host(auth.pixelpeak.test)` | `websecure` (TLS, certificaat van de PixelPeak Lab CA) | `auth-svc` -> `http://10.20.27.172:9000` (media01) | TLS-terminatie op Traefik, geen forward auth (de loginpagina zelf); nodig omdat de Jellyfin SSO-plugin een http-endpoint weigert (decisions-log #44) | voorbereidend op 023 (OIDC), runbook sectie 28 |
-| `jellyfin` | `Host(jellyfin.pixelpeak.test)` | `web` | `jellyfin-svc` -> `http://10.20.27.172:8096` (media01) | geen Traefik-login; Jellyfin-login via Authentik OIDC (plugin) en alleen `pp-media-users`; backendpoort 8096 nog niet afgeschermd (023.6) | JEL-01, JEL-02 |
+| `jellyfin` | `Host(jellyfin.pixelpeak.test)` | `web` | `jellyfin-svc` -> `http://10.20.27.172:8096` (media01) | geen Traefik-login; Jellyfin-login via Authentik OIDC (plugin) en alleen `pp-media-users`; backendpoort 8096 afgeschermd met DOCKER-USER, enkel edge01 (023.6, PRX-02, runbook sectie 32) | JEL-01, JEL-02 |
 
 De backendpoort 8081 op media01 is enkel bereikbaar vanaf edge01 (DOCKER-USER-regels, recept in
 `docs/operations/installation-runbook.md` sectie 12, oorzaak en fix in decisions-log #19 en #20).

@@ -588,3 +588,42 @@ Machines: `media01` (10.20.27.172, prompt `bram@media01:~$`) en de pc `bramlapto
 4. Het weghalen van een groep tijdens een lopende sessie is niet getest.
 5. De kolom `IsActive` in `Devices` stond overal op 0 en de betekenis is onbekend; ze is niet als bewijs gebruikt.
 6. Of `pp-test-media` in Authentik daarna is geheractiveerd, staat niet vast.
+
+## 32. Backendisolatie van Jellyfin (poort 8096) en hertest van de logins (stap 023.6, 2026-12-11)
+
+Machines: `media01` (10.20.27.172), `edge01` (10.20.27.171) en de pc `bramlaptop` (10.21.2.100, PowerShell en Chrome). Techniek: het recept uit sectie 12 met poort 8096, geen nieuwe beslissing in de decisions-log. De poortpublicatie in `media01/compose.yml` is niet gewijzigd (8096 staat enkel op 10.20.27.172), alleen het commentaar.
+
+Uitgevoerd op media01 (prompt `bram@media01:~$`):
+
+    sudo iptables -I DOCKER-USER -p tcp -m conntrack --ctorigdstport 8096 --ctdir ORIGINAL -j DROP
+    sudo iptables -I DOCKER-USER -s 10.20.27.171 -p tcp -m conntrack --ctorigdstport 8096 -j RETURN
+    sudo netfilter-persistent save
+
+Resultaat in `sudo iptables -S DOCKER-USER`: eerst de RETURN en de DROP voor 8096, daarna die voor 9000, 8083 en 8081.
+
+Bewijs (2026-12-11):
+
+| Controle | Machine | Resultaat |
+|---|---|---|
+| `curl.exe -sI --max-time 3 http://10.20.27.172:8096/` (voor-meting, vooraf) | pc bramlaptop | `HTTP/1.1 302 Found`, exitcode 0 |
+| `sudo iptables -S DOCKER-USER` na het toevoegen | media01 | RETURN voor 10.20.27.171 en DROP met `--ctdir ORIGINAL` voor 8096, boven de regels van 9000, 8083 en 8081 |
+| `curl -sI --max-time 3 http://10.20.27.172:8096/ \| head -1` | edge01 | `HTTP/1.1 302 Found` |
+| `curl -sI --max-time 5 -H "Host: jellyfin.pixelpeak.test" http://127.0.0.1/ \| head -1` (Traefik) | edge01 | `HTTP/1.1 302 Found` |
+| `curl.exe -sI --max-time 3 http://10.20.27.172:8096/` (PRX-02) | pc bramlaptop | geen antwoord, exitcode 28 |
+| Na `sudo reboot`: `sudo iptables -S DOCKER-USER \| grep 8096` | media01 | RETURN en DROP staan er nog |
+| Na herstart: `sudo docker compose ps` | media01 | alle zes de containers Up, de vijf met healthcheck (healthy) na ongeveer een minuut |
+| Na herstart: dezelfde twee curl-tests | edge01 | twee keer 302 |
+| Na herstart: dezelfde curl-test | pc bramlaptop | geen antwoord, exitcode 28 |
+| `select username, is_active from authentik_core_user ...` voor `pp-test-media` | media01 (docker exec authentik-db psql) | voor: `f`, na heractivatie in Authentik (Directory > Users): `t` |
+| Break-glass: lokale login `pp-jf-admin` op `http://jellyfin.pixelpeak.test` (incognitovenster) | pc bramlaptop | Controlepaneel zichtbaar. Jellyfin-log (UTC): `11:24:33 ... Authentication request for pp-jf-admin has succeeded.` Activiteit: `pp-jf-admin successfully authenticated`, 12:24 lokaal, `IP address: 10.20.27.171` |
+| SSO-login `pp-test-media` via `http://jellyfin.pixelpeak.test/sso/OID/start/authentik` (nieuw incognitovenster) | pc bramlaptop | volgens de student: login slaagt, enkel library `pp-testmedia`, afspelen werkt |
+
+**Conclusie.** PRX-02 is bewezen: de pc krijgt een timeout op 8096, edge01 en Traefik werken, ook na een herstart van media01. De break-glasslogin en de SSO-login werken na de afscherming via `jellyfin.pixelpeak.test`. Stap 023 is hiermee afgerond.
+
+**Eerlijke beperkingen.**
+
+1. Bronadres via Traefik: Jellyfin toont 10.20.27.171 (edge01), terwijl rechtstreekse logins eerder die dag 10.21.2.100 (de pc) toonden. Jellyfin ziet enkel de proxy; forwarded headers en de instelling voor bekende proxies zijn niet onderzocht. De herleidbaarheid van logins in de Jellyfin-audit is daardoor beperkt (STATUS open probleem 11).
+2. De SSO-hertest is een waarneming van de student; er is geen screenshot of logregel van bewaard en de Authentik-events zijn niet bekeken.
+3. Het Tailscale-pad naar 8096 is niet apart getest. Afgeleid uit sectie 24 en 27: Jellyfin luistert enkel op 10.20.27.172, niet op het Tailscale-adres.
+4. ⚠ Meldingen in het Jellyfin-Controlepaneel: `User pp-test-media has been deleted` (2026-12-10 om 13:36), terwijl `pp-test-media` op 2026-12-10 om 23:47 weer online kwam. Afgeleid, niet onderzocht: de SSO-login maakte de gebruiker opnieuw aan.
+5. Niet getest: het lockoutgedrag van de break-glasslogin en de login tijdens een Authentik-uitval (026).

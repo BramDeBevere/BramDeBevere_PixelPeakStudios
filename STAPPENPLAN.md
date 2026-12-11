@@ -471,7 +471,7 @@ bevestigen (open vraag 4 in STATUS.md).** Zodra bekend, deze stap volledig uitwe
 
 - [x] 024.1 (gedaan 2026-12-10, bewijs: runbook sectie 26, decisions-log #42) `app.py` als container op media01, poort niet breed gepubliceerd (zelfde isolatietechniek als
       stap 014).
-- [ ] 024.2 Traefik-route `admin.pixelpeak.test` met Authentik forward auth (outpost), gebonden aan
+- [x] 024.2 (gedaan 2026-12-11, bewijs: runbook sectie 33, decisions-log #46) Traefik-route `admin.pixelpeak.test` met Authentik forward auth (outpost), gebonden aan
       `pp-it-admins`.
 - [ ] 024.3 TOTP als step-up MFA inschakelen en testen.
 - [ ] 024.4 Header-spoofingtest: een zelf aangeleverde `X-Authentik-*`-header mag de login niet omzeilen

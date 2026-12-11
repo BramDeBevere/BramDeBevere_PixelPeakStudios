@@ -627,3 +627,47 @@ Bewijs (2026-12-11):
 3. Het Tailscale-pad naar 8096 is niet apart getest. Afgeleid uit sectie 24 en 27: Jellyfin luistert enkel op 10.20.27.172, niet op het Tailscale-adres.
 4. ⚠ Meldingen in het Jellyfin-Controlepaneel: `User pp-test-media has been deleted` (2026-12-10 om 13:36), terwijl `pp-test-media` op 2026-12-10 om 23:47 weer online kwam. Afgeleid, niet onderzocht: de SSO-login maakte de gebruiker opnieuw aan.
 5. Niet getest: het lockoutgedrag van de break-glasslogin en de login tijdens een Authentik-uitval (026).
+
+## 33. Adminapp achter Traefik forward auth met pp-it-admins (stap 024.2, 2026-12-11)
+
+Machines: `media01` (10.20.27.172, Authentik en adminapp), `edge01` (10.20.27.171, Traefik) en de pc `bramlaptop` (Chrome, incognitovenster). Keuze: decisions-log #46.
+
+**Wijzigingen**
+- Authentik, applicatie `pp-admin` (provider proxy, mode forward_single, external_host http://admin.pixelpeak.test): gebonden aan groep `pp-it-admins` (order 0, negate uit, enabled aan). Controle: een rij `pp-it-admins | 0 | f | t`.
+- Authentik, ingebouwde outpost `authentik Embedded Outpost`: bedient `pp-admin`. Veld `authentik_host` gezet op `https://auth.pixelpeak.test` (was `http://localhost:9000`), zie fouten 1 en 2.
+- Traefik `edge01/traefik/dynamic.yml` (repo en live identiek, sha256 97911c13839a48696e0f40259be4e4cbbc31cfc1ebbd8915198331db90e910fd): router `admin-outpost` (Host admin.pixelpeak.test en pad /outpost.goauthentik.io/, priority 100, naar auth-svc), router `admin` (Host admin.pixelpeak.test, middleware admin-auth, naar admin-svc), middleware `admin-auth` (forwardAuth naar http://10.20.27.172:9000/outpost.goauthentik.io/auth/traefik, zeven X-authentik-headers worden doorgegeven), service `admin-svc` (http://10.20.27.172:8083).
+
+**Uitgevoerd**
+
+Op edge01 (reservekopie van het live bestand naar /home/bram/dynamic.yml.voor-admin):
+
+    sudo cp -p /etc/traefik/dynamic/dynamic.yml /home/bram/dynamic.yml.voor-admin
+    sudo cp /home/bram/dynamic.yml.nieuw /etc/traefik/dynamic/dynamic.yml
+
+Op media01 (authentik_host in de outpostconfig, daarna herstart van authentik-server):
+
+    sudo docker exec authentik-db psql -U authentik -d authentik -c "update authentik_outposts_outpost set _config = jsonb_set(_config::jsonb, '{authentik_host}', '\"https://auth.pixelpeak.test\"') where name = 'authentik Embedded Outpost';"
+    sudo docker compose restart authentik-server
+
+**Bewijs (2026-12-11)**
+
+| Controle | Machine | Resultaat |
+|---|---|---|
+| Na deploy, zonder login, vóór de outpostfix | edge01 | 302 naar http://localhost:9000 |
+| Na de outpostfix, zonder login | edge01 | 302, Location https://auth.pixelpeak.test/application/o/authorize/ |
+| `join.pixelpeak.test` (regressie) | edge01 | 200 OK |
+| Positief: pp-test-itadmin (lid van pp-it-admins) | pc, incognito | adminapp toont X-Authentik-Groups pp-it-admins, Meta-App en Meta-Provider pp-admin; adminapp-log: 10.20.27.171 user=pp-test-itadmin 200; events: login en authorize_application (pp-admin) om 13:04:52 |
+| Negatief: pp-test-media (enkel pp-media-users) | pc, incognito | auth.pixelpeak.test toont "Toestemming geweigerd, Verzoek is geweigerd."; adminapp krijgt geen verzoek; events: login om 14:25:04 en 14:25:55, geen authorize_application |
+
+**Fouten onderweg**
+1. Redirect naar localhost:9000. Eerste poging: `authentik_host_browser` op https://auth.pixelpeak.test gezet. Dat veranderde de redirect niet, ook niet na herstart. De instelling staat er nog, maar lost dit niet op.
+2. Het interfaceveld `authentik_host` (Configuration YAML) sloeg de wijziging niet op: na Update bleef de databasewaarde http://localhost:9000. Oorzaak niet onderzocht. Daarom de directe UPDATE hierboven. Die wijziging staat niet als auditevent in Authentik.
+3. Bij de eerste deploy telde git 31 in plaats van 32 toegevoegde regels, door een ontbrekende lege regel. Cosmetisch, de inhoud is gecontroleerd.
+4. Login van pp-test-media om 14:24:59 gaf login_failed. Oorzaak niet onderzocht (waarschijnlijk een verkeerd wachtwoord bij de eerste poging, niet bevestigd).
+
+**Beperkingen**
+- TOTP ontbreekt (024.3). IAM-01 en IAM-02 zijn daarom niet volledig: het groepsdeel is bewezen.
+- Header-spoofing (024.4) en fail-closed (024.5) zijn niet getest. De adminapp neemt X-Authentik-headers nog blind over (sectie 26), maar poort 8083 is enkel bereikbaar vanaf edge01 (DOCKER-USER).
+- Het Tailscale-pad naar admin.pixelpeak.test is niet apart getest.
+- Het bronadres in de adminapp-log is edge01 (10.20.27.171), net als bij Jellyfin via Traefik (STATUS open probleem 11).
+- authentik_host is via SQL gezet. Controleer in de interface of de waarde klopt (Applications > Outposts > authentik Embedded Outpost).

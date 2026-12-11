@@ -30,7 +30,7 @@ staan in `START.md` sectie 4 — volg die strikt.
 - [x] 020 Authentik: groepen, testidentiteiten, enrollmentflow - afgerond 2026-12-09 (020.5 voorlopig bewijs, volledig bewijs in 023 en 025)
 - [x] 021 Authentik: lifecycle en audit documenteren - afgerond 2026-12-10 (IAM-06 voor het Authentik-deel, sessies in apps volgen in 023.5, 024 en 026)
 - [x] 022 Jellyfin op media01 (zonder OIDC) - afgerond 2026-12-10
-- [ ] 023 Jellyfin OIDC-koppeling met Authentik — versiekeuze opgelost op 2026-12-10: de student liet de AI de pluginversie kiezen (3.5.2.4, decisions-log #43, aanname, de docent moet nog bevestigen, zie 001.2); 023.1 t.e.m. 023.4 gedaan (2026-12-10)
+- [ ] 023 Jellyfin OIDC-koppeling met Authentik — versiekeuze opgelost op 2026-12-10: de student liet de AI de pluginversie kiezen (3.5.2.4, decisions-log #43, aanname, de docent moet nog bevestigen, zie 001.2); 023.1 t.e.m. 023.5 gedaan (2026-12-10)
 - [ ] 024 Adminapp + forward auth + TOTP (024.1 gedaan 2026-12-10)
 - [ ] 025 Wereldkaart + forward auth + groep
 - [ ] 026 Fail-closed gedrag testen (FAIL-01)
@@ -451,7 +451,7 @@ bevestigen (open vraag 4 in STATUS.md).** Zodra bekend, deze stap volledig uitwe
       geweigerde playtester (JEL-02).
 - [x] 023.3 (gedaan 2026-12-10, bewijs: runbook sectie 29; de weigering heeft geen eigen event en is enkel indirect terug te vinden) Login/deny/beheerwijzigingen terugvindbaar in de audit events.
 - [x] 023.4 (gedaan 2026-12-10, het bestaande pp-jf-admin is het break-glassaccount en er is geen nieuw account aangemaakt; bewijs: runbook sectie 30, beslissing #45, docs/access/break-glass.md; de test bij Authentik-uitval volgt in 026 en na 023.6 moet de login opnieuw getest worden) Lokaal, gecontroleerd break-glassaccount aanmaken, veilig documenteren **zonder het wachtwoord**.
-- [ ] 023.5 Deactivatie van een testaccount onderzoeken met een nieuwe én een bestaande sessie.
+- [x] 023.5 (gedaan 2026-12-10, bewijs: runbook sectie 31 en docs/access/enrollment-lifecycle.md; het intrekken van de Jellyfin-aanmelding via het Dashboard is niet getest, de student gaat ervan uit dat het werkt) Deactivatie van een testaccount onderzoeken met een nieuwe én een bestaande sessie.
 - [ ] 023.6 Backendisolatie afronden (poort 8096 enkel bereikbaar vanaf edge01, techniek uit stap 014) —
       test PRX-02.
 

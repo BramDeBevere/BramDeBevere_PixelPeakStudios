@@ -85,3 +85,7 @@ Beperkingen:
 ## Stap 021 afgerond
 
 021.1, 021.2 en 021.3 zijn gedaan. IAM-06 is voor het Authentik-deel bewezen (groepen, Tailscale-groep, whitelist en sessies). Het volledige bewijs met sessies in Jellyfin en de forward auth volgt in 023.5, 024, 025 en 026, de testmatrix in 027.
+
+## Sessies in Jellyfin (stap 023.5, 2026-12-10)
+
+Deactiveren in Authentik weigert een nieuwe login en verwijdert de Authentik-sessies, maar een lopende Jellyfin-sessie blijft werken: de video bleef spelen en de aanmelding stond nog in de Jellyfin-tabel `Devices`. Bij offboarding hoort daarom ook het intrekken van de Jellyfin-aanmelding van die gebruiker (Dashboard van Jellyfin, deel Apparaten). ⚠ Dat intrekken is niet getest. Bewijs: runbook sectie 31.

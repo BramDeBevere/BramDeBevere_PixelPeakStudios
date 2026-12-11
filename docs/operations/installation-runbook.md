@@ -560,3 +560,31 @@ Machines: `media01` (10.20.27.172, prompt `bram@media01:~$`) en de pc `bramlapto
 5. Het lockoutgedrag bij mislukte pogingen is niet getest. `InvalidLoginAttemptCount` stond op 0.
 6. Het wachtwoord is door de student bevestigd als labwachtwoord dat nergens anders wordt gebruikt (antwoord ja, 2026-12-10). Het is nooit in de chat of de repo gekomen.
 7. `pp-jf-admin` is ook de dagelijkse beheerder van Jellyfin (beslissing #45).
+
+## 31. Deactivatie en bestaande sessies in Jellyfin (stap 023.5, 2026-12-10)
+
+Machines: `media01` (10.20.27.172, prompt `bram@media01:~$`) en de pc `bramlaptop` (Chrome). Eis: opdracht 6.8, deactivatie met een nieuwe en een bestaande sessie onderzocht. Vervolg op sectie 23 (Authentik-sessies). Tijden: Jellyfin-log en Jellyfin-database staan in UTC, Authentik-events in lokale tijd (UTC plus 1 uur).
+
+**Opzet.** `pp-test-media` was via SSO ingelogd in Jellyfin in een incognitovenster (venster A, login 22:40:17 UTC, de video speelde). Daarna deactiveerde `akadmin` het account in Authentik (23:45:43 lokaal) en probeerde `pp-test-media` opnieuw in te loggen in een tweede incognitovenster (venster B).
+
+| Moment | Bron | Resultaat |
+|---|---|---|
+| voor deactivatie | Authentik (psql, 22:40:50 UTC) | `pp-test-media` actief, 5 sessies |
+| voor deactivatie | Jellyfin-log | SSO-login geslaagd om 22:40:17, afspeelbeleid om 22:40:22 (UTC) |
+| voor deactivatie | Jellyfin, tabel `Devices` (alleen-lezen kopie) | 4 aanmeldingen: `pp-test-media` 12:37 en 22:40, `pp-jf-admin` 12:37 en 22:28 (UTC) |
+| deactivatie | Authentik-event | `model_updated` door `akadmin`, PATCH `/api/v3/core/users/9/`, 23:45:43 lokaal |
+| erna, venster A | waarneming student | de video bleef spelen |
+| erna, venster B | student en Authentik-event | inloggen lukte niet, `login_failed` voor `pp-test-media` om 23:46:31 lokaal |
+| erna | Authentik (psql) | `is_active` f en 0 sessies |
+| erna | Jellyfin, tabel `Devices` | de rijen van `pp-test-media` bestaan nog, laatste activiteit van de sessie van 22:40 is 22:46:28 UTC (23:46:28 lokaal), dus na de deactivatie |
+
+**Conclusie.** Een nieuwe login wordt in Authentik geweigerd en de Authentik-sessies verdwijnen, maar een lopende Jellyfin-sessie blijft werken omdat Jellyfin een eigen aanmelding bijhoudt (tabel `Devices`) die Authentik niet kent. Bij offboarding moet naast het deactiveren in Authentik ook de Jellyfin-aanmelding van die gebruiker ingetrokken worden.
+
+**Eerlijke beperkingen.**
+
+1. ⚠ Het intrekken via het Jellyfin-Dashboard is niet getest: venster A was de volgende dag al gesloten en de student gaat ervan uit dat het werkt. Het menu-item Apparaten bestaat (zichtbaar op de screenshot van het Controlepaneel), het intrekken zelf en de exacte knop zijn niet gezien.
+2. Hoe lang een Jellyfin-aanmelding zonder activiteit geldig blijft, is niet bekeken. De oude rijen van 12:37 UTC bestaan nog; of die tokens nog geldig zijn, is niet getest.
+3. Dat de video bleef spelen is een waarneming van de student, geen logregel.
+4. Het weghalen van een groep tijdens een lopende sessie is niet getest.
+5. De kolom `IsActive` in `Devices` stond overal op 0 en de betekenis is onbekend; ze is niet als bewijs gebruikt.
+6. Of `pp-test-media` in Authentik daarna is geheractiveerd, staat niet vast.

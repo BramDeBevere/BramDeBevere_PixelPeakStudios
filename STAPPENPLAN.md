@@ -31,7 +31,7 @@ staan in `START.md` sectie 4 — volg die strikt.
 - [x] 021 Authentik: lifecycle en audit documenteren - afgerond 2026-12-10 (IAM-06 voor het Authentik-deel, sessies in apps volgen in 023.5, 024 en 026)
 - [x] 022 Jellyfin op media01 (zonder OIDC) - afgerond 2026-12-10
 - [x] 023 Jellyfin OIDC-koppeling met Authentik — versiekeuze opgelost op 2026-12-10: de student liet de AI de pluginversie kiezen (3.5.2.4, decisions-log #43, aanname, de docent moet nog bevestigen, zie 001.2); 023.1 t.e.m. 023.6 gedaan, afgerond 2026-12-11
-- [ ] 024 Adminapp + forward auth + TOTP (024.1 gedaan 2026-12-10)
+- [ ] 024 Adminapp + forward auth + TOTP (024.1, 024.2 en 024.3 gedaan, 024.4 en 024.5 open)
 - [ ] 025 Wereldkaart + forward auth + groep
 - [ ] 026 Fail-closed gedrag testen (FAIL-01)
 - [ ] 027 Volledige testmatrix invullen (28 tests)
@@ -473,7 +473,7 @@ bevestigen (open vraag 4 in STATUS.md).** Zodra bekend, deze stap volledig uitwe
       stap 014).
 - [x] 024.2 (gedaan 2026-12-11, bewijs: runbook sectie 33, decisions-log #46) Traefik-route `admin.pixelpeak.test` met Authentik forward auth (outpost), gebonden aan
       `pp-it-admins`.
-- [ ] 024.3 TOTP als step-up MFA inschakelen en testen.
+- [x] 024.3 (gedaan 2026-12-20, bewijs: runbook sectie 34, decisions-log #47) TOTP als step-up MFA inschakelen en testen.
 - [ ] 024.4 Header-spoofingtest: een zelf aangeleverde `X-Authentik-*`-header mag de login niet omzeilen
       (adminapp vertrouwt identity-headers enkel van Traefik).
 - [ ] 024.5 Fail-closed testen: bij uitval van Authentik/outpost sluit de route (geen toegang in plaats van

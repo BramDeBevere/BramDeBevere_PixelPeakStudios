@@ -671,3 +671,33 @@ Op media01 (authentik_host in de outpostconfig, daarna herstart van authentik-se
 - Het Tailscale-pad naar admin.pixelpeak.test is niet apart getest.
 - Het bronadres in de adminapp-log is edge01 (10.20.27.171), net als bij Jellyfin via Traefik (STATUS open probleem 11).
 - authentik_host is via SQL gezet. Controleer in de interface of de waarde klopt (Applications > Outposts > authentik Embedded Outpost).
+
+## 34. TOTP als step-up MFA voor de adminapp (stap 024.3, 2026-12-20)
+
+Machines: de pc `bramlaptop` (Chrome: gewoon venster als `pp-test-itadmin`, incognitovenster als `akadmin`) en `media01` (10.20.27.172, database en logs). In deze stap is niets in Traefik, Compose of de outpost gewijzigd en niets nieuws in Authentik aangemaakt, behalve het TOTP-apparaat.
+
+**Vooraf vastgesteld**
+- Klok (open probleem 3): UTC-tijd pc 10:06:00, media01 10:06:01 (binnen de SSH-vertraging); media01 meldt `System clock synchronized: yes` en `NTP service: active`.
+- De Authorization Flow van de provider `pp-admin` is `pp-admin-authorization` (titel PixelPeak Admin Authorization) met een stage: `pp-admin-mfa` (Authenticator Validation Stage, order 10). Flow en stage bestonden al maar stonden niet in de repo; wie ze wanneer aanmaakte is niet onderzocht (⚠). Gelezen in de interface: Device Classes enkel TOTP Authenticators, Last validation threshold `seconds=0`, Not configured action Deny the user access. De WebAuthn-instellingen gelden niet (WebAuthn staat uit), Throttling settings zijn niet bekeken.
+
+**Uitgevoerd**
+
+Op de pc, als `pp-test-itadmin`: Settings > Credentials > MFA-apparaten > Inschrijven, type TOTP. Het apparaat heet `TOTP Authenticator` (type TOTP Device), aangemaakt om 11:14:53. De seed staat enkel in de authenticator-app van de student, nooit in de repo of een chat.
+
+**Bewijs (lokale tijd, tabel `authentik_events_event` op media01, gebruiker `pp-test-itadmin`)**
+
+| Tijd | Event | Betekenis |
+|---|---|---|
+| 11:27:37 | login_failed, stage pp-admin-mfa | foute code 1 |
+| 11:27:52 | login_failed, stage pp-admin-mfa | foute code 2 |
+| 11:28:16 | authorize_application (pp-admin) | juiste code, toegang |
+
+Foutmelding in de browser: Invalid Token. Please ensure the time on your device is accurate and try again. Na de juiste code toonde de adminapp (screenshot): Forward auth gaf toegang voor pp-test-itadmin, X-Authentik-Groups pp-it-admins, X-Authentik-Meta-App en -Provider pp-admin.
+
+**Beperkingen**
+- De student noemde meerdere foute pogingen rond 11:26; in de events staan er twee (11:27).
+- De TOTP-vraag komt bij het autoriseren van `pp-admin`; de eerdere login van 11:08:38 was enkel wachtwoord (default-authentication-flow). Afgeleid uit de events.
+- Bij elke poging staat ook een model_updated op het TOTP-apparaat (pk 1). Niet onderzocht (⚠).
+- Adminapp-log: `docker logs adminapp --since 30m | grep -v healthz` gaf om ongeveer 11:33 niets, terwijl de pagina getoond werd; een eerder `--since 60m` gaf ook niets. Onverklaard (⚠), dus geen adminapp-logbewijs voor deze test.
+- Not configured action Deny is gelezen maar niet getest (geen gebruiker zonder TOTP-apparaat geprobeerd).
+- IAM-01: het groepsdeel is bewezen in sectie 33, het TOTP-deel hier. De volledige testmatrix volgt in 027.

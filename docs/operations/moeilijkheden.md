@@ -90,3 +90,8 @@ Korte en simpele lijst. Per punt: wat gebeurde er, en wat was de oplossing. Voor
 ## Stap 023.4: break-glassaccount
 
 - **Probleem:** op media01 bestaat het commando sqlite3 niet, dus de Jellyfin-database was niet rechtstreeks te lezen. **Oplossing:** een kopie van jellyfin.db in een map die enkel root leest, alleen-lezen opgevraagd met python3, daarna de kopie verwijderd.
+
+## Stap 024.3: TOTP
+
+- **Probleem:** in de gebruikersinstellingen heet het tabblad Credentials (met kopje MFA-apparaten en knop Inschrijven), niet MFA Devices. **Oplossing:** via Credentials > Inschrijven het TOTP-apparaat aangemaakt.
+- **Probleem:** de adminapp-log gaf na de test geen regel voor pp-test-itadmin. **Oplossing:** geen, onverklaard; het bewijs komt uit de Authentik-events (runbook sectie 34).

@@ -55,7 +55,7 @@ De vijf testgebruikers zijn van het type Internal User, elk in precies een groep
 | `media01-authentik` | Docker-netwerk met enkel de server en de worker. |
 | `media01-db` | Intern Docker-netwerk (internal) met enkel de drie Authentik-containers. |
 | `media01-apps` | Docker-netwerk voor de applicatiecontainers: join-page, jellyfin en adminapp. |
-| `adminapp` | De adminapp (meegeleverde app.py), poort 8083 enkel op het labadres van media01 en enkel bereikbaar vanaf edge01. Nog zonder forward auth (stap 024.2). |
+| `adminapp` | De adminapp (meegeleverde app.py), poort 8083 enkel op het labadres van media01 en enkel bereikbaar vanaf edge01. Bereikbaar via Traefik met forward auth (stap 024.2). |
 | `authentik-db` en `authentik-data` (volumes) | De named volumes in Compose voor de database en de Authentik-data. Nooit `docker compose down -v` gebruiken, dat wist ze. |
 
 ## Enrollmentflow (stap 020.3, Flows and Stages)
@@ -88,6 +88,16 @@ De vijf testgebruikers zijn van het type Internal User, elk in precies een groep
 | `pp-jellyfin` (provider, OAuth2/OpenID) | De OIDC-provider achter die applicatie: Confidential, Client ID `pp-jellyfin`, redirect-URI strikt `http://jellyfin.pixelpeak.test/sso/OID/redirect/authentik`. Het client secret staat enkel in Authentik en in de Jellyfin-plugin |
 | `authentik` (providernaam in de Jellyfin-plugin) | De naam waarmee de plugin deze provider kent, het laatste stuk van de redirect-URI. Geen groep of gebruiker in Authentik |
 
+## Adminapp en TOTP (stap 024.2 en 024.3, Applications en Flows and Stages)
+
+| Naam | Wat het is |
+|---|---|
+| `pp-admin` (applicatie) | De Authentik-applicatie voor de adminapp, gebonden aan groep `pp-it-admins` |
+| `pp-admin` (provider, Proxy) | Forward auth (single application), External host `http://admin.pixelpeak.test`, Authorization Flow `pp-admin-authorization` |
+| `authentik Embedded Outpost` | De ingebouwde outpost die `pp-admin` bedient (geen aparte container) |
+| `pp-admin-authorization` | De Authorization Flow van de provider `pp-admin` (titel PixelPeak Admin Authorization), bevat enkel `pp-admin-mfa` |
+| `pp-admin-mfa` | Authenticator Validation Stage, order 10: enkel TOTP, Last validation threshold seconds=0, Not configured action Deny (⚠ wie hem wanneer aanmaakte is niet onderzocht) |
+| `TOTP Authenticator` | Het TOTP-apparaat van `pp-test-itadmin` (type TOTP Device), ingeschreven op 2026-12-20; de seed staat enkel bij de student |
 ## Nog te maken
 
-De namen van de outpost en van de applicaties voor de adminapp en de kaart (stappen 024 en 025) komen hier bij zodra ze bestaan.
+De namen voor de wereldkaart (stap 025) komen hier bij zodra ze bestaan.

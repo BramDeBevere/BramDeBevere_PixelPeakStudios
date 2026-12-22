@@ -717,3 +717,22 @@ Conclusie: de zelf aangeleverde waarden omzeilen de login niet en komen niet bij
 **Beperkingen**
 - Enkel de headers voor gebruikersnaam en groepen zijn vervalst. De andere headers zijn niet getest, ook geen X-Authentik-headers die niet in authResponseHeaders staan.
 - `sudo docker logs adminapp --since 30m 2>&1 | grep -v healthz` op media01 gaf niets, dus geen logbewijs. Oorzaak onbekend.
+
+## 36. Fail-closed test van de adminapp bij uitval van Authentik (stap 024.5, 2026-12-22)
+
+Machines: `media01` (10.20.27.172, Authentik en adminapp), `edge01` (10.20.27.171, Traefik) en de pc `bramlaptop`. Er is niets aan de configuratie gewijzigd.
+
+| Stap | Actie | Resultaat |
+|---|---|---|
+| Uitval | media01: `sudo docker compose stop authentik-server` | authentik-server Exited (0), adminapp Up (healthy) |
+| Bestaande sessie | Chrome incognito, pp-test-itadmin, http://admin.pixelpeak.test opnieuw geladen | HTTP ERROR 500, geen adminpagina |
+| Nieuw verzoek | curl.exe naar 10.20.27.171 met Host admin.pixelpeak.test, X-Authentik-Username akadmin en X-Authentik-Groups pp-it-admins | 500 |
+| Herstel | media01: `sudo docker compose start authentik-server` | authentik-server Up (healthy) |
+| Na herstel | hetzelfde incognitovenster | adminapp toont pp-test-itadmin en pp-it-admins, zonder nieuwe login |
+
+Conclusie: zonder Authentik en outpost laat Traefik niemand door naar de adminapp.
+
+**Beperkingen**
+- De embedded outpost draait in authentik-server, dus Authentik en outpost zijn samen uitgevallen. Uitval van enkel de database of de worker is niet getest.
+- Enkel de adminapp is hier getest. Jellyfin en de wereldkaart volgen in 025 en 026.
+- Het Tailscale-pad naar admin.pixelpeak.test is niet getest.

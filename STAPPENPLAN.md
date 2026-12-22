@@ -493,7 +493,7 @@ bevestigen (open vraag 4 in STATUS.md).** Zodra bekend, deze stap volledig uitwe
 **Voorwaarden:** 017, 018, 019, 020.
 **Machine:** `game01` (backend) + `edge01` (Traefik/forward auth).
 
-- [ ] 025.1 Traefik forward auth toevoegen aan de `map.pixelpeak.test`-route, gebonden aan `pp-map-viewers`
+- [x] 025.1 Traefik forward auth toevoegen aan de `map.pixelpeak.test`-route, gebonden aan `pp-map-viewers`
       (en eventueel `pp-it-admins`, indien gemotiveerd).
 - [ ] 025.2 Testen: een `pp-map-viewers`-lid ziet de kaart (MAP-01); een aangemelde gebruiker met enkel
       `pp-playtesters`/`pp-media-users`/`pp-pending-players` wordt geweigerd (MAP-02).

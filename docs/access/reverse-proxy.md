@@ -43,7 +43,7 @@ Static config in het kort:
 | Router | Regel | Entrypoint | Service (backend) | Beveiliging | Test |
 |---|---|---|---|---|---|
 | `join` | `Host(join.pixelpeak.test)` | `web` | `join-svc` -> `http://10.20.27.172:8081` (media01) | geen login (publieke uitnodigingspagina) | WEB-01, WEB-02 |
-| `map` | `Host(map.pixelpeak.test)` | `web` | `map-svc` -> `http://10.20.27.173:8082` (game01) | nog geen login (forward auth volgt in stap 025) | voorbereidend op MAP-01/MAP-02/MAP-03 |
+| `map` | `Host(map.pixelpeak.test)` | `web` | `map-svc` -> `http://10.20.27.173:8082` (game01) | forward auth (`admin-auth`), groep `pp-map-viewers`; router `map-outpost` voor `/outpost.goauthentik.io/` | MAP-01/MAP-02/MAP-03 |
 | `auth` | `Host(auth.pixelpeak.test)` | `web` | `auth-svc` -> `http://10.20.27.172:9000` (media01) | geen forward auth (dit is de Authentik-loginpagina zelf); backendpoort 9000 enkel bereikbaar vanaf edge01 (DOCKER-USER) | voorbereidend op 023 (OIDC) en 024/025 |
 | `auth-secure` | `Host(auth.pixelpeak.test)` | `websecure` (TLS, certificaat van de PixelPeak Lab CA) | `auth-svc` -> `http://10.20.27.172:9000` (media01) | TLS-terminatie op Traefik, geen forward auth (de loginpagina zelf); nodig omdat de Jellyfin SSO-plugin een http-endpoint weigert (decisions-log #44) | voorbereidend op 023 (OIDC), runbook sectie 28 |
 | `jellyfin` | `Host(jellyfin.pixelpeak.test)` | `web` | `jellyfin-svc` -> `http://10.20.27.172:8096` (media01) | geen Traefik-login; Jellyfin-login via Authentik OIDC (plugin) en alleen `pp-media-users`; backendpoort 8096 afgeschermd met DOCKER-USER, enkel edge01 (023.6, PRX-02, runbook sectie 32) | JEL-01, JEL-02 |
@@ -87,6 +87,6 @@ Dit overzicht moet bij elke nieuwe route in dezelfde stap worden bijgewerkt.
   over HTTP op `web`. TLS is bonus (sectie 13 van de opdracht).
 - **Geen centrale security headers:** eis 6.5 vraagt dit "waar ze de applicatie niet breken". Nog niet
   geconfigureerd.
-- **Forward auth enkel voor `admin`:** `map` volgt in stap 025.
+- **Forward auth voor `admin` en `map`:** map sinds stap 025.1.
 - **Geen aparte WebSocket-/forwarded-headerconfiguratie voor Jellyfin:** de route staat er (023.2), login en afspelen werken zonder; WebSocket-functies zijn niet apart getest.
 - **Lab-pad (10.20.27.171) alleen vanaf edge01 zelf getest;** het tailnetpad is ook vanaf bramlaptop getest.

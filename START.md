@@ -127,7 +127,7 @@ via officiële apt-repo):
 |---|---:|---|---|---|
 | edge01 | 100 | 10.20.27.171/16 | 100.123.3.121 (tag:edge) | Traefik, interne DNS (dnsmasq), Tailscale-ingress |
 | media01 | 101 | 10.20.27.172/16 | 100.95.153.67 (tag:media) | Jellyfin, Authentik, PostgreSQL, adminapp, uitnodigingspagina |
-| game01 | 102 | 10.20.27.173/16 | 100.68.78.106 (tag:game) | Minecraft (draait sinds 2026-12-07, `game.pixelpeak.test`), wereldkaart (nog niet) |
+| game01 | 102 | 10.20.27.173/16 | 100.68.78.106 (tag:game) | Minecraft (draait sinds 2026-12-07, `game.pixelpeak.test`), wereldkaart (`map.pixelpeak.test`) |
 
 Volledige specs: zie `proxmox/vm-inventory.md`.
 

@@ -736,3 +736,13 @@ Conclusie: zonder Authentik en outpost laat Traefik niemand door naar de adminap
 - De embedded outpost draait in authentik-server, dus Authentik en outpost zijn samen uitgevallen. Uitval van enkel de database of de worker is niet getest.
 - Enkel de adminapp is hier getest. Jellyfin en de wereldkaart volgen in 025 en 026.
 - Het Tailscale-pad naar admin.pixelpeak.test is niet getest.
+
+
+## 37. Forward auth op de wereldkaart (stap 025.1, 2026-12-22)
+
+Machines: `media01` (10.20.27.172, Authentik) en `edge01` (10.20.27.171, Traefik). Keuze: decisions-log #48.
+
+- Vooraf op edge01: kaart rechtstreeks en via Traefik 200.
+- Authentik: provider en applicatie `pp-map`, binding `pp-map-viewers` (order 0), toegevoegd aan de embedded outpost; `authentik_host` daarna nog https://auth.pixelpeak.test.
+- Traefik: router `map-outpost` toegevoegd, router `map` kreeg middleware `admin-auth`. Reservekopie op edge01: /home/bram/dynamic.yml.voor-map.
+- Na deploy zonder login: map 302 naar https://auth.pixelpeak.test, join 200, admin 302.

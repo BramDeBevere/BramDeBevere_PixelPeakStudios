@@ -5,10 +5,18 @@ http:
       entryPoints:
         - web
       service: join-svc
+    map-outpost:
+      rule: "Host(`map.pixelpeak.test`) && PathPrefix(`/outpost.goauthentik.io/`)"
+      entryPoints:
+        - web
+      priority: 100
+      service: auth-svc
     map:
       rule: "Host(`map.pixelpeak.test`)"
       entryPoints:
         - web
+      middlewares:
+        - admin-auth
       service: map-svc
     auth:
       rule: "Host(`auth.pixelpeak.test`)"

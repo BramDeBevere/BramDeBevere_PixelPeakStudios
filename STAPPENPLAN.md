@@ -32,7 +32,7 @@ staan in `START.md` sectie 4 — volg die strikt.
 - [x] 022 Jellyfin op media01 (zonder OIDC) - afgerond 2026-12-10
 - [x] 023 Jellyfin OIDC-koppeling met Authentik — versiekeuze opgelost op 2026-12-10: de student liet de AI de pluginversie kiezen (3.5.2.4, decisions-log #43, aanname, de docent moet nog bevestigen, zie 001.2); 023.1 t.e.m. 023.6 gedaan, afgerond 2026-12-11
 - [x] 024 Adminapp + forward auth + TOTP - afgerond 2026-12-22
-- [ ] 025 Wereldkaart + forward auth + groep
+- [x] 025 Wereldkaart + forward auth + groep - afgerond 2026-12-22
 - [ ] 026 Fail-closed gedrag testen (FAIL-01)
 - [ ] 027 Volledige testmatrix invullen (28 tests)
 - [ ] 028 Incidentrapport
@@ -498,7 +498,7 @@ bevestigen (open vraag 4 in STATUS.md).** Zodra bekend, deze stap volledig uitwe
 - [x] 025.2 Testen: een `pp-map-viewers`-lid ziet de kaart (MAP-01); een aangemelde gebruiker met enkel
       `pp-playtesters`/`pp-media-users`/`pp-pending-players` wordt geweigerd (MAP-02).
 - [x] 025.3 Header-spoofingtest voor de kaartbackend (zelfde opzet als 024.4) — bevestigt MAP-03 volledig.
-- [ ] 025.4 Fail-closed testen bij uitval van Authentik/outpost.
+- [x] 025.4 Fail-closed testen bij uitval van Authentik/outpost.
 
 **Klaar als:** alle vier subtaken getest en gedocumenteerd zijn.
 **Bewijs/test-ID's:** MAP-01, MAP-02, MAP-03 (volledig).

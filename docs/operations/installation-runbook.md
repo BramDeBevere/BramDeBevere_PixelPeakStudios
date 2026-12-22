@@ -764,3 +764,12 @@ Vanaf de pc bramlaptop, curl.exe met X-authentik-username akadmin en X-authentik
 - Via Traefik (10.20.27.171, Host map.pixelpeak.test): 302, geen toegang.
 - Rechtstreeks naar 10.20.27.173:8082: 000, exitcode 28.
 - De kaart is statisch (nginx) en doet niets met identity-headers. Een test met valse headers binnen een geldige sessie is daarom niet gedaan.
+
+
+## 40. Fail-closed test van de wereldkaart (stap 025.4, 2026-12-22)
+
+Op media01 (10.20.27.172) authentik-server gestopt (de embedded outpost draait daarin) en daarna weer gestart.
+
+- Tijdens de uitval, map.pixelpeak.test via Traefik met valse X-authentik-headers: 500, geen kaart.
+- Na de start: authentik-server healthy en de kaart weer zichtbaar (waarneming student).
+- Niet vastgelegd: wat een al aangemelde browsersessie tijdens de uitval toonde. Uitval van enkel de database of de worker is niet getest.

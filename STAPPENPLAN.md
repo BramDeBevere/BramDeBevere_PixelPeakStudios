@@ -497,7 +497,7 @@ bevestigen (open vraag 4 in STATUS.md).** Zodra bekend, deze stap volledig uitwe
       (en eventueel `pp-it-admins`, indien gemotiveerd).
 - [x] 025.2 Testen: een `pp-map-viewers`-lid ziet de kaart (MAP-01); een aangemelde gebruiker met enkel
       `pp-playtesters`/`pp-media-users`/`pp-pending-players` wordt geweigerd (MAP-02).
-- [ ] 025.3 Header-spoofingtest voor de kaartbackend (zelfde opzet als 024.4) — bevestigt MAP-03 volledig.
+- [x] 025.3 Header-spoofingtest voor de kaartbackend (zelfde opzet als 024.4) — bevestigt MAP-03 volledig.
 - [ ] 025.4 Fail-closed testen bij uitval van Authentik/outpost.
 
 **Klaar als:** alle vier subtaken getest en gedocumenteerd zijn.

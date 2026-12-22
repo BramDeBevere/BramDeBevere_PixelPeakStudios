@@ -755,3 +755,12 @@ Op de pc bramlaptop, Chrome incognito, http://map.pixelpeak.test.
 - MAP-01: `pp-test-map` (pp-map-viewers) ziet de kaart, zonder TOTP.
 - MAP-02: `pp-test-playtester` (pp-playtesters) krijgt Toestemming geweigerd en ziet geen kaart.
 - `pp-media-users` en `pp-pending-players` zijn niet apart getest; de applicatie heeft enkel de binding aan `pp-map-viewers`.
+
+
+## 39. Header-spoofingtest op de wereldkaart (stap 025.3, MAP-03, 2026-12-22)
+
+Vanaf de pc bramlaptop, curl.exe met X-authentik-username akadmin en X-authentik-groups pp-map-viewers, zonder login.
+
+- Via Traefik (10.20.27.171, Host map.pixelpeak.test): 302, geen toegang.
+- Rechtstreeks naar 10.20.27.173:8082: 000, exitcode 28.
+- De kaart is statisch (nginx) en doet niets met identity-headers. Een test met valse headers binnen een geldige sessie is daarom niet gedaan.

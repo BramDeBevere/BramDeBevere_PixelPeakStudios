@@ -43,7 +43,7 @@ Deze bestonden al bij de installatie, wij hebben ze niet gemaakt.
 | `pp-test-map` | Testidentiteit voor kaarttoegang (MAP-01) | `pp-map-viewers` |
 | `pp-test-itadmin` | Testidentiteit voor de adminapp (IAM-01), geen beheerder van Authentik zelf | `pp-it-admins` |
 
-De vijf testgebruikers zijn van het type Internal User, elk in precies een groep, en hebben nog geen wachtwoord, behalve `pp-test-media` (gezet in 021.3, enkel bij de student, decisions-log #33 en #39).
+De vijf testgebruikers zijn van het type Internal User, elk in precies een groep. Wachtwoorden staan enkel bij de student (decisions-log #33 en #39).
 
 ## Containers, netwerken en volumes op media01
 

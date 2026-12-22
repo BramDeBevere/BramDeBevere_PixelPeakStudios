@@ -746,3 +746,12 @@ Machines: `media01` (10.20.27.172, Authentik) en `edge01` (10.20.27.171, Traefik
 - Authentik: provider en applicatie `pp-map`, binding `pp-map-viewers` (order 0), toegevoegd aan de embedded outpost; `authentik_host` daarna nog https://auth.pixelpeak.test.
 - Traefik: router `map-outpost` toegevoegd, router `map` kreeg middleware `admin-auth`. Reservekopie op edge01: /home/bram/dynamic.yml.voor-map.
 - Na deploy zonder login: map 302 naar https://auth.pixelpeak.test, join 200, admin 302.
+
+
+## 38. Toegang tot de wereldkaart per groep (stap 025.2, 2026-12-22)
+
+Op de pc bramlaptop, Chrome incognito, http://map.pixelpeak.test.
+
+- MAP-01: `pp-test-map` (pp-map-viewers) ziet de kaart, zonder TOTP.
+- MAP-02: `pp-test-playtester` (pp-playtesters) krijgt Toestemming geweigerd en ziet geen kaart.
+- `pp-media-users` en `pp-pending-players` zijn niet apart getest; de applicatie heeft enkel de binding aan `pp-map-viewers`.

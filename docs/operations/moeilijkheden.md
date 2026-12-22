@@ -99,3 +99,6 @@ Korte en simpele lijst. Per punt: wat gebeurde er, en wat was de oplossing. Voor
 ## Stap 024.4: header-spoofing
 
 - **Probleem:** de adminapp-log bleef opnieuw leeg. **Oplossing:** geen, onverklaard; het bewijs is de getoonde headertabel (runbook sectie 35).
+
+
+- 2026-12-22: `pp-test-playtester` kreeg Ongeldig wachtwoord bij de kaarttest. Opgelost door een nieuw wachtwoord te zetten; oorzaak niet onderzocht.

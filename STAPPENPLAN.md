@@ -495,7 +495,7 @@ bevestigen (open vraag 4 in STATUS.md).** Zodra bekend, deze stap volledig uitwe
 
 - [x] 025.1 Traefik forward auth toevoegen aan de `map.pixelpeak.test`-route, gebonden aan `pp-map-viewers`
       (en eventueel `pp-it-admins`, indien gemotiveerd).
-- [ ] 025.2 Testen: een `pp-map-viewers`-lid ziet de kaart (MAP-01); een aangemelde gebruiker met enkel
+- [x] 025.2 Testen: een `pp-map-viewers`-lid ziet de kaart (MAP-01); een aangemelde gebruiker met enkel
       `pp-playtesters`/`pp-media-users`/`pp-pending-players` wordt geweigerd (MAP-02).
 - [ ] 025.3 Header-spoofingtest voor de kaartbackend (zelfde opzet als 024.4) — bevestigt MAP-03 volledig.
 - [ ] 025.4 Fail-closed testen bij uitval van Authentik/outpost.

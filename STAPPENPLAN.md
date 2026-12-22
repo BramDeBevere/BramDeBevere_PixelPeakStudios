@@ -34,7 +34,7 @@ staan in `START.md` sectie 4 — volg die strikt.
 - [x] 024 Adminapp + forward auth + TOTP - afgerond 2026-12-22
 - [x] 025 Wereldkaart + forward auth + groep - afgerond 2026-12-22
 - [x] 026 Fail-closed gedrag testen (FAIL-01) - afgerond 2026-12-22
-- [ ] 027 Volledige testmatrix invullen (28 tests)
+- [x] 027 Volledige testmatrix invullen (28 tests) - afgerond 2026-12-22 (27 PASS, SEC-01 BLOCKED, issue T-01)
 - [ ] 028 Incidentrapport
 - [ ] 029 Risicoregister
 - [ ] 030 Architectuurschema
@@ -535,7 +535,7 @@ uitvoerder, precondities + identiteit, actie, verwacht resultaat, werkelijk resu
 
 - [x] 027.1 Alle 28 test-ID's (zie lijst hieronder) overnemen met het bewijs dat in eerdere stappen is
       verzameld.
-- [ ] 027.2 Voor elke test die nog FAIL/BLOCKED is: een issue/notitie maken en terugkoppelen naar de
+- [x] 027.2 Voor elke test die nog FAIL/BLOCKED is: een issue/notitie maken en terugkoppelen naar de
       bijbehorende stap hierboven.
 
 **Volledige lijst van de 28 test-ID's** (voor controle, zodat er geen vergeten wordt): PVE-01, SEC-01,

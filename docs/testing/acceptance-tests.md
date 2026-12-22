@@ -1,10 +1,10 @@
 # Acceptatietests (stap 027)
 
 Centrale testmatrix volgens opdracht sectie 7. Uitvoerder van alle tests: Bram De Bevere (solo).
-Samengesteld op 2026-12-22 uit het eerder verzamelde bewijs; er zijn hiervoor geen tests opnieuw uitgevoerd. VPN-01, VPN-04 en IAM-05 zijn daarna op 2026-12-22 uitgevoerd.
+Samengesteld op 2026-12-22 uit het eerder verzamelde bewijs; er zijn hiervoor geen tests opnieuw uitgevoerd. SEC-02, VPN-01, VPN-04 en IAM-05 zijn daarna op 2026-12-22 uitgevoerd.
 BLOCKED betekent hier: nog niet (volledig) uitgevoerd, zie het issue.
 
-**Stand:** 26 PASS, 0 FAIL, 2 BLOCKED (samen 28).
+**Stand:** 27 PASS, 0 FAIL, 1 BLOCKED (samen 28).
 
 ## Overzicht
 
@@ -12,7 +12,7 @@ BLOCKED betekent hier: nog niet (volledig) uitgevoerd, zie het issue.
 |---|---|---|---|
 | PVE-01 | resource | PASS | - |
 | SEC-01 | negatief | BLOCKED | T-01 |
-| SEC-02 | negatief | BLOCKED | T-02 |
+| SEC-02 | negatief | PASS | - |
 | MGT-01 | positief | PASS | - |
 | VPN-01 | positief | PASS | - |
 | VPN-02 | positief | PASS | - |
@@ -60,15 +60,14 @@ BLOCKED betekent hier: nog niet (volledig) uitgevoerd, zie het issue.
 - Bewijs: docs/operations/installation-runbook.md sectie 14
 - Issue: T-01
 
-### SEC-02 (BLOCKED)
+### SEC-02 (PASS)
 
-- Datum: 2026-12-07 (deels)
-- Identiteit en precondities: Staff (Google) of playtester (GitHub)
-- Actie: Beheerinterfaces benaderen: SSH 22 en Proxmox 8006
+- Datum: 2026-12-22
+- Identiteit en precondities: Staff: profiel 3eeb (Google). Playtester: profiel 2270 (GitHub) en pp-test-playtester
+- Actie: SSH 22 op de drie VM's via Tailscale, Proxmox 8006 en de adminapp proberen
 - Verwacht: Geweigerd
-- Werkelijk: Playtester: 100.68.78.106:22 False via Tailscale. Proxmox 8006 is niet getest, het labpad voor Staff ook niet
-- Bewijs: docs/operations/installation-runbook.md sectie 13, docs/access/tailscale-policy.md
-- Issue: T-02
+- Werkelijk: Poort 22 via Tailscale False op alle drie (beide profielen). Proxmox 8006 zonder NetBird-labtunnel False (profiel 2270, route via Wi-Fi). Adminapp: Toestemming geweigerd voor de playtester, en eerder voor pp-test-media. Het labpad valt onder SEC-01
+- Bewijs: docs/operations/installation-runbook.md secties 33 en 44
 
 ### MGT-01 (PASS)
 
@@ -301,7 +300,7 @@ BLOCKED betekent hier: nog niet (volledig) uitgevoerd, zie het issue.
 | Issue | Tests | Wat ontbreekt of afwijkt | Terug naar stap |
 |---|---|---|---|
 | T-01 | SEC-01 | Geen bevestigde Guest-client (open vraag 5 aan de docent). SSH is via het labpad op netwerkniveau bereikbaar; runbook sectie 14 noemt SEC-01 toch gedekt | 016 |
-| T-02 | SEC-02 | Proxmox 8006 nooit getest, labpad voor Staff niet getest | 016 |
+| T-02 | SEC-02 | Opgelost op 2026-12-22 (runbook sectie 44) | 016 |
 | T-03 | VPN-01, VPN-04 | Opgelost op 2026-12-22 (runbook sectie 42) | 023 |
 | T-04 | IAM-05 | Opgelost op 2026-12-22 (runbook sectie 43) | 020 |
 | T-05 | IAM-06 | Jellyfin-aanmelding blijft na deactivatie; intrekken via het Dashboard niet getest | 023 |

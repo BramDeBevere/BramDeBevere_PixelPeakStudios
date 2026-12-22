@@ -103,3 +103,4 @@ Korte en simpele lijst. Per punt: wat gebeurde er, en wat was de oplossing. Voor
 
 - 2026-12-22: `pp-test-playtester` kreeg Ongeldig wachtwoord bij de kaarttest. Opgelost door een nieuw wachtwoord te zetten; oorzaak niet onderzocht.
 - 2026-12-22 (026): de break-glasstest moest overgedaan worden omdat Authentik al herstart was voor de login. Oplossing: pas starten na de controle, en het bewijs uit Jellyfin Activiteit halen omdat `docker logs` niets toonde.
+- 2026-12-22 (027): Proxmox leek bereikbaar als Staff omdat de NetBird-tunnel (wt0) nog aan stond. Oplossing: netbird down, route controleren, opnieuw testen.

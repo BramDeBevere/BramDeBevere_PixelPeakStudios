@@ -808,3 +808,14 @@ Pc bramlaptop, Chrome incognito. Account pp-test-pending: actief, enkel pp-pendi
 - Jellyfin-SSO, map.pixelpeak.test en admin.pixelpeak.test: toegang geweigerd (waarneming student).
 - https://auth.pixelpeak.test/if/admin/: komt op /if/user/ met Geen beschikbare toepassingen, geen beheer (screenshot).
 - Niet getest met dit account: Minecraft. Het heeft geen Tailscale-identiteit en staat niet op de whitelist (zie VPN-03, sectie 13).
+
+## 44. SEC-02: beheerinterfaces als Staff en playtester (stap 027.2, 2026-12-22)
+
+Pc bramlaptop, PowerShell en Chrome. Er is niets aan de configuratie gewijzigd.
+
+- Profielen 3eeb en 2270: 100.123.3.121, 100.95.153.67 en 100.68.78.106 poort 22 via Tailscale: False.
+- Proxmox 10.20.27.8:8006 met NetBird aan (route wt0): True. Dat is de beheerderstoegang van de pc en telt niet als Staff-test.
+- Na netbird down (profiel 2270, route Wi-Fi): 8006 False. Daarna netbird up.
+- admin.pixelpeak.test als pp-test-playtester: Toestemming geweigerd (screenshot).
+
+Correctie op sectie 14: SEC-01 is daar niet bewezen. Er is niet met een Guest-client getest (issue T-01).

@@ -35,7 +35,8 @@ Via Traefik: `http://jellyfin.pixelpeak.test` (lokaal inloggen met gebruikersnaa
 
 - Bewezen (2026-12-10): lokale provider, wachtwoord ingesteld, beheerrechten, login slaagt zonder Authentik, gebruik is terug te vinden in Jellyfin (runbook sectie 30).
 - Bewezen (2026-12-11, na 023.6): lokale login via `http://jellyfin.pixelpeak.test`, Controlepaneel zichtbaar, Jellyfin-log `Authentication request for pp-jf-admin has succeeded` (11:24:33 UTC), Activiteit toont als bronadres edge01 (10.20.27.171, de proxy en niet de pc). Bewijs: runbook sectie 32.
-- Niet bewezen: het gedrag tijdens een echte uitval van Authentik (stap 026), het lockoutgedrag bij mislukte pogingen.
+- Bewezen (2026-12-22, stap 026): de lokale login werkt terwijl authentik-server gestopt is (runbook sectie 41). De `docker logs`-controle hierboven gaf die dag geen regel; controleer via Activiteit.
+- Niet bewezen: het lockoutgedrag bij mislukte pogingen.
 
 ## Onderhoud
 

@@ -33,7 +33,7 @@ staan in `START.md` sectie 4 — volg die strikt.
 - [x] 023 Jellyfin OIDC-koppeling met Authentik — versiekeuze opgelost op 2026-12-10: de student liet de AI de pluginversie kiezen (3.5.2.4, decisions-log #43, aanname, de docent moet nog bevestigen, zie 001.2); 023.1 t.e.m. 023.6 gedaan, afgerond 2026-12-11
 - [x] 024 Adminapp + forward auth + TOTP - afgerond 2026-12-22
 - [x] 025 Wereldkaart + forward auth + groep - afgerond 2026-12-22
-- [ ] 026 Fail-closed gedrag testen (FAIL-01)
+- [x] 026 Fail-closed gedrag testen (FAIL-01) - afgerond 2026-12-22
 - [ ] 027 Volledige testmatrix invullen (28 tests)
 - [ ] 028 Incidentrapport
 - [ ] 029 Risicoregister
@@ -514,10 +514,10 @@ Authentik-afhankelijkheid).
 **Voorwaarden:** 023, 024, 025.
 **Machine:** `media01` (Authentik stoppen) + testen vanaf `edge01`/pc.
 
-- [ ] 026.1 Authentik (of de outpost) tijdelijk stoppen, en voor elk van de drie beschermde diensten
+- [x] 026.1 (gedaan 2026-12-22, bewijs: runbook sectie 41) Authentik (of de outpost) tijdelijk stoppen, en voor elk van de drie beschermde diensten
       bevestigen dat nieuwe logins/toegang geweigerd worden (niet per ongeluk toegelaten).
-- [ ] 026.2 Bevestigen dat `join.pixelpeak.test` gewoon bereikbaar blijft tijdens die uitval.
-- [ ] 026.3 Authentik herstarten en bevestigen dat alles weer normaal werkt.
+- [x] 026.2 (gedaan 2026-12-22, bewijs: runbook sectie 41) Bevestigen dat `join.pixelpeak.test` gewoon bereikbaar blijft tijdens die uitval.
+- [x] 026.3 (gedaan 2026-12-22, bewijs: runbook sectie 41) Authentik herstarten en bevestigen dat alles weer normaal werkt.
 
 **Klaar als:** alle drie subtaken getest en gedocumenteerd zijn.
 **Bewijs/test-ID's:** FAIL-01.

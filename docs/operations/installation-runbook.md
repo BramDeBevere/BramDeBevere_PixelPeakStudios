@@ -773,3 +773,22 @@ Op media01 (10.20.27.172) authentik-server gestopt (de embedded outpost draait d
 - Tijdens de uitval, map.pixelpeak.test via Traefik met valse X-authentik-headers: 500, geen kaart.
 - Na de start: authentik-server healthy en de kaart weer zichtbaar (waarneming student).
 - Niet vastgelegd: wat een al aangemelde browsersessie tijdens de uitval toonde. Uitval van enkel de database of de worker is niet getest.
+
+
+## 41. Fail-closed test bij uitval van Authentik (stap 026, FAIL-01, 2026-12-22)
+
+Machines: `media01` (10.20.27.172), Traefik op `edge01` (10.20.27.171) en de pc `bramlaptop`. Uitval: `sudo docker compose stop authentik-server` (de embedded outpost draait daarin). Er is niets aan de configuratie gewijzigd.
+
+| Test | Tijdens de uitval | Na herstart |
+|---|---|---|
+| Nieuwe Jellyfin-SSO-login (`/sso/OID/start/authentik`, nieuw incognitovenster) | `Error processing request.`, geen inlogscherm, geen bibliotheek | `pp-test-media` ziet `pp-testmedia` |
+| `admin.pixelpeak.test` (curl zonder sessie, Host-header naar edge01) | 500 | `pp-test-itadmin` ziet de adminapp met `pp-it-admins` |
+| `map.pixelpeak.test` (idem) | 500 | `pp-test-map` ziet de kaart |
+| `join.pixelpeak.test` (idem) | 200 | niet opnieuw getest |
+
+**Break-glass.** In een aparte uitval (authentik-server gestopt om 11:58:51 UTC, 12:58:51 lokaal, en pas na de controle weer gestart) slaagde de lokale login van `pp-jf-admin` via `http://jellyfin.pixelpeak.test` en was het Controlepaneel zichtbaar. Jellyfin, Activiteit: `pp-jf-admin successfully authenticated`, 12:59, IP 10.20.27.171 (edge01).
+
+**Beperkingen**
+- De gefilterde `docker logs jellyfin` op `pp-jf-admin` gaf geen regel, ook niet met `--since 30m`, hoewel Activiteit een login toonde. Oorzaak niet onderzocht.
+- Bestaande sessies tijdens de uitval zijn in deze test niet bekeken (adminapp: zie sectie 36).
+- Uitval van enkel de database of de worker is niet getest. Het Tailscale-pad is niet getest.

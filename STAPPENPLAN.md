@@ -35,7 +35,7 @@ staan in `START.md` sectie 4 — volg die strikt.
 - [x] 025 Wereldkaart + forward auth + groep - afgerond 2026-12-22
 - [x] 026 Fail-closed gedrag testen (FAIL-01) - afgerond 2026-12-22
 - [x] 027 Volledige testmatrix invullen (28 tests) - afgerond 2026-12-22 (27 PASS, SEC-01 BLOCKED, issue T-01)
-- [ ] 028 Incidentrapport
+- [x] 028 Incidentrapport - afgerond 2026-12-22
 - [ ] 029 Risicoregister
 - [ ] 030 Architectuurschema
 - [ ] 031 Procesdossier afwerken
@@ -555,11 +555,11 @@ issue) en negatieve tests even zorgvuldig gedocumenteerd zijn als positieve.
 **Voorwaarden:** geen harde afhankelijkheid, maar best na 014 (zie hieronder).
 **Machine:** n.v.t. (documentatie), gebaseerd op een echt voorgevallen probleem.
 
-- [ ] 028.1 **Sterke kandidaat:** het backendisolatie-probleem uit stap 014 (poort 8081 blokkeerde ook
+- [x] 028.1 (gedaan 2026-12-22: stap 014 gekozen) **Sterke kandidaat:** het backendisolatie-probleem uit stap 014 (poort 8081 blokkeerde ook
       toegelaten verkeer) is een echt, meerlaags probleem (Docker DNAT vs iptables-keten vs conntrack) en
       leent zich uitstekend als incidentrapport, mits het uiteindelijk is opgelost en de echte oorzaak
       bekend is. Gebruik dat als basis, tenzij zich onderweg een ander, leerrijker incident voordoet.
-- [ ] 028.2 Rapport opstellen met de negen verplichte onderdelen: symptoom/impact, verwachte werking,
+- [x] 028.2 (gedaan 2026-12-22: docs/operations/incident-report.md) Rapport opstellen met de negen verplichte onderdelen: symptoom/impact, verwachte werking,
       hypothesen in logische volgorde, gebruikte commando's/logs/events, root cause, oplossing, postchecks,
       preventieve maatregel, preventieve opvolging.
 

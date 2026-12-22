@@ -576,7 +576,7 @@ probleem is gebaseerd (geen secrets/gevoelige logs).
 **Voorwaarden:** goed zicht op de hele opzet, dus laat dit vrij laat in het project.
 **Machine:** n.v.t.
 
-- [ ] 029.1 Risico's inventariseren (bv. solo-uitvoering/tijdsdruk, single point of failure Authentik,
+- [x] 029.1 Risico's inventariseren (bv. solo-uitvoering/tijdsdruk, single point of failure Authentik,
       geen TLS tenzij bonus opgepakt, beperkte testdekking van sommige padanalyses, enz.).
 - [ ] 029.2 Per risico: impact, kans, eventuele mitigatie of bewuste aanvaarding.
 

@@ -533,7 +533,7 @@ uitvoerder, precondities + identiteit, actie, verwacht resultaat, werkelijk resu
 **Voorwaarden:** alle voorgaande teststappen (vooral 014 t.e.m. 026) moeten hun bewijs al verzameld hebben.
 **Machine:** geen (documentatiewerk), bewijs komt van eerdere stappen.
 
-- [ ] 027.1 Alle 28 test-ID's (zie lijst hieronder) overnemen met het bewijs dat in eerdere stappen is
+- [x] 027.1 Alle 28 test-ID's (zie lijst hieronder) overnemen met het bewijs dat in eerdere stappen is
       verzameld.
 - [ ] 027.2 Voor elke test die nog FAIL/BLOCKED is: een issue/notitie maken en terugkoppelen naar de
       bijbehorende stap hierboven.

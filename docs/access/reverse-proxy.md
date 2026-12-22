@@ -47,18 +47,12 @@ Static config in het kort:
 | `auth` | `Host(auth.pixelpeak.test)` | `web` | `auth-svc` -> `http://10.20.27.172:9000` (media01) | geen forward auth (dit is de Authentik-loginpagina zelf); backendpoort 9000 enkel bereikbaar vanaf edge01 (DOCKER-USER) | voorbereidend op 023 (OIDC) en 024/025 |
 | `auth-secure` | `Host(auth.pixelpeak.test)` | `websecure` (TLS, certificaat van de PixelPeak Lab CA) | `auth-svc` -> `http://10.20.27.172:9000` (media01) | TLS-terminatie op Traefik, geen forward auth (de loginpagina zelf); nodig omdat de Jellyfin SSO-plugin een http-endpoint weigert (decisions-log #44) | voorbereidend op 023 (OIDC), runbook sectie 28 |
 | `jellyfin` | `Host(jellyfin.pixelpeak.test)` | `web` | `jellyfin-svc` -> `http://10.20.27.172:8096` (media01) | geen Traefik-login; Jellyfin-login via Authentik OIDC (plugin) en alleen `pp-media-users`; backendpoort 8096 afgeschermd met DOCKER-USER, enkel edge01 (023.6, PRX-02, runbook sectie 32) | JEL-01, JEL-02 |
-| `admin` en `admin-outpost` | `Host(admin.pixelpeak.test)` (outpostpad /outpost.goauthentik.io/, priority 100) | `web` | `admin-svc` -> `http://10.20.27.172:8083` (media01) | Authentik forward auth via middleware `admin-auth` naar de outpost op 10.20.27.172:9000; groep pp-it-admins; TOTP volgt in 024.3 | IAM-01 (groepsdeel), 024.2 |
+| `admin` en `admin-outpost` | `Host(admin.pixelpeak.test)` (outpostpad /outpost.goauthentik.io/, priority 100) | `web` | `admin-svc` -> `http://10.20.27.172:8083` (media01) | Authentik forward auth via middleware `admin-auth` naar de outpost op 10.20.27.172:9000; groep pp-it-admins; TOTP als step-up MFA (024.3); zelf aangeleverde identity-headers omzeilen de login niet (024.4) | IAM-01, IAM-02 |
 
 De backendpoort 8081 op media01 is enkel bereikbaar vanaf edge01 (DOCKER-USER-regels, recept in
 `docs/operations/installation-runbook.md` sectie 12, oorzaak en fix in decisions-log #19 en #20).
 De backendpoort 8082 op game01 (wereldkaart) is gebonden op het labadres van game01 en sinds 2026-12-08 enkel bereikbaar vanaf edge01 (zelfde DOCKER-USER-techniek, runbook sectie 15, decisions-log #29).
 Andere bronnen krijgen een timeout, de route via Traefik (`map.pixelpeak.test`) blijft werken.
-
-### Gepland (nog niet gebouwd)
-
-| Hostname | Dienst | Gepland in stap | Beveiliging volgens de opdracht |
-|---|---|---|---|
-| `admin.pixelpeak.test` | Adminapp op media01 | 024.2 gedaan, zie Actief (TOTP 024.3) | forward auth + `pp-it-admins` + TOTP |
 
 Dit overzicht moet bij elke nieuwe route in dezelfde stap worden bijgewerkt.
 
@@ -93,6 +87,6 @@ Dit overzicht moet bij elke nieuwe route in dezelfde stap worden bijgewerkt.
   over HTTP op `web`. TLS is bonus (sectie 13 van de opdracht).
 - **Geen centrale security headers:** eis 6.5 vraagt dit "waar ze de applicatie niet breken". Nog niet
   geconfigureerd.
-- **Geen forward auth/outpost-route:** volgt met Authentik (stappen 019, 024, 025).
+- **Forward auth enkel voor `admin`:** `map` volgt in stap 025.
 - **Geen aparte WebSocket-/forwarded-headerconfiguratie voor Jellyfin:** de route staat er (023.2), login en afspelen werken zonder; WebSocket-functies zijn niet apart getest.
 - **Lab-pad (10.20.27.171) alleen vanaf edge01 zelf getest;** het tailnetpad is ook vanaf bramlaptop getest.

@@ -95,3 +95,7 @@ Korte en simpele lijst. Per punt: wat gebeurde er, en wat was de oplossing. Voor
 
 - **Probleem:** in de gebruikersinstellingen heet het tabblad Credentials (met kopje MFA-apparaten en knop Inschrijven), niet MFA Devices. **Oplossing:** via Credentials > Inschrijven het TOTP-apparaat aangemaakt.
 - **Probleem:** de adminapp-log gaf na de test geen regel voor pp-test-itadmin. **Oplossing:** geen, onverklaard; het bewijs komt uit de Authentik-events (runbook sectie 34).
+
+## Stap 024.4: header-spoofing
+
+- **Probleem:** de adminapp-log bleef opnieuw leeg. **Oplossing:** geen, onverklaard; het bewijs is de getoonde headertabel (runbook sectie 35).

@@ -701,3 +701,19 @@ Foutmelding in de browser: Invalid Token. Please ensure the time on your device 
 - Adminapp-log: `docker logs adminapp --since 30m | grep -v healthz` gaf om ongeveer 11:33 niets, terwijl de pagina getoond werd; een eerder `--since 60m` gaf ook niets. Onverklaard (⚠), dus geen adminapp-logbewijs voor deze test.
 - Not configured action Deny is gelezen maar niet getest (geen gebruiker zonder TOTP-apparaat geprobeerd).
 - IAM-01: het groepsdeel is bewezen in sectie 33, het TOTP-deel hier. De volledige testmatrix volgt in 027.
+
+## 35. Header-spoofingtest op de adminapp (stap 024.4, IAM-02, 2026-12-22)
+
+Machines: de pc `bramlaptop`, `edge01` (10.20.27.171, Traefik) en `media01` (10.20.27.172, adminapp). Er is niets aan de configuratie gewijzigd.
+
+| Test | Actie vanaf de pc | Resultaat |
+|---|---|---|
+| Zonder login | curl.exe naar 10.20.27.171 met Host admin.pixelpeak.test, X-Authentik-Username akadmin en X-Authentik-Groups pp-it-admins | 302 naar https://auth.pixelpeak.test/application/o/authorize/, geen toegang |
+| Traefik omzeilen | dezelfde headers rechtstreeks naar 10.20.27.172:8083 | geen antwoord, exitcode 28 |
+| Met geldige login (pp-test-itadmin, incognito) | fetch in de Chrome-console met X-Authentik-Username akadmin en X-Authentik-Groups nep-groep | adminapp ontving pp-test-itadmin en pp-it-admins |
+
+Conclusie: de zelf aangeleverde waarden omzeilen de login niet en komen niet bij de adminapp aan. De backend gaf vanaf de pc rechtstreeks geen antwoord.
+
+**Beperkingen**
+- Enkel de headers voor gebruikersnaam en groepen zijn vervalst. De andere headers zijn niet getest, ook geen X-Authentik-headers die niet in authResponseHeaders staan.
+- `sudo docker logs adminapp --since 30m 2>&1 | grep -v healthz` op media01 gaf niets, dus geen logbewijs. Oorzaak onbekend.

@@ -1,10 +1,10 @@
 # Acceptatietests (stap 027)
 
 Centrale testmatrix volgens opdracht sectie 7. Uitvoerder van alle tests: Bram De Bevere (solo).
-Samengesteld op 2026-12-22 uit het eerder verzamelde bewijs; er zijn hiervoor geen tests opnieuw uitgevoerd.
+Samengesteld op 2026-12-22 uit het eerder verzamelde bewijs; er zijn hiervoor geen tests opnieuw uitgevoerd. VPN-01 en VPN-04 zijn daarna op 2026-12-22 uitgevoerd.
 BLOCKED betekent hier: nog niet (volledig) uitgevoerd, zie het issue.
 
-**Stand:** 23 PASS, 0 FAIL, 5 BLOCKED (samen 28).
+**Stand:** 25 PASS, 0 FAIL, 3 BLOCKED (samen 28).
 
 ## Overzicht
 
@@ -14,10 +14,10 @@ BLOCKED betekent hier: nog niet (volledig) uitgevoerd, zie het issue.
 | SEC-01 | negatief | BLOCKED | T-01 |
 | SEC-02 | negatief | BLOCKED | T-02 |
 | MGT-01 | positief | PASS | - |
-| VPN-01 | positief | BLOCKED | T-03 |
+| VPN-01 | positief | PASS | - |
 | VPN-02 | positief | PASS | - |
 | VPN-03 | negatief | PASS | - |
-| VPN-04 | gelaagd | BLOCKED | T-03 |
+| VPN-04 | gelaagd | PASS | - |
 | DNS-01 | positief | PASS | - |
 | PRX-01 | positief | PASS | - |
 | PRX-02 | negatief | PASS | - |
@@ -79,15 +79,14 @@ BLOCKED betekent hier: nog niet (volledig) uitgevoerd, zie het issue.
 - Werkelijk: Beheer via SSH werkt op de drie VM's; tegentest geeft Permission denied (publickey)
 - Bewijs: docs/operations/installation-runbook.md sectie 6
 
-### VPN-01 (BLOCKED)
+### VPN-01 (PASS)
 
-- Datum: -
-- Identiteit en precondities: pp-test-media, extern pad via Tailscale
-- Actie: Jellyfin openen via Traefik over Tailscale
+- Datum: 2026-12-22
+- Identiteit en precondities: pp-test-media op Tailscale-profiel 3eeb (bram.de.bevere@gmail.com)
+- Actie: Jellyfin openen via Traefik over Tailscale en aanmelden
 - Verwacht: Bereikbaar, en nog altijd login via Authentik
-- Werkelijk: Nog niet als zodanig uitgevoerd: bij JEL-01 is het netwerkpad niet vastgelegd
-- Bewijs: -
-- Issue: T-03
+- Werkelijk: jellyfin.pixelpeak.test wijst naar 100.123.3.121 via de Tailscale-adapter, curl 302; om 13:10:31 login en 13:10:32 authorize_application (pp-jellyfin); video speelt
+- Bewijs: docs/operations/installation-runbook.md sectie 42
 
 ### VPN-02 (PASS)
 
@@ -107,15 +106,14 @@ BLOCKED betekent hier: nog niet (volledig) uitgevoerd, zie het issue.
 - Werkelijk: game01 niet in tailscale status, 25565 False
 - Bewijs: docs/operations/installation-runbook.md sectie 13, docs/access/tailscale-policy.md
 
-### VPN-04 (BLOCKED)
+### VPN-04 (PASS)
 
-- Datum: 2026-12-10 (deels)
-- Identiteit en precondities: Playtester via Tailscale; pp-test-playtester
+- Datum: 2026-12-22
+- Identiteit en precondities: pp-test-playtester op Tailscale-profiel 2270 (BramDeBevere@github)
 - Actie: Via de proxy Jellyfin openen en SSH zonder geldig account en sleutel proberen
 - Verwacht: Proxy bereikbaar, Authentik weigert Jellyfin, SSH weigert
-- Werkelijk: Weigering door Authentik (JEL-02) en SSH-weigering zonder sleutel zijn apart gezien; dat de playtester de proxy via Tailscale bereikte is niet vastgelegd
-- Bewijs: docs/operations/installation-runbook.md sectie 6 en 28
-- Issue: T-03
+- Werkelijk: Proxy bereikbaar via Tailscale (302); Authentik: Toestemming geweigerd; 100.123.3.121:22 False; SSH naar 10.20.27.171 (labpad) zonder sleutel en met onbekende gebruiker: Permission denied (publickey)
+- Bewijs: docs/operations/installation-runbook.md sectie 42
 
 ### DNS-01 (PASS)
 
@@ -299,12 +297,12 @@ BLOCKED betekent hier: nog niet (volledig) uitgevoerd, zie het issue.
 - Werkelijk: 25565 False; 25575 nergens bereikbaar
 - Bewijs: docs/operations/installation-runbook.md secties 13 en 14
 
-## Open issues
+## Issues
 
 | Issue | Tests | Wat ontbreekt of afwijkt | Terug naar stap |
 |---|---|---|---|
 | T-01 | SEC-01 | Geen bevestigde Guest-client (open vraag 5 aan de docent). SSH is via het labpad op netwerkniveau bereikbaar; runbook sectie 14 noemt SEC-01 toch gedekt | 016 |
 | T-02 | SEC-02 | Proxmox 8006 nooit getest, labpad voor Staff niet getest | 016 |
-| T-03 | VPN-01, VPN-04 | Jellyfin via Tailscale met vastgelegd netwerkpad nog uit te voeren | 023 |
+| T-03 | VPN-01, VPN-04 | Opgelost op 2026-12-22 (runbook sectie 42) | 023 |
 | T-04 | IAM-05 | Pending-account opnieuw testen tegen Jellyfin, kaart en adminapp | 020 |
 | T-05 | IAM-06 | Jellyfin-aanmelding blijft na deactivatie; intrekken via het Dashboard niet getest | 023 |

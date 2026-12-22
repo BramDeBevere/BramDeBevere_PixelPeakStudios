@@ -792,3 +792,11 @@ Machines: `media01` (10.20.27.172), Traefik op `edge01` (10.20.27.171) en de pc 
 - De gefilterde `docker logs jellyfin` op `pp-jf-admin` gaf geen regel, ook niet met `--since 30m`, hoewel Activiteit een login toonde. Oorzaak niet onderzocht.
 - Bestaande sessies tijdens de uitval zijn in deze test niet bekeken (adminapp: zie sectie 36).
 - Uitval van enkel de database of de worker is niet getest. Het Tailscale-pad is niet getest.
+
+## 42. VPN-01 en VPN-04 via Tailscale (stap 027.2, 2026-12-22)
+
+Pc bramlaptop, PowerShell en Chrome incognito. Er is niets aan de configuratie gewijzigd.
+
+- VPN-01, profiel 3eeb (bram.de.bevere@gmail.com): jellyfin.pixelpeak.test wijst naar 100.123.3.121, route via de adapter Tailscale, curl 302. SSO-login pp-test-media, video speelt. Authentik-events (lokale tijd): 13:10:31 login, 13:10:32 authorize_application (pp-jellyfin).
+- VPN-04, profiel 2270 (BramDeBevere@github): zelfde naam en route via Tailscale, curl 302. pp-test-playtester krijgt Toestemming geweigerd (gezien op screenshot). Test-NetConnection 100.123.3.121 -Port 22 geeft False.
+- VPN-04, SSH: naar 10.20.27.171 (labpad), met PubkeyAuthentication=no en met gebruiker onbekend: beide Permission denied (publickey).

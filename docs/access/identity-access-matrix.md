@@ -10,7 +10,7 @@ Authentik-groepen regelen enkel de toegang tot webdiensten achter Authentik (Jel
 
 | Groep | Mag (bedoeld) | Mag nooit | Afdwinging | Test-ID's | Bewijsstatus op 2026-12-09 |
 |---|---|---|---|---|---|
-| `pp-pending-players` | niets | Jellyfin, kaart, Minecraft, beheer | Account is inactief tot een IT-beheerder het activeert, geen applicatie gebonden | IAM-05 | Bewezen voor inloggen (inactief) en beheer (runbook sectie 19). Jellyfin, kaart, adminapp en Minecraft volgen in 023 tot en met 025 |
+| `pp-pending-players` | niets | Jellyfin, kaart, Minecraft, beheer | Account is inactief tot een IT-beheerder het activeert, geen applicatie gebonden | IAM-05 | Bewezen voor inloggen (inactief) en beheer (runbook sectie 19). Jellyfin, kaart en adminapp geweigerd op 2026-12-22 (runbook sectie 43); Minecraft niet met dit account getest |
 | `pp-playtesters` | Minecraft-playtester (de toelating zelf loopt via de Tailscale-groep en de whitelist, niet via deze groep) | Jellyfin, kaart, beheer | Geen enkele applicatie is aan deze groep gebonden | JEL-02, MAP-02, MC-01 | JEL-02 bewezen op 2026-12-10: Authentik weigert `pp-test-playtester` voor `pp-jellyfin` (Toestemming geweigerd), er is geen Jellyfin-gebruiker aangemaakt. De weigering komt van de binding; de rolcontrole in de plugin is niet apart getest. MAP-02 bewezen op 2026-12-22 (runbook sectie 38) |
 | `pp-map-viewers` | wereldkaart op `map.pixelpeak.test` | Jellyfin, Minecraft, beheer | Traefik forward auth met Authentik-outpost op edge01 (stap 025) | MAP-01, MAP-02, MAP-03 | Forward auth gebouwd in 025.1 (runbook sectie 37), MAP-01 en MAP-02 bewezen op 2026-12-22 (runbook sectie 38). MAP-03 volledig bewezen (runbook sectie 15 en 39). Het netwerkdeel van MAP-03 is bewezen (runbook sectie 15) |
 | `pp-media-users` | Jellyfin | kaart, Minecraft, beheer | Authentik-binding van applicatie `pp-jellyfin` aan deze groep (023.2) plus rolcontrole in de Jellyfin SSO-plugin (Roles `pp-media-users`, Role Claim `groups`) | JEL-01, JEL-02 | JEL-01 bewezen op 2026-12-10: login via Authentik, enkel bibliotheek `pp-testmedia`, afspelen gelukt (runbook sectie 28). Logout, sessies en audit volgen in 023.3 en 023.5. De pluginversie is een aanname, de docent moet bevestigen |
@@ -20,7 +20,7 @@ Opmerking: eis 6.10 laat ook `pp-it-admins` toe op de kaart, indien gemotiveerd.
 
 ## Testidentiteiten
 
-Alle vijf zijn Internal User. Vier hebben nog geen wachtwoord, `pp-test-media` wel (gezet in 021.3, enkel bij de student, decisions-log #33 en #39).
+Alle vijf zijn Internal User en hebben intussen een wachtwoord, enkel bij de student (decisions-log #33 en #39).
 
 | Gebruiker | Groep | Bewijst | Test-ID's |
 |---|---|---|---|

@@ -800,3 +800,11 @@ Pc bramlaptop, PowerShell en Chrome incognito. Er is niets aan de configuratie g
 - VPN-01, profiel 3eeb (bram.de.bevere@gmail.com): jellyfin.pixelpeak.test wijst naar 100.123.3.121, route via de adapter Tailscale, curl 302. SSO-login pp-test-media, video speelt. Authentik-events (lokale tijd): 13:10:31 login, 13:10:32 authorize_application (pp-jellyfin).
 - VPN-04, profiel 2270 (BramDeBevere@github): zelfde naam en route via Tailscale, curl 302. pp-test-playtester krijgt Toestemming geweigerd (gezien op screenshot). Test-NetConnection 100.123.3.121 -Port 22 geeft False.
 - VPN-04, SSH: naar 10.20.27.171 (labpad), met PubkeyAuthentication=no en met gebruiker onbekend: beide Permission denied (publickey).
+
+## 43. IAM-05: pending-account tegen alle beschermde diensten (stap 027.2, 2026-12-22)
+
+Pc bramlaptop, Chrome incognito. Account pp-test-pending: actief, enkel pp-pending-players (gecontroleerd door de student). Enige wijziging: de student stelde een wachtwoord in.
+
+- Jellyfin-SSO, map.pixelpeak.test en admin.pixelpeak.test: toegang geweigerd (waarneming student).
+- https://auth.pixelpeak.test/if/admin/: komt op /if/user/ met Geen beschikbare toepassingen, geen beheer (screenshot).
+- Niet getest met dit account: Minecraft. Het heeft geen Tailscale-identiteit en staat niet op de whitelist (zie VPN-03, sectie 13).

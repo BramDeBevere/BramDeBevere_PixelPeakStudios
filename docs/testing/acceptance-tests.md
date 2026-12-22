@@ -1,10 +1,10 @@
 # Acceptatietests (stap 027)
 
 Centrale testmatrix volgens opdracht sectie 7. Uitvoerder van alle tests: Bram De Bevere (solo).
-Samengesteld op 2026-12-22 uit het eerder verzamelde bewijs; er zijn hiervoor geen tests opnieuw uitgevoerd. VPN-01 en VPN-04 zijn daarna op 2026-12-22 uitgevoerd.
+Samengesteld op 2026-12-22 uit het eerder verzamelde bewijs; er zijn hiervoor geen tests opnieuw uitgevoerd. VPN-01, VPN-04 en IAM-05 zijn daarna op 2026-12-22 uitgevoerd.
 BLOCKED betekent hier: nog niet (volledig) uitgevoerd, zie het issue.
 
-**Stand:** 25 PASS, 0 FAIL, 3 BLOCKED (samen 28).
+**Stand:** 26 PASS, 0 FAIL, 2 BLOCKED (samen 28).
 
 ## Overzicht
 
@@ -30,7 +30,7 @@ BLOCKED betekent hier: nog niet (volledig) uitgevoerd, zie het issue.
 | IAM-02 | negatief | PASS | - |
 | IAM-03 | enrollment | PASS | - |
 | IAM-04 | negatief | PASS | - |
-| IAM-05 | least privilege | BLOCKED | T-04 |
+| IAM-05 | least privilege | PASS | - |
 | IAM-06 | lifecycle | PASS | T-05 |
 | MAP-01 | positief | PASS | - |
 | MAP-02 | negatief | PASS | - |
@@ -223,15 +223,14 @@ BLOCKED betekent hier: nog niet (volledig) uitgevoerd, zie het issue.
 - Werkelijk: Alle drie geweigerd, geen extra account
 - Bewijs: docs/operations/installation-runbook.md sectie 19
 
-### IAM-05 (BLOCKED)
+### IAM-05 (PASS)
 
-- Datum: 2026-12-09 (deels)
-- Identiteit en precondities: Pending-account
-- Actie: Jellyfin, kaart, Minecraft en beheer proberen
-- Verwacht: Alles geweigerd
-- Werkelijk: Inactief: login mislukt. Tijdelijk actief: geen beheer en geen applicaties, maar toen bestonden er nog geen applicaties. Niet herhaald sinds Jellyfin, kaart en adminapp bestaan
-- Bewijs: docs/operations/installation-runbook.md secties 19 en 20
-- Issue: T-04
+- Datum: 2026-12-22 (eerder deels 2026-12-09)
+- Identiteit en precondities: pp-test-pending: actief, enkel pp-pending-players. Ingeschreven pending-accounts zijn daarnaast inactief
+- Actie: Aanmelden bij Jellyfin, daarna kaart, adminapp en Authentik-beheer openen
+- Verwacht: Geen Jellyfin-, kaart-, Minecraft- of beheerrechten
+- Werkelijk: Jellyfin, kaart en adminapp: toegang geweigerd; /if/admin/ komt op het gebruikersdashboard met Geen beschikbare toepassingen. Minecraft niet met dit account getest: het heeft geen Tailscale-identiteit en staat niet op de whitelist (zie VPN-03)
+- Bewijs: docs/operations/installation-runbook.md secties 19 en 43
 
 ### IAM-06 (PASS)
 
@@ -304,5 +303,5 @@ BLOCKED betekent hier: nog niet (volledig) uitgevoerd, zie het issue.
 | T-01 | SEC-01 | Geen bevestigde Guest-client (open vraag 5 aan de docent). SSH is via het labpad op netwerkniveau bereikbaar; runbook sectie 14 noemt SEC-01 toch gedekt | 016 |
 | T-02 | SEC-02 | Proxmox 8006 nooit getest, labpad voor Staff niet getest | 016 |
 | T-03 | VPN-01, VPN-04 | Opgelost op 2026-12-22 (runbook sectie 42) | 023 |
-| T-04 | IAM-05 | Pending-account opnieuw testen tegen Jellyfin, kaart en adminapp | 020 |
+| T-04 | IAM-05 | Opgelost op 2026-12-22 (runbook sectie 43) | 020 |
 | T-05 | IAM-06 | Jellyfin-aanmelding blijft na deactivatie; intrekken via het Dashboard niet getest | 023 |

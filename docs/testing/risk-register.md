@@ -22,3 +22,36 @@
 | R-16 | authentik_host van de outpost is via een directe SQL-update gezet en zo niet reproduceerbaar uit de configuratie | decisions-log #46 |
 | R-17 | dnsmasq-lab en dnsmasq-ts botsen op hetzelfde pidbestand bij gelijktijdige herstart | STATUS.md punt 1 |
 | R-18 | Niet alle paden zijn getest, onder meer het Tailscale-pad naar admin.pixelpeak.test | STATUS.md |
+
+## Beoordeling (029.2)
+
+Schaal: laag, middel, hoog. De inschatting geldt voor dit labproject. "Voorstel" is niet uitgevoerd.
+
+| ID | Impact | Kans | Keuze | Bestaande maatregel of voorstel |
+|---|---|---|---|---|
+| R-01 | middel | hoog | beperken | Aannames staan gedocumenteerd. Voorstel: vragen aan de docent sturen |
+| R-02 | hoog | middel | aanvaarden | Fail-closed getest (stap 026), break-glass voor Jellyfin. Voorstel productie: redundante IdP en database |
+| R-03 | hoog | laag | aanvaarden | Configuratie staat in Git. Voorstel productie: tweede proxy en DNS |
+| R-04 | hoog | laag | aanvaarden | Opgelegd door het labbudget. Voorstel productie: cluster met minstens drie nodes |
+| R-05 | hoog | middel | beperken | Voorstel: periodieke back-up buiten de host met een geteste restore |
+| R-06 | hoog | laag | aanvaarden | Tailscale versleutelt het VPN-pad, het labpad niet. Voorstel: TLS op alle routes |
+| R-07 | middel | laag | aanvaarden | Sleutels buiten Git. Voorstel: CA vertrouwen op clients en vernieuwen voor 2027-12-10 |
+| R-08 | middel | middel | beperken | Voorstel: bij offboarding ook de Jellyfin-aanmelding intrekken (nog niet getest) |
+| R-09 | middel | middel | beperken | SSH is sleutel-only (getest). Voorstel: SSH beperken tot beheeradressen zodra de Guest-client bekend is |
+| R-10 | laag | middel | aanvaarden | Online-mode en whitelist actief, RCON dicht |
+| R-11 | hoog | laag | aanvaarden | Wachtwoord enkel bij de student, poort 8096 enkel bereikbaar vanaf edge01 |
+| R-12 | middel | hoog | aanvaarden | Authentik-events bewaren de logins. Voorstel: trusted proxy in Jellyfin en centrale logging |
+| R-13 | middel | middel | aanvaarden | Versie vastgepind en login getest. Voorstel: meldingen onderzoeken, bevestiging docent |
+| R-14 | middel | middel | beperken | Vaste versies geven reproduceerbaarheid. Voorstel: maandelijks updates nakijken en testen |
+| R-15 | hoog | laag | beperken | Niet in Git, rechten 600 op de .env van media01. Voorstel: wachtwoordkluis met back-up |
+| R-16 | middel | laag | aanvaarden | Vastgelegd in decisions-log #46. Voorstel: via de interface of een blueprint beheren |
+| R-17 | laag | middel | aanvaarden | systemd herstart de tweede instantie vanzelf. Voorstel: eigen pid-file per instantie |
+| R-18 | middel | laag | aanvaarden | De verplichte tests staan in acceptance-tests.md. Voorstel: resterende paden testen |
+
+## Grootste restrisico's
+
+1. R-05: er is geen back-up, dus dataverlies is blijvend.
+2. R-02: uitval van Authentik blokkeert alle SSO-logins.
+3. R-08: een gedeactiveerde gebruiker kan in een lopende Jellyfin-sessie blijven kijken.
+
+De uitzondering op SEC-01 voor poort 25565 (zones-access-matrix.md) is herbekeken als R-10 en blijft aanvaard.

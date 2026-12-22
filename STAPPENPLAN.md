@@ -36,7 +36,7 @@ staan in `START.md` sectie 4 — volg die strikt.
 - [x] 026 Fail-closed gedrag testen (FAIL-01) - afgerond 2026-12-22
 - [x] 027 Volledige testmatrix invullen (28 tests) - afgerond 2026-12-22 (27 PASS, SEC-01 BLOCKED, issue T-01)
 - [x] 028 Incidentrapport - afgerond 2026-12-22
-- [ ] 029 Risicoregister
+- [x] 029 Risicoregister - afgerond 2026-12-22
 - [ ] 030 Architectuurschema
 - [ ] 031 Procesdossier afwerken
 - [ ] 032 Bijdrage- en reflectienota
@@ -578,7 +578,7 @@ probleem is gebaseerd (geen secrets/gevoelige logs).
 
 - [x] 029.1 Risico's inventariseren (bv. solo-uitvoering/tijdsdruk, single point of failure Authentik,
       geen TLS tenzij bonus opgepakt, beperkte testdekking van sommige padanalyses, enz.).
-- [ ] 029.2 Per risico: impact, kans, eventuele mitigatie of bewuste aanvaarding.
+- [x] 029.2 Per risico: impact, kans, eventuele mitigatie of bewuste aanvaarding.
 
 **Klaar als:** het document een redelijke, eerlijke set risico's bevat, niet enkel triviale.
 **Bestanden om bij te werken:** `docs/testing/risk-register.md` (nieuw).

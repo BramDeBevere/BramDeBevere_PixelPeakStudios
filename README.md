@@ -4,7 +4,7 @@ Integratieopdracht Enterprise Networking: een enterprise-labomgeving voor een ga
 gebouwd op Proxmox (drie Debian-VM's: `edge01`, `media01`, `game01`) met Tailscale, Docker/Compose,
 Traefik, Jellyfin, Minecraft en centrale identiteit via Authentik.
 
-Dit project wordt solo uitgevoerd (zie `docs/architecture/decisions/` voor de motivatie en het akkoord van de docent).
+Dit project wordt solo uitgevoerd. Volgens de student liet de docent de keuze vrij (decisions-log #50).
 
 ## Structuur
 

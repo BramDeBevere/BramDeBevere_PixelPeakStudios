@@ -8,7 +8,7 @@ staan in `START.md` sectie 4 — volg die strikt.
 
 ## Afvinklijst (uitvoeringsvolgorde — altijd het eerste niet-afgevinkte nummer doen)
 
-- [x] 001 Scope en toestemming — GEBLOKKEERD (deels): 001.2 wacht op de docent, rest gedaan
+- [x] 001 Scope en toestemming — GEBLOKKEERD (deels): 001.2: enkel de deadline is onbekend, rest gedaan
 - [x] 002 Proxmox-basis en IP-plan
 - [x] 003 edge01 — VM en baseline
 - [x] 004 media01 — VM en baseline
@@ -55,7 +55,7 @@ docent stellen.
 
 - [x] 001.1 Solo-aanpak gedocumenteerd als bewuste aanname (zie decisions-log #11, #10).
 - [ ] 001.2 Student stuurt de 7 open vragen uit `STATUS.md` naar de docent en verwerkt het antwoord hier en
-      in `STATUS.md`/decisions-log. **GEBLOKKEERD: wacht op antwoord docent.**
+      in `STATUS.md`/decisions-log. **Keuzes gemaakt op 2026-12-27 (decisions-log #50); enkel de deadline is nog onbekend.**
 
 **Klaar als:** antwoord van de docent op alle 7 vragen is verwerkt in `STATUS.md` (open vragen verwijderd/
 beantwoord) en waar relevant in decisions-log.

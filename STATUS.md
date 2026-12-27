@@ -66,7 +66,7 @@ Dit bestand is de actuele waarheid. Bij twijfel: dit bestand en de rest van de r
 ## Open problemen (belangrijkste eerst)
 
 1. **dnsmasq-lab en dnsmasq-ts botsen bij gelijktijdige (her)start** op hetzelfde pidbestand `/var/run/dnsmasq.pid`: de tweede instantie faalt een seconde en systemd start hem vanzelf opnieuw. Gezien op 2026-12-07, geen blijvende schade. Oplossing: een eigen `pid-file` per instantie in de twee conf-bestanden en services, nog niet gedaan.
-2. **Openstaande vragen aan de docent** (nog niet gesteld/beantwoord — zie hieronder). Tot een antwoord binnen is, werkt het project verder op basis van gedocumenteerde aannames.
+2. **Deadline onbekend.** De andere vragen zijn beslist (decisions-log #50). SEC-01 blijft BLOCKED: SSH is via het labnetwerk bereikbaar, een firewallregel en test ontbreken nog.
 
 3. **Klokverschil tussen media01 en de pc:** het Authentik-dashboard (2026-12-09) toont de waarschuwing "Server en client liggen meer dan 5 seconden uit elkaar". Gecontroleerd op 2026-12-20: de UTC-klokken van de pc en media01 verschilden 1 seconde (binnen de SSH-vertraging), media01 meldt System clock synchronized: yes en NTP service: active, en TOTP werkte (024.3). De waarschuwing in het dashboard zelf is niet opnieuw bekeken. Geen blokkade.
 
@@ -84,15 +84,9 @@ Dit bestand is de actuele waarheid. Bij twijfel: dit bestand en de rest van de r
 
 11. **Bronadres in Jellyfin via Traefik (2026-12-11):** Jellyfin Activiteit toont voor logins via `jellyfin.pixelpeak.test` het adres van edge01 (10.20.27.171) in plaats van het echte clientadres (10.21.2.100 bij directe logins). Jellyfin vertrouwt de proxy niet (bekende proxies en forwarded headers niet onderzocht). Beperkt de herleidbaarheid in de Jellyfin-audit; niet opgelost, laag risico, niet onderzocht in 026, te bekijken bij 033.
 
-## Openstaande vragen aan de docent (nog niet gesteld)
+## Openstaande vragen aan de docent
 
-1. Mag dit project solo uitgevoerd worden, en met welke scope (volledige opdracht of verminderd)?
-2. Wat is de deadline?
-3. Moet de buitenste Proxmox-VM (adres `.170`) ook binnen het groepsblok vallen, of volstaat het bestaande beheeradres `.8`?
-4. Welke versie van de Jellyfin SSO/OIDC-plugin is goedgekeurd voor gebruik? (Aanname sinds 2026-12-10: de student liet de AI kiezen, 3.5.2.4 op Jellyfin 10.10.7, decisions-log #43. De docent moet dit nog bevestigen.)
-5. Welk labsubnet of welke testclient geldt precies als "publiek"/Guest/Staff voor de uitnodigingspagina en de zones-matrix?
-6. (Vervallen op 2026-12-07: de student heeft een gelicentieerde client en 015.5 is geslaagd.)
-7. Is, indien nodig, een zwaardere wereldkaartrenderer toegestaan (vereist vooraf goedkeuring volgens de opdracht)?
+Enkel nog: wat is de deadline? De rest staat in decisions-log #50.
 
 ## Recente beslissingen (zie `docs/architecture/decisions/decisions-log.md` voor het volledige logboek)
 

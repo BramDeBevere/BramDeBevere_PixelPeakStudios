@@ -592,7 +592,7 @@ probleem is gebaseerd (geen secrets/gevoelige logs).
 laat in het project, ná minstens 023/024/025.
 **Machine:** n.v.t.
 
-- [ ] 030.1 Diagram (tekst/ASCII of afbeelding) met alle VM's, netwerken, Tailscale-paden, Traefik-routes en
+- [x] 030.1 Diagram (tekst/ASCII of afbeelding) met alle VM's, netwerken, Tailscale-paden, Traefik-routes en
       de vijf toegangspatronen uit de opdracht (secties 3.1 t.e.m. 3.5).
 - [ ] 030.2 `docs/architecture/overview.md` schrijven die het diagram toelicht voor een nieuwe lezer.
 

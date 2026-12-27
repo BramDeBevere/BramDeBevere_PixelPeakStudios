@@ -819,3 +819,19 @@ Pc bramlaptop, PowerShell en Chrome. Er is niets aan de configuratie gewijzigd.
 - admin.pixelpeak.test als pp-test-playtester: Toestemming geweigerd (screenshot).
 
 Correctie op sectie 14: SEC-01 is daar niet bewezen. Er is niet met een Guest-client getest (issue T-01).
+
+## 45. SEC-01: SSH beperken tot de beheerpc (2026-12-27)
+
+Op edge01, media01 en game01, met een tijdelijk vangnet via systemd-run:
+
+    sudo iptables -I INPUT -i ens18 -p tcp --dport 22 ! -s 10.21.2.100 -j DROP
+    sudo ip6tables -I INPUT -i ens18 -p tcp --dport 22 -j DROP
+    sudo netfilter-persistent save
+
+iptables-persistent is op edge01 hiervoor geinstalleerd.
+
+Resultaat: SSH vanaf de beheerpc werkt, vanaf een andere VM exitcode 124. Traefik gaf daarna nog 200 voor join.pixelpeak.test. Vanaf edge01 zijn Proxmox 8006 en 22 wel bereikbaar (exitcode 0).
+
+Niet getest: het gedrag na een herstart en de IPv6-regel. Niet bevestigd: of andere gebruikers van de labtunnel ook als 10.21.2.100 binnenkomen.
+
+Herstel als de beheerpc een ander adres krijgt: via de Proxmox-console op de VM `sudo iptables -D INPUT -i ens18 -p tcp --dport 22 ! -s 10.21.2.100 -j DROP`.

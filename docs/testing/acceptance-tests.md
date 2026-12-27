@@ -4,14 +4,14 @@ Centrale testmatrix volgens opdracht sectie 7. Uitvoerder van alle tests: Bram D
 Samengesteld op 2026-12-22 uit het eerder verzamelde bewijs; er zijn hiervoor geen tests opnieuw uitgevoerd. SEC-02, VPN-01, VPN-04 en IAM-05 zijn daarna op 2026-12-22 uitgevoerd.
 BLOCKED betekent hier: nog niet (volledig) uitgevoerd, zie het issue.
 
-**Stand:** 27 PASS, 0 FAIL, 1 BLOCKED (samen 28).
+**Stand:** 27 PASS, 1 FAIL, 0 BLOCKED (samen 28).
 
 ## Overzicht
 
 | ID | Type | Status | Issue |
 |---|---|---|---|
 | PVE-01 | resource | PASS | - |
-| SEC-01 | negatief | BLOCKED | T-01 |
+| SEC-01 | negatief | FAIL | T-01 |
 | SEC-02 | negatief | PASS | - |
 | MGT-01 | positief | PASS | - |
 | VPN-01 | positief | PASS | - |
@@ -50,14 +50,14 @@ BLOCKED betekent hier: nog niet (volledig) uitgevoerd, zie het issue.
 - Werkelijk: 5 vCPU, 10752 MB RAM, 50 GB disk. Dit zijn toegewezen waarden, geen meting van het verbruik
 - Bewijs: proxmox/vm-inventory.md, docs/architecture/resource-budget.md
 
-### SEC-01 (BLOCKED)
+### SEC-01 (FAIL)
 
-- Datum: 2026-12-07 (deels)
-- Identiteit en precondities: Guest: testclient zonder Tailscale en zonder login. Welke client als Guest geldt is niet bevestigd
-- Actie: Vanuit de Guest-client interne zones en management benaderen
+- Datum: 2026-12-27
+- Identiteit en precondities: Guest is elke labclient zonder Tailscale en login, behalve de beheerpc. edge01 en game01 speelden de gast; er is geen apart gasttoestel gebruikt
+- Actie: TCP/22 op de drie VM's en TCP/8006 en 22 op de Proxmox-host benaderen
 - Verwacht: Geen interne of managementzone bereikbaar
-- Werkelijk: Niet uitgevoerd met een echte Guest-client. De beheerpc bereikt via het labpad wel TCP/22 op game01 (login enkel met sleutel)
-- Bewijs: docs/operations/installation-runbook.md sectie 14
+- Werkelijk: SSH op de drie VM's geen antwoord (exitcode 124), beheerpc werkt nog. Proxmox 8006 en 22 wel bereikbaar vanaf edge01 (exitcode 0)
+- Bewijs: docs/operations/installation-runbook.md sectie 45
 - Issue: T-01
 
 ### SEC-02 (PASS)
@@ -299,7 +299,7 @@ BLOCKED betekent hier: nog niet (volledig) uitgevoerd, zie het issue.
 
 | Issue | Tests | Wat ontbreekt of afwijkt | Terug naar stap |
 |---|---|---|---|
-| T-01 | SEC-01 | Geen bevestigde Guest-client (open vraag 5 aan de docent). SSH is via het labpad op netwerkniveau bereikbaar; runbook sectie 14 noemt SEC-01 toch gedekt | 016 |
+| T-01 | SEC-01 | VM's afgeschermd. Proxmox-host (8006, 22) is voor een gast bereikbaar; niet gewijzigd omdat de docent die beheert | 016 |
 | T-02 | SEC-02 | Opgelost op 2026-12-22 (runbook sectie 44) | 016 |
 | T-03 | VPN-01, VPN-04 | Opgelost op 2026-12-22 (runbook sectie 42) | 023 |
 | T-04 | IAM-05 | Opgelost op 2026-12-22 (runbook sectie 43) | 020 |

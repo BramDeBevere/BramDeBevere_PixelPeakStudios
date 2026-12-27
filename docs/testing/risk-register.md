@@ -12,7 +12,7 @@
 | R-06 | Geen TLS op de webroutes behalve auth.pixelpeak.test: verkeer en sessiecookies zijn onversleuteld op het labpad | decisions-log #44 |
 | R-07 | Eigen interne CA: de pc vertrouwt ze niet, certificaat en CA verlopen op 2027-12-10, CA-sleutel enkel op edge01 | STATUS.md punt 8 |
 | R-08 | Na deactivatie in Authentik blijft een lopende Jellyfin-sessie werken | T-05, enrollment-lifecycle.md |
-| R-09 | SEC-01 is BLOCKED: SSH is via het labpad op netwerkniveau bereikbaar | T-01 |
+| R-09 | Proxmox-host (8006 en 22) is via het labpad bereikbaar voor een gast | T-01 |
 | R-10 | Minecraft-poort 25565 is via het labpad bereikbaar zonder Tailscale | decisions-log #22 en #26 |
 | R-11 | Break-glass is een lokaal Jellyfin-beheerdersaccount buiten de centrale identiteit, zonder MFA via Authentik | decisions-log #45 |
 | R-12 | Beperkte herleidbaarheid: Jellyfin logt het adres van edge01, een weigering of sessieverwijdering heeft geen eigen auditevent | STATUS.md punt 11, stap 021.3 en 023.3 |
@@ -37,7 +37,7 @@ Schaal: laag, middel, hoog. De inschatting geldt voor dit labproject. "Voorstel"
 | R-06 | hoog | laag | aanvaarden | Tailscale versleutelt het VPN-pad, het labpad niet. Voorstel: TLS op alle routes |
 | R-07 | middel | laag | aanvaarden | Sleutels buiten Git. Voorstel: CA vertrouwen op clients en vernieuwen voor 2027-12-10 |
 | R-08 | middel | middel | beperken | Voorstel: bij offboarding ook de Jellyfin-aanmelding intrekken (nog niet getest) |
-| R-09 | middel | middel | beperken | SSH is sleutel-only (getest). Voorstel: SSH beperken tot beheeradressen zodra de Guest-client bekend is |
+| R-09 | middel | middel | aanvaarden | Login vereist. Voorstel: in overleg met de docent een firewall op de Proxmox-host |
 | R-10 | laag | middel | aanvaarden | Online-mode en whitelist actief, RCON dicht |
 | R-11 | hoog | laag | aanvaarden | Wachtwoord enkel bij de student, poort 8096 enkel bereikbaar vanaf edge01 |
 | R-12 | middel | hoog | aanvaarden | Authentik-events bewaren de logins. Voorstel: trusted proxy in Jellyfin en centrale logging |

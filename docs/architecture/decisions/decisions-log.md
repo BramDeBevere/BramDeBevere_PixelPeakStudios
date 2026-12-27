@@ -56,6 +56,7 @@
 | 48 | Wereldkaart achter forward auth (stap 025.1, 2026-12-22): applicatie en proxy-provider `pp-map` (forward auth single application, flow default-provider-authorization-implicit-consent), enkel gebonden aan `pp-map-viewers`, op de embedded outpost; Traefik hergebruikt de middleware `admin-auth`. | Minste rechten: eis 6.10 vraagt niet dat `pp-it-admins` de kaart ziet. Geen TOTP, dat is enkel voor de adminapp. De outpost herkent de applicatie aan de hostnaam, dus een tweede identieke middleware is niet nodig. |
 | 49 | Architectuurschema (stap 030.1) als Mermaid-diagram in docs/architecture/overview.md; het toont de configuratie in de repo | Tekst in Git, GitHub tekent het zelf, geen extra tool |
 | 50 | Volgens de student liet de docent de keuze vrij (2026-12-27): solo met volledige opdracht; Proxmox blijft op .8; Jellyfin SSO-plugin 3.5.2.4; Guest is elke labclient zonder Tailscale en Authentik-login, behalve de beheerpc; geen zwaardere kaartrenderer | Makkelijkste en veiligste opties; niets aan de werkende beheerinterface wijzigen. Gevolg: SEC-01 vraagt nog een firewallregel en test |
+| 51 | SSH op de drie VM's via het labpad enkel vanaf 10.21.2.100; de Proxmox-host niet gewijzigd, SEC-01 daarom FAIL | De docent beheert de host; een firewall kan hem buitensluiten |
 
 Nog te beslissen: interne DNS-oplossing is gekozen (dnsmasq, zie #16); HTTP vs HTTPS (TLS is bonus, sectie 13; alleen auth.pixelpeak.test heeft sinds 023.2 TLS, zie #44); kaarttool/renderer.
 

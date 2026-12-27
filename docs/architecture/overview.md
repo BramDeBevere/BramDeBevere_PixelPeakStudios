@@ -49,3 +49,47 @@ flowchart TB
 ```
 
 Backendpoorten 8081, 8083, 8096 en 9000 (media01) en 8082 (game01) aanvaarden enkel verkeer van edge01 (DOCKER-USER). Authentik luistert op media01 ook op 127.0.0.1:9000.
+
+## Toelichting
+
+### Basis
+
+- Drie Debian-VM's op een Proxmox-host: edge01 is de toegang voor webverkeer, media01 draait media en identiteit, game01 draait Minecraft en de wereldkaart.
+- Namen: tailnetclients krijgen via Split DNS het Tailscale-adres van edge01. Labclients gebruiken dnsmasq-lab (10.20.27.171) of een hosts-regel. game.pixelpeak.test wijst in beide gevallen naar game01.
+- Tailscale bepaalt wie kan verbinden, Traefik waar een verzoek heen gaat, Authentik en de applicatie wie iets mag.
+
+### 3.1 Jellyfin
+
+1. De client opent http://jellyfin.pixelpeak.test en komt op Traefik (edge01).
+2. Traefik stuurt door naar media01:8096.
+3. Bij een SSO-login gaat de browser naar Authentik op https://auth.pixelpeak.test (OIDC authorization code flow).
+4. Jellyfin haalt de tokens op bij Authentik, ook via edge01.
+5. Alleen pp-media-users wordt toegelaten.
+
+### 3.2 Minecraft
+
+Geen Traefik en geen Authentik. Een labclient verbindt rechtstreeks met 10.20.27.173:25565. Een externe speler verbindt met 100.68.78.106:25565 en moet in group:minecraft-players zitten. In beide gevallen controleert de whitelist de speler.
+
+### 3.3 Adminapp
+
+1. De client opent http://admin.pixelpeak.test en komt op Traefik.
+2. Traefik vraagt de outpost van Authentik (media01:9000) of het verzoek mag (forward auth).
+3. Zonder sessie volgt een login. Alleen pp-it-admins met TOTP komt door.
+4. Pas dan stuurt Traefik door naar media01:8083, met de identity-headers van Authentik.
+
+### 3.4 Uitnodigingspagina
+
+Traefik stuurt http://join.pixelpeak.test zonder login door naar de statische pagina op media01:8081. Registreren gebeurt apart in Authentik en kan alleen met een persoonlijke uitnodiging.
+
+### 3.5 Wereldkaart
+
+Zelfde keten als de adminapp (zonder TOTP): forward auth, alleen pp-map-viewers, daarna door naar game01:8082.
+
+### Uitval en beperkingen
+
+- Valt Authentik uit, dan slagen nieuwe logins niet en geven adminapp en wereldkaart een fout. De uitnodigingspagina blijft bereikbaar.
+- Een lopende Jellyfin-sessie blijft werken na deactivatie in Authentik. Trek bij offboarding dus ook de Jellyfin-aanmelding in.
+- Alleen auth.pixelpeak.test heeft TLS (eigen CA). De andere webroutes gebruiken HTTP.
+- Er is een break-glassaccount voor Jellyfin (docs/access/break-glass.md).
+
+Testresultaten: docs/testing/acceptance-tests.md. Restrisico's: docs/testing/risk-register.md.

@@ -37,7 +37,7 @@ staan in `START.md` sectie 4 — volg die strikt.
 - [x] 027 Volledige testmatrix invullen (28 tests) - afgerond 2026-12-22 (27 PASS, SEC-01 BLOCKED, issue T-01)
 - [x] 028 Incidentrapport - afgerond 2026-12-22
 - [x] 029 Risicoregister - afgerond 2026-12-22
-- [ ] 030 Architectuurschema
+- [x] 030 Architectuurschema - afgerond 2026-12-27
 - [ ] 031 Procesdossier afwerken
 - [ ] 032 Bijdrage- en reflectienota
 - [ ] 033 Eindcheck en voorbereiding mondelinge verdediging
@@ -594,7 +594,7 @@ laat in het project, ná minstens 023/024/025.
 
 - [x] 030.1 Diagram (tekst/ASCII of afbeelding) met alle VM's, netwerken, Tailscale-paden, Traefik-routes en
       de vijf toegangspatronen uit de opdracht (secties 3.1 t.e.m. 3.5).
-- [ ] 030.2 `docs/architecture/overview.md` schrijven die het diagram toelicht voor een nieuwe lezer.
+- [x] 030.2 `docs/architecture/overview.md` schrijven die het diagram toelicht voor een nieuwe lezer.
 
 **Klaar als:** een buitenstaander aan de hand van dit document en diagram de volledige verkeersketen van elk
 van de vijf toegangspatronen kan volgen.

@@ -39,7 +39,7 @@ staan in `START.md` sectie 4 — volg die strikt.
 - [x] 029 Risicoregister - afgerond 2026-12-22
 - [x] 030 Architectuurschema - afgerond 2026-12-27
 - [x] 031 Procesdossier afwerken - afgerond 2026-12-28
-- [ ] 034 (bonus) Uitbreidingen sectie 13: 034.4, 034.5, 034.3 en 034.6 — op vraag van de student vóór 032 gezet (2026-12-28) - GEBLOKKEERD: SEC-01 staat op FAIL (sectie 13 vraagt eerst alle minimumtests)
+- [ ] 034 (bonus) Uitbreidingen sectie 13: 034.4, 034.5, 034.3 en 034.6 — op vraag van de student vóór 032 gezet (2026-12-28)
 - [ ] 032 Bijdrage- en reflectienota
 - [ ] 033 Eindcheck en voorbereiding mondelinge verdediging
 
@@ -626,7 +626,7 @@ als dat overzichtelijker is — beslis dit bij aanvang van deze stap en document
 
 ## 034 — (Bonus) Uitbreidingen sectie 13
 
-**GEBLOKKEERD: SEC-01 staat op FAIL (sectie 13 vraagt eerst alle minimumtests).**
+**Toch uitgevoerd op keuze van de student (decisions-log #54).**
 
 **Volgorde:** op vraag van de student (2026-12-28) komt deze stap vóór 032 en 033. De opdracht (sectie 13)
 zegt: werk pas aan uitbreidingen wanneer alle minimumtests slagen. SEC-01 stond bij stap 027 op BLOCKED

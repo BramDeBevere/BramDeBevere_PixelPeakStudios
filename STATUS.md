@@ -117,6 +117,8 @@ Mag er een firewall op de Proxmox-host, zodat alleen de beheerders 8006 en 22 be
 
 ## Exacte volgende actie
 
+Nu: stap 034 (decisions-log #54). 034.4 staat klaar, nog te bewijzen met een groene run in GitHub Actions. 032.2 wacht.
+
 032.1 is gedaan (ongeveer 35 uur). Volgende actie: 032.2, reflectie voor de verdediging.
 
 Stap 034 (bonus) is GEBLOKKEERD: SEC-01 staat op FAIL (sectie 13 vraagt eerst alle minimumtests). Daarom eerst stap 032.

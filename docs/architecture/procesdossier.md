@@ -61,3 +61,40 @@ Uitvaltest, testmatrix, incidentrapport, risicoregister en architectuurschema.
 - Keuzes: #49-#51.
 - Commits: `db6677a`, `965631f`, `d0fa7ae`, `fd00f06`, `d8bff58`, `2b07ee2`, `5ca0b30`, `96bbce4`, `c5f5ee7`, `de43689`.
 - Resultaat: 27 tests PASS en 1 FAIL. SEC-01 faalt omdat de Proxmox-host voor gasten bereikbaar is (#51, issue T-01). Test: FAIL-01 voor de uitval van Authentik.
+
+## 2. Problemen, mislukte pogingen en bijsturingen
+
+De volledige lijst staat in `../operations/moeilijkheden.md`. Hieronder staat wat technisch het meeste verschil maakte.
+
+### 2.1 Backendisolatie (stap 014)
+
+De eerste firewallregel op poort 8081 matchte niet, omdat Docker de poort al vertaalt (DNAT) voor de DOCKER-USER-keten. De tweede poging met `--ctorigdstport` blokkeerde ook de antwoorden aan edge01. Met `--ctdir ORIGINAL` op de DROP-regel was dat opgelost. Sindsdien testen we elke afscherming met een toegelaten en een geweigerde bron (#19, #20, `../operations/incident-report.md`). Het patroon is hergebruikt voor de poorten 8082, 8083 en 8096.
+
+### 2.2 Identity en login
+
+| Probleem | Oorzaak en bijsturing | Verwijzing |
+|---|---|---|
+| Eerste testregistratie crashte | 15 voorgeselecteerde policies in de Prompt Stage; selectie leeggemaakt | #35, runbook 19 |
+| Jellyfin-login gaf `HTTPS required` | De plugin weigert een http-endpoint; TLS met een eigen CA voor `auth.pixelpeak.test` | #44, runbook 28 |
+| Nieuwe SSO-gebruiker zag geen bibliotheek | De plugin gaf geen maprechten; map aangevinkt en gebruiker opnieuw aangemaakt | runbook 28 |
+| Outpost stuurde door naar `localhost:9000` | `authentik_host` aangepast, via een directe SQL-update | #46, runbook 33 |
+
+De SQL-update voor de outpost is een omweg buiten de webinterface om en blijft een aandachtspunt.
+
+### 2.3 Tests die iets anders bewezen dan gedacht
+
+- **Offboarding (stap 021.2):** een mislukte join leek op de whitelist, maar het Tailscale-pad was dicht. De whitelist is daarna apart getest via het labadres.
+- **Direct play (stap 022.4):** de controle op ffmpeg gaf `0` omdat `ps` niet in de image zat. Opnieuw gecontroleerd met `pgrep` op de VM.
+- **Proxmox als gast (stap 027):** de host leek bereikbaar als Staff omdat de labtunnel nog aan stond. Opnieuw getest zonder tunnel.
+
+De les: controleer eerst of de testopstelling en het testcommando kloppen voor je de uitvoer als bewijs gebruikt.
+
+### 2.4 Werkwijze
+
+Een PowerShell-script maakte zeven bestanden leeg (een eigen functie `Rd` botste met een alias) en `Get-Content` zonder encoding verknoeide accenten. Hersteld via Git (commit `929204e`). Daarna gelden vaste regels voor bestandswijzigingen (`START.md` sectie 3).
+
+### 2.5 Wat niet opgelost is
+
+- SEC-01 staat op FAIL: de Proxmox-host is voor gasten bereikbaar (#51).
+- Een lopende Jellyfin-sessie blijft werken na deactivatie in Authentik (runbook 31). Het intrekken via het Dashboard is niet getest.
+- Via Traefik ziet Jellyfin het adres van edge01 in plaats van dat van de client, wat de audit beperkt.

@@ -683,7 +683,7 @@ indiening).
       uitnodigingspagina, Jellyfin, de groepsgebonden wereldkaart en Minecraft verschillende
       beveiligingslagen nodig, en hoe voorkomen jullie dat registratie, VPN-toegang, een reverse proxy of
       een geslaagde login onbedoeld te veel vertrouwen geeft?"*
-- [ ] 033.3 Live demo-oefening: uitnodiging/enrollment, Jellyfin, wereldkaart, Minecraft — elk binnen de
+- [x] 033.3 (2026-12-28: enrollment geoefend en voorcontrole OK; Jellyfin, kaart en Minecraft niet opnieuw geoefend, keuze student) Live demo-oefening: uitnodiging/enrollment, Jellyfin, wereldkaart, Minecraft — elk binnen de
       tijdslimieten uit sectie 11.
 - [ ] 033.4 Minstens één negatieve test/foutscenario goed kunnen tonen en uitleggen (de docent kiest er
       tijdens de verdediging zelf één).

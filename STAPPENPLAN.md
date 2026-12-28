@@ -610,7 +610,7 @@ controles per laag, korte reflectie.
 **Voorwaarden:** vrijwel alle voorgaande stappen, want dit vat ze samen.
 **Machine:** n.v.t.
 
-- [ ] 031.1 Bouwvolgorde per laag samenvatten (VM's → netwerk → VPN → reverse proxy → identity →
+- [x] 031.1 Bouwvolgorde per laag samenvatten (VM's → netwerk → VPN → reverse proxy → identity →
       applicaties → tests), met verwijzing naar de relevante stappen/commits hierboven.
 - [ ] 031.2 Problemen en bijsturingen die technisch relevant waren expliciet benoemen — het
       backendisolatie-probleem (stap 014) hoort hier zeker bij, ook los van het incidentrapport (028), want

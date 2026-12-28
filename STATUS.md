@@ -117,7 +117,7 @@ Mag er een firewall op de Proxmox-host, zodat alleen de beheerders 8006 en 22 be
 
 ## Exacte volgende actie
 
-Stap 032 en 034 zijn afgerond. Volgende actie: 033.1, de eindcheck (sectie 15 van de opdracht). Bezig: op 2026-12-28 stonden alle 10 containers op edge01, media01 en game01 op Up; Git-geschiedenis op geheime bestanden en tokenpatronen nagekeken: niets gevonden; persoonsgegevens: zie decisions-log #55. Open voor 033.1 is enkel SEC-01 (Proxmox-host). Volgende: 033.2.
+Stap 032 en 034 zijn afgerond. Volgende actie: 033.1, de eindcheck (sectie 15 van de opdracht). Bezig: op 2026-12-28 stonden alle 10 containers op edge01, media01 en game01 op Up; Git-geschiedenis op geheime bestanden en tokenpatronen nagekeken: niets gevonden; persoonsgegevens: zie decisions-log #55. Open voor 033.1 is enkel SEC-01 (Proxmox-host). 033.2 gedaan (slotvraag in procesdossier.md). Volgende: 033.3.
 
 
 Stap 028 is afgerond: docs/operations/incident-report.md (incident uit stap 014). Stap 029 is afgerond (docs/testing/risk-register.md); stap 030 is afgerond (docs/architecture/overview.md); stap 031.1 is gedaan (docs/architecture/procesdossier.md, beslissing #52); 031.2 ook; 031.3 en de bronnen ook; stap 031 is afgerond; stap 032 is afgerond.

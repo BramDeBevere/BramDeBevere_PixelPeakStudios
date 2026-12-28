@@ -679,7 +679,7 @@ indiening).
 **Machine:** n.v.t. voor de check zelf; demo-oefening op alle drie de VM's.
 
 - [ ] 033.1 Eindchecklist uit de opdracht (sectie 15) item voor item aflopen en bevestigen.
-- [ ] 033.2 Slotvraag van de opdracht beantwoorden en in het dossier opnemen: *"Waarom hebben de publieke
+- [x] 033.2 Slotvraag van de opdracht beantwoorden en in het dossier opnemen: *"Waarom hebben de publieke
       uitnodigingspagina, Jellyfin, de groepsgebonden wereldkaart en Minecraft verschillende
       beveiligingslagen nodig, en hoe voorkomen jullie dat registratie, VPN-toegang, een reverse proxy of
       een geslaagde login onbedoeld te veel vertrouwen geeft?"*

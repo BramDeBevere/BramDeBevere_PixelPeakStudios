@@ -131,3 +131,23 @@ Een PowerShell-script maakte zeven bestanden leeg (een eigen functie `Rd` botste
 | Documentatie en releasepagina van Authentik | Installatie, flows en versiekeuze |
 | Jellyfin en de SSO-plugin op GitHub | OIDC-koppeling |
 | Internet Archive | De testvideo |
+
+## Slotvraag
+
+*Waarom hebben de uitnodigingspagina, Jellyfin, de wereldkaart en Minecraft verschillende beveiligingslagen nodig, en hoe voorkom je dat registratie, VPN-toegang, een reverse proxy of een geslaagde login te veel vertrouwen geeft?*
+
+Ze hebben een ander publiek en een ander protocol, dus ook een andere plaats waar de toegang wordt afgedwongen.
+
+- **Uitnodigingspagina:** bedoeld om zonder login te lezen. Ze is statisch, verwerkt geen gegevens en de backend is enkel via Traefik (edge01) bereikbaar.
+- **Jellyfin:** heeft eigen gebruikers en sessies. Het meldt aan via OIDC bij Authentik en enkel pp-media-users komt binnen.
+- **Wereldkaart:** een statische site zonder eigen login. Traefik vraagt daarom eerst aan Authentik (forward auth) of de gebruiker in pp-map-viewers zit.
+- **Minecraft:** geen webverkeer, dus Traefik en Authentik staan er niet voor. Extern moet je in de Tailscale-groep minecraft-players zitten, en op elk pad controleren online-mode en de whitelist de speler.
+
+Geen enkele stap geeft op zichzelf alle rechten:
+
+- **Registratie** kan enkel met een eenmalige uitnodiging en levert een inactief account in pp-pending-players op, zonder diensten. Een beheerder keurt goed.
+- **VPN-toegang** bepaalt enkel wat je netwerkmatig bereikt. De webdiensten vragen daarna nog altijd een login (VPN-01, VPN-04).
+- **De reverse proxy** stuurt door, maar maakt niemand betrouwbaar. De backends aanvaarden enkel edge01 en zelf meegestuurde identity-headers worden niet vertrouwd (IAM-02, MAP-03).
+- **Een geslaagde login** is nog geen toestemming. Per applicatie telt de groep (JEL-02, MAP-02), en de adminapp vraagt ook TOTP (IAM-01).
+
+Waar dit niet volledig sluit: een lopende Jellyfin-sessie blijft werken na deactivatie (T-05), de Proxmox-host is voor een gast bereikbaar (SEC-01) en alleen auth.pixelpeak.test gebruikt TLS. Op het labpad is Minecraft bewust zonder VPN bereikbaar.

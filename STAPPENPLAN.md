@@ -40,7 +40,7 @@ staan in `START.md` sectie 4 — volg die strikt.
 - [x] 030 Architectuurschema - afgerond 2026-12-27
 - [x] 031 Procesdossier afwerken - afgerond 2026-12-28
 - [x] 034 (bonus) Uitbreidingen sectie 13: 034.4, 034.5, 034.3 en 034.6 — op vraag van de student vóór 032 gezet (2026-12-28)
-- [ ] 032 Bijdrage- en reflectienota
+- [x] 032 Bijdrage- en reflectienota
 - [ ] 033 Eindcheck en voorbereiding mondelinge verdediging
 
 ---
@@ -660,7 +660,7 @@ verplicht (en relevant voor de individuele verdediging, sectie 12.2 punt "eigen 
 
 - [x] 032.1 (gedaan 2026-12-28: docs/architecture/bijdrage-reflectie.md) Kort overzicht: alle onderdelen zijn door de student zelf gebouwd (solo), met een eerlijke
       inschatting van bestede uren t.o.v. de richtwaarde van 25-30 uur.
-- [ ] 032.2 Reflectie op wat goed ging en wat lastig was, specifiek voor de individuele verdediging
+- [x] 032.2 (gedaan 2026-12-28: docs/architecture/bijdrage-reflectie.md) Reflectie op wat goed ging en wat lastig was, specifiek voor de individuele verdediging
       (architectuur uitleggen, testresultaten interpreteren, troubleshooten, eigen bijdrage).
 
 **Klaar als:** het document klaar is en eerlijk is (geen overdrijving, geen onderschatting).

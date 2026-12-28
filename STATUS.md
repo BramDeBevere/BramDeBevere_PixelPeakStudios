@@ -121,7 +121,6 @@ Nu: stap 034 (decisions-log #54). 034.4 is gedaan (groene run, docs/testing/ci-c
 
 032.1 is gedaan (ongeveer 35 uur). Volgende actie: 032.2, reflectie voor de verdediging.
 
-Stap 034 (bonus) is GEBLOKKEERD: SEC-01 staat op FAIL (sectie 13 vraagt eerst alle minimumtests). Daarom eerst stap 032.
 
 Stap 028 is afgerond: docs/operations/incident-report.md (incident uit stap 014). Stap 029 is afgerond (docs/testing/risk-register.md); stap 030 is afgerond (docs/architecture/overview.md); stap 031.1 is gedaan (docs/architecture/procesdossier.md, beslissing #52); 031.2 ook; 031.3 en de bronnen ook; stap 031 is afgerond; de volgende actie is stap 032: bijdrage- en reflectienota.
 

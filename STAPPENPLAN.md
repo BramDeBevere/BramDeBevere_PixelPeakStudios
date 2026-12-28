@@ -615,7 +615,7 @@ controles per laag, korte reflectie.
 - [x] 031.2 Problemen en bijsturingen die technisch relevant waren expliciet benoemen — het
       backendisolatie-probleem (stap 014) hoort hier zeker bij, ook los van het incidentrapport (028), want
       dit mag breder zijn dan dat ene rapport.
-- [ ] 031.3 Korte, eerlijke reflectie: wat zou achteraf anders/beter aangepakt worden.
+- [x] 031.3 Korte, eerlijke reflectie: wat zou achteraf anders/beter aangepakt worden.
 
 **Klaar als:** het dossier een samenhangend, controleerbaar verhaal vertelt dat niet louter een kopie is van
 de decisions-log of losse docs, maar ze samenbrengt.

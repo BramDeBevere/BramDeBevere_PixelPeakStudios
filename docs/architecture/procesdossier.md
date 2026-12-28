@@ -98,3 +98,23 @@ Een PowerShell-script maakte zeven bestanden leeg (een eigen functie `Rd` botste
 - SEC-01 staat op FAIL: de Proxmox-host is voor gasten bereikbaar (#51).
 - Een lopende Jellyfin-sessie blijft werken na deactivatie in Authentik (runbook 31). Het intrekken via het Dashboard is niet getest.
 - Via Traefik ziet Jellyfin het adres van edge01 in plaats van dat van de client, wat de audit beperkt.
+
+## 3. Reflectie
+
+- **Proxmox-toegang vroeger regelen.** SEC-01 staat op FAIL omdat de host voor gasten bereikbaar is en de docent die beheert. Ik zou dat aan het begin vragen in plaats van bij het testen.
+- **Firewallregels meteen in beide richtingen testen.** Bij poort 8081 liep de teller op terwijl de verbinding toch niet werkte. Ik zou direct een toegelaten en een geweigerde bron testen en de ruwe diagnose-uitvoer bewaren.
+- **TLS vanaf het begin plannen.** De Jellyfin-plugin bleek HTTPS te eisen, waardoor ik midden in de koppeling een eigen CA moest opzetten. De andere webroutes gebruiken nog HTTP.
+- **Live configuratie vaker met de repo vergelijken.** De Traefik-compose op edge01 week af van de versie in Git, en dat merkte ik pas later.
+
+## 4. Belangrijkste ontwerpkeuzes
+
+| Keuze | Waarom | Beslissing |
+|---|---|---|
+| Apart projecttailnet | Het oude tailnet liet alles toe en bevatte andere machines | #10 |
+| Twee dnsmasq-instanties | Lab- en tailnetclients moeten voor dezelfde naam een ander adres krijgen | #16 |
+| Traefik enkel met de file-provider | Alle backends staan op andere VM's en de Docker-provider gaf een API-fout | #18 |
+| Backends enkel bereikbaar vanaf edge01 | Anders kan een client Traefik en de logincontrole omzeilen | #19, #20 |
+| Minecraft zonder Traefik | Het is een eigen TCP-protocol; toegang loopt via Tailscale-policy en whitelist | #26 |
+| Statische wereldkaart met eigen script | Geen serverplugin en geen continu renderproces nodig | #27 |
+| Forward auth via de ingebouwde outpost | Geen extra outpostcontainer | #46 |
+| TOTP enkel op de adminapp | Extra stap voor de dienst met beheerrechten | #47 |

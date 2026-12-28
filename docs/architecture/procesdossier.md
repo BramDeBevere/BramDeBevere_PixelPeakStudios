@@ -118,3 +118,16 @@ Een PowerShell-script maakte zeven bestanden leeg (een eigen functie `Rd` botste
 | Statische wereldkaart met eigen script | Geen serverplugin en geen continu renderproces nodig | #27 |
 | Forward auth via de ingebouwde outpost | Geen extra outpostcontainer | #46 |
 | TOTP enkel op de adminapp | Extra stap voor de dienst met beheerrechten | #47 |
+
+## 5. Gebruikte bronnen
+
+| Bron | Waarvoor |
+|---|---|
+| Opdracht Ch11 (`opdracht/`) | Eisen en acceptatietests |
+| AI-chatassistent | Stappen, commando's, foutzoeken en documentatie |
+| Documentatie van Docker | Installatie, Compose en de DOCKER-USER-keten |
+| Documentatie van Tailscale | Policy, tags en Split DNS |
+| Documentatie van Traefik | Routes en forward auth |
+| Documentatie en releasepagina van Authentik | Installatie, flows en versiekeuze |
+| Jellyfin en de SSO-plugin op GitHub | OIDC-koppeling |
+| Internet Archive | De testvideo |

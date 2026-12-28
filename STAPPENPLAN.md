@@ -38,7 +38,7 @@ staan in `START.md` sectie 4 — volg die strikt.
 - [x] 028 Incidentrapport - afgerond 2026-12-22
 - [x] 029 Risicoregister - afgerond 2026-12-22
 - [x] 030 Architectuurschema - afgerond 2026-12-27
-- [ ] 031 Procesdossier afwerken
+- [x] 031 Procesdossier afwerken - afgerond 2026-12-28
 - [ ] 032 Bijdrage- en reflectienota
 - [ ] 033 Eindcheck en voorbereiding mondelinge verdediging
 - [ ] 034 (optioneel, bonus — pas hieraan beginnen als 001 t.e.m. 033 helemaal af zijn) Uitbreidingen sectie 13

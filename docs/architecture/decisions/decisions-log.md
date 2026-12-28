@@ -60,6 +60,7 @@
 | 52 | Procesdossier (stap 031) als apart bestand docs/architecture/procesdossier.md | overview.md blijft zo een leesbaar architectuuroverzicht |
 | 53 | Bijdrage- en reflectienota (stap 032) als apart bestand docs/architecture/bijdrage-reflectie.md | Los in te dienen en te lezen |
 | 54 | Stap 034 (bonus) toch uitvoeren terwijl SEC-01 op FAIL staat | Keuze van de student; volgens sectie 13 telt de bonus mogelijk niet mee |
+| 55 | Eigen e-mailadressen, tailnetidentiteiten en spelersnaam blijven in de docs staan (eindcheck, 2026-12-28) | Enkel eigen gegevens, nodig als testbewijs; de repo is prive |
 
 Nog te beslissen: interne DNS-oplossing is gekozen (dnsmasq, zie #16); HTTP vs HTTPS (TLS is bonus, sectie 13; alleen auth.pixelpeak.test heeft sinds 023.2 TLS, zie #44); kaarttool/renderer.
 

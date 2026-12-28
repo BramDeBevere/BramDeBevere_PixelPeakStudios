@@ -34,7 +34,7 @@ staan in `START.md` sectie 4 — volg die strikt.
 - [x] 024 Adminapp + forward auth + TOTP - afgerond 2026-12-22
 - [x] 025 Wereldkaart + forward auth + groep - afgerond 2026-12-22
 - [x] 026 Fail-closed gedrag testen (FAIL-01) - afgerond 2026-12-22
-- [x] 027 Volledige testmatrix invullen (28 tests) - afgerond 2026-12-22 (27 PASS, SEC-01 BLOCKED, issue T-01)
+- [x] 027 Volledige testmatrix invullen (28 tests) - afgerond 2026-12-22 (27 PASS, SEC-01 FAIL, issue T-01)
 - [x] 028 Incidentrapport - afgerond 2026-12-22
 - [x] 029 Risicoregister - afgerond 2026-12-22
 - [x] 030 Architectuurschema - afgerond 2026-12-27

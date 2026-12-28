@@ -20,5 +20,5 @@ Dit project wordt solo uitgevoerd. Volgens de student liet de docent de keuze vr
 
 ## Status
 
-Project in opbouw. Zie `STATUS.md` (repo-root) voor de actuele stand en `STAPPENPLAN.md` voor het volledige
+Het project is gebouwd en getest. De eindcheck (stap 033) loopt, SEC-01 staat nog op FAIL. Zie `STATUS.md` (repo-root) voor de actuele stand en `STAPPENPLAN.md` voor het volledige
 stappenplan. Een nieuwe chat/AI start altijd bij `START.md`.

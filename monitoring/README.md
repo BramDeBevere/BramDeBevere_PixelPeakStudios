@@ -60,3 +60,21 @@ http://status.pixelpeak.test. Alle instellingen staan in bestanden.
 
 Het verkeer loopt over HTTP. Een echte storing is niet op het lab nagebootst.
 Krijgt de beheerpc een ander adres, dan moet het IP-filter in dynamic.yml mee veranderen.
+
+## Installatie van de statuspagina (edge01)
+
+Kopieer eerst met scp naar edge01: generate_status.py, pp-status.service, pp-status.timer,
+edge01/compose.yml (als status-compose.yml) en edge01/traefik/dynamic.yml (als status-dynamic.yml).
+Daarna op edge01:
+
+    sudo install -d -o nobody -g nogroup -m 755 /srv/pp-status
+    sudo install -m 755 generate_status.py /usr/local/bin/pp-generate-status.py
+    sudo install -m 644 pp-status.service pp-status.timer /etc/systemd/system/
+    sudo systemctl daemon-reload
+    sudo systemctl enable --now pp-status.timer
+    cp status-compose.yml traefik/compose.yml
+    cd traefik
+    sudo docker compose up -d
+    sudo cp ~/status-dynamic.yml /etc/traefik/dynamic/dynamic.yml
+
+Terugdraaien: de vorige versies staan in ~/compose.yml.voor-status en ~/dynamic.yml.voor-status.

@@ -39,9 +39,9 @@ staan in `START.md` sectie 4 — volg die strikt.
 - [x] 029 Risicoregister - afgerond 2026-12-22
 - [x] 030 Architectuurschema - afgerond 2026-12-27
 - [x] 031 Procesdossier afwerken - afgerond 2026-12-28
+- [ ] 034 (bonus) Uitbreidingen sectie 13: 034.4, 034.5, 034.3 en 034.6 — op vraag van de student vóór 032 gezet (2026-12-28)
 - [ ] 032 Bijdrage- en reflectienota
 - [ ] 033 Eindcheck en voorbereiding mondelinge verdediging
-- [ ] 034 (optioneel, bonus — pas hieraan beginnen als 001 t.e.m. 033 helemaal af zijn) Uitbreidingen sectie 13
 
 ---
 
@@ -624,6 +624,31 @@ als dat overzichtelijker is — beslis dit bij aanvang van deze stap en document
 
 ---
 
+## 034 — (Bonus) Uitbreidingen sectie 13
+
+**Volgorde:** op vraag van de student (2026-12-28) komt deze stap vóór 032 en 033. De opdracht (sectie 13)
+zegt: werk pas aan uitbreidingen wanneer alle minimumtests slagen. SEC-01 stond bij stap 027 op BLOCKED
+(issue T-01): controleer dat eerst.
+
+**Keuze van de student:** alles wat relatief snel via PowerShell-commando's op te zetten is. Wat te veel tijd
+kost via een GUI, valt weg. Bonus is maximaal 5 punten; een uitbreiding telt alleen als ze gedocumenteerd,
+beveiligd en getest is.
+
+Van makkelijk naar moeilijk:
+- [ ] 034.4 Geautomatiseerde configuratie-/securitychecks in CI.
+- [ ] 034.5 Extra, geautomatiseerde policytests die verboden toegang aantoonbaar verboden houden.
+- [ ] 034.3 Waarschuwingen bij hoog CPU-/RAM-/diskgebruik (script met drempels, zonder monitoringplatform).
+- [ ] 034.6 Een eenvoudige statuspagina met veilige healthinformatie (configuratie in bestanden, geen GUI).
+
+Niet gekozen (inschatting: te veel werk of GUI-stappen):
+- 034.1 TLS op alle hostnamen.
+- 034.2 Centrale monitoring.
+
+**Klaar als:** de vier gekozen uitbreidingen gedocumenteerd, beveiligd en getest zijn.
+**Bestanden om bij te werken:** afhankelijk van de uitbreiding, te bepalen bij aanvang.
+
+---
+
 ## 032 — Bijdrage- en reflectienota
 
 **Doel:** eis uit sectie 4/9: een bijdrageoverzicht. Voor een solo-project is dit kort maar nog steeds
@@ -647,7 +672,7 @@ stap 031).
 **Doel:** de volledige eindcheck (sectie 15 van de opdracht) nalopen, en de verdediging voorbereiden
 (sectie 11: ±4 min architectuur, ±8 min live demo, ±5 min aangewezen negatieve test, rest individuele
 vragen).
-**Voorwaarden:** letterlijk alle voorgaande stappen (dit is de allerlaatste controle vóór de bonusronde/
+**Voorwaarden:** letterlijk alle voorgaande stappen (dit is de allerlaatste controle vóór
 indiening).
 **Machine:** n.v.t. voor de check zelf; demo-oefening op alle drie de VM's.
 
@@ -666,22 +691,3 @@ indiening).
 
 **Klaar als:** alle vijf subtaken afgerond zijn en de student zich klaar voelt voor de verdediging.
 **Bestanden om bij te werken:** geen nieuwe, enkel laatste controle van alles.
-
----
-
-## 034 — (Optioneel, bonus) Uitbreidingen sectie 13
-
-**Begin hier pas aan als 001 t.e.m. 033 volledig zijn afgerond — bonus is maximaal 5 punten en telt pas als
-alle minimumtests slagen.**
-
-Mogelijke uitbreidingen (kies er een beperkt aantal, elk moet gedocumenteerd, beveiligd én getest zijn om te
-tellen):
-- [ ] 034.1 TLS met een interne CA of ACME, goed gedocumenteerd.
-- [ ] 034.2 Centrale monitoring van VM's/containers/proxy/IdP/Jellyfin/Minecraft.
-- [ ] 034.3 Waarschuwingen bij hoog CPU-/RAM-/diskgebruik.
-- [ ] 034.4 Geautomatiseerde configuratie-/securitychecks in CI.
-- [ ] 034.5 Extra, geautomatiseerde policytests die verboden toegang aantoonbaar verboden houden.
-- [ ] 034.6 Een eenvoudige statuspagina met veilige healthinformatie.
-
-**Klaar als:** gekozen uitbreiding(en) gedocumenteerd, beveiligd en getest zijn.
-**Bestanden om bij te werken:** afhankelijk van de gekozen uitbreiding(en), nieuw te bepalen bij aanvang.

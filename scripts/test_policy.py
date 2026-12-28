@@ -17,7 +17,7 @@ with open("edge01/traefik/dynamic.yml", encoding="utf-8") as handle:
     http = yaml.safe_load(handle)["http"]
 routers = http["routers"]
 
-known = {"join", "map", "map-outpost", "auth", "auth-secure", "jellyfin", "admin", "admin-outpost"}
+known = {"join", "map", "map-outpost", "auth", "auth-secure", "jellyfin", "admin", "admin-outpost", "status"}
 check(set(routers) == known, f"onbekende of ontbrekende route: {sorted(set(routers) ^ known)}")
 for name, router in routers.items():
     protected = "map.pixelpeak.test" in router["rule"] or "admin.pixelpeak.test" in router["rule"]
@@ -27,6 +27,9 @@ for name, router in routers.items():
         check(router["service"] == "auth-svc", f"{name}: outpostroute wijst niet naar Authentik")
     else:
         check("admin-auth" in (router.get("middlewares") or []), f"{name}: forward auth ontbreekt")
+ranges = http["middlewares"]["status-allow"]["ipAllowList"]["sourceRange"]
+check("status-allow" in (routers["status"].get("middlewares") or []), "status: IP-filter ontbreekt")
+check(all(item.endswith("/32") for item in ranges), "status: IP-filter is te breed")
 address = http["middlewares"]["admin-auth"]["forwardAuth"]["address"]
 check(address.endswith("/outpost.goauthentik.io/auth/traefik"), "forwardAuth wijst niet naar de outpost")
 

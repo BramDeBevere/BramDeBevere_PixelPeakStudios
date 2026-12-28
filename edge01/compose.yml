@@ -1,4 +1,15 @@
 services:
+  status:
+    image: nginx:1.27-alpine
+    container_name: pp-status
+    restart: unless-stopped
+    mem_limit: 64m
+    cpus: 0.25
+    volumes:
+      - /srv/pp-status:/usr/share/nginx/html:ro
+    networks:
+      - edge
+
   traefik:
     image: traefik:v3.2
     container_name: traefik

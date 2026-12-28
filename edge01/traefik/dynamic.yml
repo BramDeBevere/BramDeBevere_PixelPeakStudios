@@ -1,5 +1,12 @@
 http:
   routers:
+    status:
+      rule: "Host(`status.pixelpeak.test`)"
+      entryPoints:
+        - web
+      middlewares:
+        - status-allow
+      service: status-svc
     join:
       rule: "Host(`join.pixelpeak.test`)"
       entryPoints:
@@ -50,6 +57,11 @@ http:
       service: admin-svc
 
   middlewares:
+    status-allow:
+      ipAllowList:
+        sourceRange:
+          - "10.21.2.100/32"
+          - "100.110.149.107/32"
     admin-auth:
       forwardAuth:
         address: "http://10.20.27.172:9000/outpost.goauthentik.io/auth/traefik"
@@ -63,6 +75,10 @@ http:
           - X-authentik-meta-app
           - X-authentik-meta-provider
   services:
+    status-svc:
+      loadBalancer:
+        servers:
+          - url: "http://pp-status:80"
     join-svc:
       loadBalancer:
         servers:

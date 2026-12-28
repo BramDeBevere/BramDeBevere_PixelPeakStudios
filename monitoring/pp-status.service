@@ -1,0 +1,12 @@
+[Unit]
+Description=PixelPeak statuspagina bijwerken
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/bin/pp-generate-status.py
+User=nobody
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/srv/pp-status

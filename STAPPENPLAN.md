@@ -658,7 +658,7 @@ verplicht (en relevant voor de individuele verdediging, sectie 12.2 punt "eigen 
 **Voorwaarden:** geen.
 **Machine:** n.v.t.
 
-- [ ] 032.1 Kort overzicht: alle onderdelen zijn door de student zelf gebouwd (solo), met een eerlijke
+- [x] 032.1 (gedaan 2026-12-28: docs/architecture/bijdrage-reflectie.md) Kort overzicht: alle onderdelen zijn door de student zelf gebouwd (solo), met een eerlijke
       inschatting van bestede uren t.o.v. de richtwaarde van 25-30 uur.
 - [ ] 032.2 Reflectie op wat goed ging en wat lastig was, specifiek voor de individuele verdediging
       (architectuur uitleggen, testresultaten interpreteren, troubleshooten, eigen bijdrage).

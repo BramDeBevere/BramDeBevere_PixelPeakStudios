@@ -1,0 +1,12 @@
+[Unit]
+Description=PixelPeak controle van CPU, RAM en schijf
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/bin/pp-check-resources.py
+SyslogIdentifier=pp-resources
+DynamicUser=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes

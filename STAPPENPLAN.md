@@ -639,7 +639,7 @@ beveiligd en getest is.
 Van makkelijk naar moeilijk:
 - [x] 034.4 (gedaan 2026-12-28, bewijs: docs/testing/ci-checks.md) Geautomatiseerde configuratie-/securitychecks in CI.
 - [x] 034.5 (gedaan 2026-12-28, bewijs: docs/testing/ci-checks.md) Extra, geautomatiseerde policytests die verboden toegang aantoonbaar verboden houden.
-- [ ] 034.3 Waarschuwingen bij hoog CPU-/RAM-/diskgebruik (script met drempels, zonder monitoringplatform).
+- [x] 034.3 (gedaan 2026-12-28, bewijs: monitoring/README.md) Waarschuwingen bij hoog CPU-/RAM-/diskgebruik (script met drempels, zonder monitoringplatform).
 - [ ] 034.6 Een eenvoudige statuspagina met veilige healthinformatie (configuratie in bestanden, geen GUI).
 
 Niet gekozen (inschatting: te veel werk of GUI-stappen):

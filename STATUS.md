@@ -117,7 +117,7 @@ Mag er een firewall op de Proxmox-host, zodat alleen de beheerders 8006 en 22 be
 
 ## Exacte volgende actie
 
-Nu: stap 034 (decisions-log #54). 034.4 is gedaan (groene run, docs/testing/ci-checks.md). 034.5 is gedaan. Volgende actie: 034.3. 032.2 wacht.
+Nu: stap 034 (decisions-log #54). 034.4 is gedaan (groene run, docs/testing/ci-checks.md). 034.5 is gedaan. 034.3 is gedaan. Volgende actie: 034.6. 032.2 wacht.
 
 032.1 is gedaan (ongeveer 35 uur). Volgende actie: 032.2, reflectie voor de verdediging.
 

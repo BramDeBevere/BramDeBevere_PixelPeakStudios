@@ -117,6 +117,8 @@ Mag er een firewall op de Proxmox-host, zodat alleen de beheerders 8006 en 22 be
 
 ## Exacte volgende actie
 
+Stap 034 (bonus) is GEBLOKKEERD: SEC-01 staat op FAIL (sectie 13 vraagt eerst alle minimumtests). Daarom eerst stap 032.
+
 Stap 028 is afgerond: docs/operations/incident-report.md (incident uit stap 014). Stap 029 is afgerond (docs/testing/risk-register.md); stap 030 is afgerond (docs/architecture/overview.md); stap 031.1 is gedaan (docs/architecture/procesdossier.md, beslissing #52); 031.2 ook; 031.3 en de bronnen ook; stap 031 is afgerond; de volgende actie is stap 032: bijdrage- en reflectienota.
 
 Testmatrix: 27 PASS en 1 FAIL. SEC-01: SSH op de VM's is dicht voor gasten (runbook sectie 45), de Proxmox-host nog niet; toestemming van de docent nodig. T-05 (Jellyfin-aanmelding na deactivatie) staat nog open.

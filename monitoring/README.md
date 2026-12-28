@@ -34,3 +34,29 @@ het systeem wijzigen (ProtectSystem=strict, NoNewPrivileges), opent geen poort e
 
 Er wordt niemand automatisch verwittigd: de beheerder moet het log of systemctl --failed
 bekijken. De waarschuwing is enkel op edge01 nagebootst. Het gedrag na een herstart is niet getest.
+
+# Statuspagina (bonus, stap 034.6)
+
+## Wat
+
+generate_status.py draait elke minuut op edge01 (pp-status.timer) en schrijft
+/srv/pp-status/index.html. De container pp-status (nginx) toont die via Traefik op
+http://status.pixelpeak.test. Alle instellingen staan in bestanden.
+
+## Beveiliging
+
+- Enkel dienstnaam, OK of STORING en het tijdstip: geen adressen, versies of foutmeldingen.
+- IP-filter in Traefik: enkel de beheerpc (labadres en Tailscale-adres).
+- De container publiceert geen poort en leest de map read-only. Het script draait als nobody.
+
+## Test (2026-12-28)
+
+- Meting op edge01: alle zes diensten OK.
+- Beheerpc: 200 OK met de tabel.
+- media01: 403.
+- CI: de run op commit 38977bc is geslaagd.
+
+## Beperkingen
+
+Het verkeer loopt over HTTP. Een echte storing is niet op het lab nagebootst.
+Krijgt de beheerpc een ander adres, dan moet het IP-filter in dynamic.yml mee veranderen.

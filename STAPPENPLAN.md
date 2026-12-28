@@ -39,7 +39,7 @@ staan in `START.md` sectie 4 — volg die strikt.
 - [x] 029 Risicoregister - afgerond 2026-12-22
 - [x] 030 Architectuurschema - afgerond 2026-12-27
 - [x] 031 Procesdossier afwerken - afgerond 2026-12-28
-- [ ] 034 (bonus) Uitbreidingen sectie 13: 034.4, 034.5, 034.3 en 034.6 — op vraag van de student vóór 032 gezet (2026-12-28)
+- [x] 034 (bonus) Uitbreidingen sectie 13: 034.4, 034.5, 034.3 en 034.6 — op vraag van de student vóór 032 gezet (2026-12-28)
 - [ ] 032 Bijdrage- en reflectienota
 - [ ] 033 Eindcheck en voorbereiding mondelinge verdediging
 
@@ -640,7 +640,7 @@ Van makkelijk naar moeilijk:
 - [x] 034.4 (gedaan 2026-12-28, bewijs: docs/testing/ci-checks.md) Geautomatiseerde configuratie-/securitychecks in CI.
 - [x] 034.5 (gedaan 2026-12-28, bewijs: docs/testing/ci-checks.md) Extra, geautomatiseerde policytests die verboden toegang aantoonbaar verboden houden.
 - [x] 034.3 (gedaan 2026-12-28, bewijs: monitoring/README.md) Waarschuwingen bij hoog CPU-/RAM-/diskgebruik (script met drempels, zonder monitoringplatform).
-- [ ] 034.6 Een eenvoudige statuspagina met veilige healthinformatie (configuratie in bestanden, geen GUI).
+- [x] 034.6 (gedaan 2026-12-28, bewijs: monitoring/README.md) Een eenvoudige statuspagina met veilige healthinformatie (configuratie in bestanden, geen GUI).
 
 Niet gekozen (inschatting: te veel werk of GUI-stappen):
 - 034.1 TLS op alle hostnamen.

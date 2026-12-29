@@ -12,7 +12,7 @@ Korte uitleg voor een nieuwe lezer (mens of AI): wat betekent elke naam die in A
 
 ## Groepen (Directory > Groups)
 
-Een groep bepaalt wat iemand mag. Aangemaakt in stap 020.1, alle zonder supergebruiker-rechten. De groepen komen uit eis 6.6 van de opdracht. Voorlopig regelen de groepen nog niets, want de forward auth en de Jellyfin-koppeling komen pas in de stappen 023 tot en met 025.
+Een groep bepaalt wat iemand mag. Aangemaakt in stap 020.1, alle zonder supergebruiker-rechten. De groepen komen uit eis 6.6 van de opdracht. De koppeling met Jellyfin en de forward auth is gebouwd in de stappen 023 tot en met 025.
 
 | Groep | Wat de naam betekent | Bedoeld voor | Geeft zelf nooit |
 |---|---|---|---|

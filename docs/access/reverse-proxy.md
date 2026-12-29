@@ -88,6 +88,5 @@ Dit overzicht moet bij elke nieuwe route in dezelfde stap worden bijgewerkt.
   over HTTP op `web`. TLS is bonus (sectie 13 van de opdracht).
 - **Geen centrale security headers:** eis 6.5 vraagt dit "waar ze de applicatie niet breken". Nog niet
   geconfigureerd.
-- **Forward auth voor `admin` en `map`:** map sinds stap 025.1.
 - **Geen aparte WebSocket-/forwarded-headerconfiguratie voor Jellyfin:** de route staat er (023.2), login en afspelen werken zonder; WebSocket-functies zijn niet apart getest.
 - **Lab-pad (10.20.27.171) alleen vanaf edge01 zelf getest;** het tailnetpad is ook vanaf bramlaptop getest.

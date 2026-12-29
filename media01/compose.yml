@@ -1,6 +1,6 @@
 # media01: drie gescheiden Docker-netwerken (eis 5.3, stap 019.1) + Authentik en PostgreSQL (stap 019.2)
 networks:
-  # applicatiecontainers (join-page, later Jellyfin en adminapp)
+  # applicatiecontainers (join-page, Jellyfin en adminapp)
   apps:
     name: media01-apps
   # Authentik server + worker
@@ -56,7 +56,7 @@ services:
       retries: 5
       start_period: 20s
 
-  # Authentik server: authentik-netwerk (toegang tot de IdP) + db-netwerk (database). Nog geen ports-sectie.
+  # Authentik server: authentik-netwerk (toegang tot de IdP) + db-netwerk (database).
   authentik-server:
     image: ghcr.io/goauthentik/server:2026.8.5
     container_name: authentik-server
@@ -64,7 +64,7 @@ services:
     cpus: 1.0
     restart: unless-stopped
     command: server
-    # tijdelijk (019.3): enkel loopback, bereikbaar via SSH-tunnel vanaf de pc
+    # loopback: beheer via SSH-tunnel vanaf de pc (stap 019.3)
     ports:
       - "127.0.0.1:9000:9000"
       # lab-adres voor Traefik op edge01 (stap 023.1); afgeschermd met DOCKER-USER, zie runbook sectie 27
@@ -107,7 +107,7 @@ services:
       postgresql:
         condition: service_healthy
 
-  # Jellyfin: mediaserver, nog zonder OIDC (dat komt in stap 023). Media read-only gemount (eis 6.8).
+  # Jellyfin: mediaserver, login via Authentik (OIDC, SSO-plugin, stap 023). Media read-only gemount (eis 6.8).
   jellyfin:
     image: jellyfin/jellyfin:10.10.7
     container_name: jellyfin

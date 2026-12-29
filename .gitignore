@@ -1,28 +1,31 @@
-# secrets en lokale config
+# Geheimen en lokale configuratie
 .env
 *.env
 !.env.example
-
-# logs
-*.log
-logs/
-
-# geheimen/TOTP-gerelateerd
+*.key
 *secret*
 *token*
 *.totp
 *recovery*
 
-# testmedia (niet in Git, zie opdracht sectie 10)
+# Logs
+*.log
+logs/
+
+# Testmedia (niet in Git, zie opdracht sectie 10)
 *.mp4
 *.mkv
 *.mov
 
-# OS/editor
+# Python
+__pycache__/
+*.pyc
+
+# OS en editor
 .DS_Store
 Thumbs.db
 .vscode/
 
-# Stap 017: lokale venv en tijdelijke wereldkopie, niet in git
+# Lokale venv en tijdelijke wereldkopie op game01 (stap 017)
 game01/world-map/venv/
 game01/world-map/region-snapshot/

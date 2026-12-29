@@ -1,4 +1,70 @@
-# VM-baseline (Debian 13)
+# Installatierunbook
+
+Reproduceerbare installatie met het bewijs per stap, in volgorde van uitvoering.
+
+## Inhoud
+
+**Basisinstallatie, netwerk en proxy**
+
+- [1. VM in Proxmox](#1-vm-in-proxmox)
+- [2. Installatie](#2-installatie)
+- [3. Netwerk](#3-netwerk)
+- [4. sudo (alleen nodig bij ingesteld rootwachtwoord)](#4-sudo-alleen-nodig-bij-ingesteld-rootwachtwoord)
+- [5. Updates, tijd, tekstmodus](#5-updates-tijd-tekstmodus)
+- [6. SSH](#6-ssh)
+- [7. Docker (officiële apt-repository, geen get.docker.com-script)](#7-docker-officiële-apt-repository-geen-getdockercom-script)
+- [8. Poortinventaris](#8-poortinventaris)
+- [9. Tailscale](#9-tailscale)
+- [10. Traefik (edge01 only)](#10-traefik-edge01-only)
+- [11. Split DNS (edge01 only)](#11-split-dns-edge01-only)
+- [12. Backendisolatie (DOCKER-USER, per backend-VM)](#12-backendisolatie-docker-user-per-backend-vm)
+
+**Minecraft en wereldkaart**
+
+- [13. Minecraft-server op game01 (stap 015)](#13-minecraft-server-op-game01-stap-015)
+- [14. Poortcontrole game01 (stap 016)](#14-poortcontrole-game01-stap-016)
+- [15. Backendisolatie wereldkaart game01 (stap 018)](#15-backendisolatie-wereldkaart-game01-stap-018)
+
+**Authentik**
+
+- [16. Authentik + PostgreSQL op media01 (stap 019.1 en 019.2)](#16-authentik--postgresql-op-media01-stap-0191-en-0192)
+- [17. Authentik-groepen (stap 020.1, 2026-12-09)](#17-authentik-groepen-stap-0201-2026-12-09)
+- [18. Authentik-testidentiteiten (stap 020.2, 2026-12-09)](#18-authentik-testidentiteiten-stap-0202-2026-12-09)
+- [19. Enrollmentflow pp-enrollment testen (stap 020.3 en 020.4, 2026-12-09)](#19-enrollmentflow-pp-enrollment-testen-stap-0203-en-0204-2026-12-09)
+- [20. Bewijs pp-playtesters zonder toegang (stap 020.5, 2026-12-09)](#20-bewijs-pp-playtesters-zonder-toegang-stap-0205-2026-12-09)
+- [21. Auditevents van activeren, groep toekennen en deactiveren (stap 021.1, 2026-12-09)](#21-auditevents-van-activeren-groep-toekennen-en-deactiveren-stap-0211-2026-12-09)
+- [22. Offboarding: Authentik-groepen, Tailscale-groep en Minecraft-whitelist apart intrekken (stap 021.2, 2026-12-09 tot 2026-12-10)](#22-offboarding-authentik-groepen-tailscale-groep-en-minecraft-whitelist-apart-intrekken-stap-0212-2026-12-09-tot-2026-12-10)
+- [23. Sessies na deactivatie van een testaccount (stap 021.3, 2026-12-10)](#23-sessies-na-deactivatie-van-een-testaccount-stap-0213-2026-12-10)
+
+**Jellyfin, adminapp en forward auth**
+
+- [24. Jellyfin-container op media01 (stap 022.1, 2026-12-10)](#24-jellyfin-container-op-media01-stap-0221-2026-12-10)
+- [25. Jellyfin: library met testvideo en direct-playtest (stap 022.2 t.e.m. 022.4, 2026-12-10)](#25-jellyfin-library-met-testvideo-en-direct-playtest-stap-0222-tem-0224-2026-12-10)
+- [26. Adminapp op media01 en backendisolatie van poort 8083 (stap 024.1, 2026-12-10)](#26-adminapp-op-media01-en-backendisolatie-van-poort-8083-stap-0241-2026-12-10)
+- [27. Jellyfin SSO-plugin en Authentik-route voor OIDC (stap 023.1, 2026-12-10)](#27-jellyfin-sso-plugin-en-authentik-route-voor-oidc-stap-0231-2026-12-10)
+- [28. Jellyfin: groepsbinding, rolcontrole, TLS voor Authentik en de logintests JEL-01 en JEL-02 (stap 023.2, 2026-12-10)](#28-jellyfin-groepsbinding-rolcontrole-tls-voor-authentik-en-de-logintests-jel-01-en-jel-02-stap-0232-2026-12-10)
+- [29. Auditevents voor login, weigering en beheer (stap 023.3, 2026-12-10)](#29-auditevents-voor-login-weigering-en-beheer-stap-0233-2026-12-10)
+- [30. Break-glassaccount voor Jellyfin (stap 023.4, 2026-12-10)](#30-break-glassaccount-voor-jellyfin-stap-0234-2026-12-10)
+- [31. Deactivatie en bestaande sessies in Jellyfin (stap 023.5, 2026-12-10)](#31-deactivatie-en-bestaande-sessies-in-jellyfin-stap-0235-2026-12-10)
+- [32. Backendisolatie van Jellyfin (poort 8096) en hertest van de logins (stap 023.6, 2026-12-11)](#32-backendisolatie-van-jellyfin-poort-8096-en-hertest-van-de-logins-stap-0236-2026-12-11)
+- [33. Adminapp achter Traefik forward auth met pp-it-admins (stap 024.2, 2026-12-11)](#33-adminapp-achter-traefik-forward-auth-met-pp-it-admins-stap-0242-2026-12-11)
+- [34. TOTP als step-up MFA voor de adminapp (stap 024.3, 2026-12-20)](#34-totp-als-step-up-mfa-voor-de-adminapp-stap-0243-2026-12-20)
+- [35. Header-spoofingtest op de adminapp (stap 024.4, IAM-02, 2026-12-22)](#35-header-spoofingtest-op-de-adminapp-stap-0244-iam-02-2026-12-22)
+- [36. Fail-closed test van de adminapp bij uitval van Authentik (stap 024.5, 2026-12-22)](#36-fail-closed-test-van-de-adminapp-bij-uitval-van-authentik-stap-0245-2026-12-22)
+- [37. Forward auth op de wereldkaart (stap 025.1, 2026-12-22)](#37-forward-auth-op-de-wereldkaart-stap-0251-2026-12-22)
+- [38. Toegang tot de wereldkaart per groep (stap 025.2, 2026-12-22)](#38-toegang-tot-de-wereldkaart-per-groep-stap-0252-2026-12-22)
+- [39. Header-spoofingtest op de wereldkaart (stap 025.3, MAP-03, 2026-12-22)](#39-header-spoofingtest-op-de-wereldkaart-stap-0253-map-03-2026-12-22)
+- [40. Fail-closed test van de wereldkaart (stap 025.4, 2026-12-22)](#40-fail-closed-test-van-de-wereldkaart-stap-0254-2026-12-22)
+
+**Tests en afscherming**
+
+- [41. Fail-closed test bij uitval van Authentik (stap 026, FAIL-01, 2026-12-22)](#41-fail-closed-test-bij-uitval-van-authentik-stap-026-fail-01-2026-12-22)
+- [42. VPN-01 en VPN-04 via Tailscale (stap 027.2, 2026-12-22)](#42-vpn-01-en-vpn-04-via-tailscale-stap-0272-2026-12-22)
+- [43. IAM-05: pending-account tegen alle beschermde diensten (stap 027.2, 2026-12-22)](#43-iam-05-pending-account-tegen-alle-beschermde-diensten-stap-0272-2026-12-22)
+- [44. SEC-02: beheerinterfaces als Staff en playtester (stap 027.2, 2026-12-22)](#44-sec-02-beheerinterfaces-als-staff-en-playtester-stap-0272-2026-12-22)
+- [45. SEC-01: SSH beperken tot de beheerpc (2026-12-27)](#45-sec-01-ssh-beperken-tot-de-beheerpc-2026-12-27)
+
+## VM-baseline (Debian 13)
 
 ## 1. VM in Proxmox
 - ISO debian-13.7.0-amd64-netinst.iso (SHA-512 door Proxmox geverifieerd), opslag local-zfs
@@ -534,7 +600,7 @@ Drie bronnen, alle op media01: (1) de tabel `authentik_events_event`, opgevraagd
 2. De events van een beheerwijziging tonen model, methode en pad maar geen diff.
 3. Wijzigingen in de Jellyfin-pluginconfiguratie en in Jellyfin zelf staan niet in Authentik.
 4. Het Client IP is 172.18.0.1 (Docker-gateway), dus de bron van een login of beheerhandeling is niet herleidbaar.
-5. Er bestaat een applicatie `pp-admin` (aangemaakt 14:28:57 lokaal) die niet in de repo staat; zie STATUS.md, open probleem 9.
+5. Er bestaat een applicatie `pp-admin` (aangemaakt 14:28:57 lokaal) die niet in de repo staat; zie STATUS-historiek.md, open probleem 9.
 
 ## 30. Break-glassaccount voor Jellyfin (stap 023.4, 2026-12-10)
 
@@ -556,7 +622,7 @@ Machines: `media01` (10.20.27.172, prompt `bram@media01:~$`) en de pc `bramlapto
 1. Dit bewijst de lokale login, niet het gedrag tijdens een uitval van Authentik. Dat volgt in 026 (FAIL-01).
 2. De login ging rechtstreeks naar poort 8096, niet via Traefik. Na 023.6 bereikt de pc die poort niet meer en moet de login opnieuw getest worden via `http://jellyfin.pixelpeak.test`.
 3. ⚠ Dat recht 0 de beheerder is, was een aanname uit het Jellyfin-model en is bevestigd door het zichtbare Controlepaneel, niet door documentatie.
-4. ⚠ `pp-test-media` heeft in de database ook een ingevuld wachtwoordveld ondanks de SSO-provider. Niet onderzocht (STATUS.md, open probleem 10).
+4. ⚠ `pp-test-media` heeft in de database ook een ingevuld wachtwoordveld ondanks de SSO-provider. Niet onderzocht (STATUS-historiek.md, open probleem 10).
 5. Het lockoutgedrag bij mislukte pogingen is niet getest. `InvalidLoginAttemptCount` stond op 0.
 6. Het wachtwoord is door de student bevestigd als labwachtwoord dat nergens anders wordt gebruikt (antwoord ja, 2026-12-10). Het is nooit in de chat of de repo gekomen.
 7. `pp-jf-admin` is ook de dagelijkse beheerder van Jellyfin (beslissing #45).
@@ -622,7 +688,7 @@ Bewijs (2026-12-11):
 
 **Eerlijke beperkingen.**
 
-1. Bronadres via Traefik: Jellyfin toont 10.20.27.171 (edge01), terwijl rechtstreekse logins eerder die dag 10.21.2.100 (de pc) toonden. Jellyfin ziet enkel de proxy; forwarded headers en de instelling voor bekende proxies zijn niet onderzocht. De herleidbaarheid van logins in de Jellyfin-audit is daardoor beperkt (STATUS open probleem 11).
+1. Bronadres via Traefik: Jellyfin toont 10.20.27.171 (edge01), terwijl rechtstreekse logins eerder die dag 10.21.2.100 (de pc) toonden. Jellyfin ziet enkel de proxy; forwarded headers en de instelling voor bekende proxies zijn niet onderzocht. De herleidbaarheid van logins in de Jellyfin-audit is daardoor beperkt (STATUS-historiek, open probleem 11).
 2. De SSO-hertest is een waarneming van de student; er is geen screenshot of logregel van bewaard en de Authentik-events zijn niet bekeken.
 3. Het Tailscale-pad naar 8096 is niet apart getest. Afgeleid uit sectie 24 en 27: Jellyfin luistert enkel op 10.20.27.172, niet op het Tailscale-adres.
 4. ⚠ Meldingen in het Jellyfin-Controlepaneel: `User pp-test-media has been deleted` (2026-12-10 om 13:36), terwijl `pp-test-media` op 2026-12-10 om 23:47 weer online kwam. Afgeleid, niet onderzocht: de SSO-login maakte de gebruiker opnieuw aan.
@@ -669,7 +735,7 @@ Op media01 (authentik_host in de outpostconfig, daarna herstart van authentik-se
 - TOTP ontbreekt (024.3). IAM-01 en IAM-02 zijn daarom niet volledig: het groepsdeel is bewezen.
 - Header-spoofing (024.4) en fail-closed (024.5) zijn niet getest. De adminapp neemt X-Authentik-headers nog blind over (sectie 26), maar poort 8083 is enkel bereikbaar vanaf edge01 (DOCKER-USER).
 - Het Tailscale-pad naar admin.pixelpeak.test is niet apart getest.
-- Het bronadres in de adminapp-log is edge01 (10.20.27.171), net als bij Jellyfin via Traefik (STATUS open probleem 11).
+- Het bronadres in de adminapp-log is edge01 (10.20.27.171), net als bij Jellyfin via Traefik (STATUS-historiek, open probleem 11).
 - authentik_host is via SQL gezet. Controleer in de interface of de waarde klopt (Applications > Outposts > authentik Embedded Outpost).
 
 ## 34. TOTP als step-up MFA voor de adminapp (stap 024.3, 2026-12-20)

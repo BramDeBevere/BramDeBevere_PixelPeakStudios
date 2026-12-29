@@ -1,10 +1,11 @@
-# game01 - Minecraft-server
+# game01 (10.20.27.173): Minecraft en wereldkaart
 
 Machine: `game01`, 10.20.27.173 (Tailscale 100.68.78.106). Beslissingen: `docs/architecture/decisions/decisions-log.md` #21 t.e.m. #24. Bewijs en tests: `docs/operations/installation-runbook.md` sectie 13.
 
 ## Bestanden
 
-- `compose.yml`: de server (image `itzg/minecraft-server:2026.9.2`, Minecraft 26.1.2 vanilla, Java 25).
+- `compose.yml`: de Minecraft-server (image `itzg/minecraft-server:2026.9.2`, Minecraft 26.1.2 vanilla, Java 25) en de kaartwebserver.
+- `world-map/`: `generate_map.py` maakt de kaart, `public/` wordt getoond op `map.pixelpeak.test`.
 - `.env` (staat alleen op game01, niet in Git): `MC_WHITELIST=naam1,naam2`. Voorbeeld in `../.env.example`.
 
 ## Gebruik (op game01, in `~/game01`)

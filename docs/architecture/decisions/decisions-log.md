@@ -62,6 +62,6 @@
 | 54 | Stap 034 (bonus) toch uitvoeren terwijl SEC-01 op FAIL staat | Keuze van de student; volgens sectie 13 telt de bonus mogelijk niet mee |
 | 55 | Eigen e-mailadressen, tailnetidentiteiten en spelersnaam blijven in de docs staan (eindcheck, 2026-12-28) | Enkel eigen gegevens, nodig als testbewijs; de repo is prive |
 
-Nog te beslissen: interne DNS-oplossing is gekozen (dnsmasq, zie #16); HTTP vs HTTPS (TLS is bonus, sectie 13; alleen auth.pixelpeak.test heeft sinds 023.2 TLS, zie #44); kaarttool/renderer.
+Eerder open keuzes, intussen beslist: interne DNS (dnsmasq, #16), TLS (enkel auth.pixelpeak.test, #44) en de wereldkaart (eigen script, #27).
 
-Nog openstaand/onzeker: zie `STATUS.md` voor actuele open problemen (de backendisolatie van media01:8081 is opgelost, zie #20).
+Open werk: zie `docs/project/STATUS.md` (de backendisolatie van media01:8081 is opgelost, zie #20).

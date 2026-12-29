@@ -98,6 +98,7 @@ De vijf testgebruikers zijn van het type Internal User, elk in precies een groep
 | `pp-admin-authorization` | De Authorization Flow van de provider `pp-admin` (titel PixelPeak Admin Authorization), bevat enkel `pp-admin-mfa` |
 | `pp-admin-mfa` | Authenticator Validation Stage, order 10: enkel TOTP, Last validation threshold seconds=0, Not configured action Deny (⚠ wie hem wanneer aanmaakte is niet onderzocht) |
 | `TOTP Authenticator` | Het TOTP-apparaat van `pp-test-itadmin` (type TOTP Device), ingeschreven op 2026-12-20; de seed staat enkel bij de student |
+
 ## Wereldkaart (stap 025.1, Applications)
 
 | Naam | Wat het is |

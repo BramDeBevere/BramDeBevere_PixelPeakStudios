@@ -129,3 +129,14 @@ Opmerkingen:
 ## Offboarding-test stap 021.2 (2026-12-09 tot 2026-12-10)
 
 Voor het bewijs dat de Tailscale-groep apart wordt ingetrokken is `BramDeBevere@github` tijdelijk uit `group:minecraft-players` gehaald (policy opgeslagen om 22:50, de test van die identiteit tijdelijk omgekeerd: tag:game:25565 van accept naar deny, anders weigert de console het opslaan). Gevolg voor profiel 2270: `game01` verdween uit `tailscale status` en poort 25565 gaf False. Daarna is de oorspronkelijke policy teruggezet (hierboven) en was `game01` weer bereikbaar (True via Tailscale). Details: `docs/operations/installation-runbook.md` sectie 22, beslissing #38.
+
+## Opruimen na de opdracht (eis 6.4)
+
+Dit is het plan. Het is nog niet uitgevoerd.
+
+1. **Tijdelijke rechten:** `BramDeBevere@github` uit `group:minecraft-players` halen (Access controls) en de policytest mee aanpassen.
+2. **VM-nodes:** op edge01, media01 en game01 `sudo tailscale logout`, daarna de nodes verwijderen onder Machines.
+3. **Testtoestellen:** `bramlaptop` en `bramlaptop-1` verwijderen onder Machines.
+4. **Split DNS:** de nameserver voor `pixelpeak.test` verwijderen onder DNS.
+5. **Policy en gebruikers:** groep, tags en grants verwijderen en de reservebeheerder verwijderen onder Users.
+6. **Controle:** Machines toont geen projectnodes meer.

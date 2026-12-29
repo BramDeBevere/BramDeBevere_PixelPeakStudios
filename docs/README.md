@@ -1,38 +1,52 @@
 # Documentatie
 
-Begin met [`../UITLEG.md`](../UITLEG.md). Hieronder staat alle detaildocumentatie.
+Nieuw in het project? Lees eerst [UITLEG.md](../UITLEG.md). Hieronder staat alle detaildocumentatie.
 
 ## Architectuur
-- [Overzicht en schema](architecture/overview.md)
-- [Resourcebudget](architecture/resource-budget.md)
-- [Beslissingenlog](architecture/decisions/decisions-log.md)
-- [Procesdossier](architecture/procesdossier.md)
-- [Bijdrage en reflectie](architecture/bijdrage-reflectie.md)
-- [Voorbereiding verdediging](architecture/verdediging.md)
+
+| Document | Inhoud |
+|---|---|
+| [Overzicht](architecture/overview.md) | schema en de vijf verkeersketens |
+| [Resourcebudget](architecture/resource-budget.md) | CPU, RAM en disk per VM |
+| [Beslissingenlog](architecture/decisions/decisions-log.md) | elke keuze met reden |
+| [Procesdossier](architecture/procesdossier.md) | bouwvolgorde, problemen, bronnen en slotvraag |
+| [Bijdrage en reflectie](architecture/bijdrage-reflectie.md) | eigen werk en terugblik |
+| [Verdediging](architecture/verdediging.md) | demoplan en negatieve tests |
 
 ## Netwerk
-- [IP-plan](network/ip-plan.md)
-- [Zones en toegangsmatrix](network/zones-access-matrix.md)
+
+| Document | Inhoud |
+|---|---|
+| [IP-plan](network/ip-plan.md) | adressen |
+| [Zones en toegangsmatrix](network/zones-access-matrix.md) | wie mag waarheen |
 
 ## Toegang en identiteit
-- [Tailscale-beleid](access/tailscale-policy.md)
-- [Reverse proxy](access/reverse-proxy.md)
-- [Identiteits- en toegangsmatrix](access/identity-access-matrix.md)
-- [Enrollment en lifecycle](access/enrollment-lifecycle.md)
-- [Namen in Authentik](access/authentik-namen.md)
-- [Break-glassaccount](access/break-glass.md)
+
+| Document | Inhoud |
+|---|---|
+| [Tailscale-beleid](access/tailscale-policy.md) | VPN-regels, Split DNS en opruimplan |
+| [Reverse proxy](access/reverse-proxy.md) | Traefik-routes |
+| [Identiteits- en toegangsmatrix](access/identity-access-matrix.md) | groepen en testgebruikers |
+| [Enrollment en lifecycle](access/enrollment-lifecycle.md) | van uitnodiging tot offboarding |
+| [Namen in Authentik](access/authentik-namen.md) | wat elke naam betekent |
+| [Break-glassaccount](access/break-glass.md) | noodtoegang |
 
 ## Beheer
-- [Installatierunbook](operations/installation-runbook.md)
-- [Incidentrapport](operations/incident-report.md)
-- [Moeilijkheden](operations/moeilijkheden.md)
+
+| Document | Inhoud |
+|---|---|
+| [Installatierunbook](operations/installation-runbook.md) | stap voor stap, met bewijs |
+| [Incidentrapport](operations/incident-report.md) | backendisolatie |
+| [Moeilijkheden](operations/moeilijkheden.md) | problemen en oplossingen |
 
 ## Testen
-- [Acceptatietests](testing/acceptance-tests.md)
-- [Risicoregister](testing/risk-register.md)
-- [CI- en policytests](testing/ci-checks.md)
+
+| Document | Inhoud |
+|---|---|
+| [Acceptatietests](testing/acceptance-tests.md) | de 28 verplichte tests |
+| [Risicoregister](testing/risk-register.md) | restrisico's |
+| [CI- en policytests](testing/ci-checks.md) | automatische controles |
 
 ## Projectopvolging
-- [START](project/START.md): werkregels voor een nieuwe AI-chat
-- [STATUS](project/STATUS.md): actuele stand
-- [STAPPENPLAN](project/STAPPENPLAN.md): alle stappen met afvinklijst
+
+Zie [project/](project/README.md): status, stappenplan en historiek.

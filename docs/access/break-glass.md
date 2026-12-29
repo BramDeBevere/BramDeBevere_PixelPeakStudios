@@ -1,6 +1,6 @@
 # Break-glassaccount (Jellyfin)
 
-Status op 2026-12-10 (stap 023.4). Eis: opdracht 6.8. Bewijs: `docs/operations/installation-runbook.md` sectie 30, beslissing #45 in de decisions-log. Dit document bevat bewust **geen wachtwoord**.
+Status op 2026-12-22 (stap 023.4, aangevuld in 023.6 en 026). Eis: opdracht 6.8. Bewijs: `docs/operations/installation-runbook.md` sectie 30, beslissing #45 in de decisions-log. Dit document bevat bewust **geen wachtwoord**.
 
 ## Wat het is
 

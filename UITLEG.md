@@ -206,7 +206,7 @@ Nieuwe logins falen, adminapp en kaart geven een fout (fail-closed), de uitnodig
 | `.github/workflows/checks.yml` | CI bij elke push |
 | `.env.example` | Welke variabelen nodig zijn |
 | `docs/` | Documentatie ([inhoud](docs/README.md)) |
-| `docs/project/` | START, STATUS en STAPPENPLAN |
+| `docs/project/` | START, STATUS, STAPPENPLAN en de historiek |
 | `proxmox/`, `opdracht/` | VM-gegevens en de opdracht |
 
 ### Op de VM's
@@ -348,6 +348,7 @@ Meer in [moeilijkheden.md](docs/operations/moeilijkheden.md). Test altijd een to
 
 - **SEC-01 (FAIL):** de Proxmox-host (8006 en 22) is voor een gast bereikbaar. Wacht op toestemming van de docent voor een firewall. Stap 033.1.
 - **T-05:** Jellyfin-aanmelding intrekken na deactivatie is niet getest.
+- **Nog te doen voor de eisen:** padanalyse en zichtbaarheidstabel (6.4), CPU-limiet Minecraft (6.2), security headers, gekende proxy en accesslog (6.5), verbruik meten (4.1). Zie [STATUS](docs/project/STATUS.md).
 
 ### Bekende beperkingen
 

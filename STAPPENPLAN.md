@@ -41,7 +41,7 @@ staan in `START.md` sectie 4 — volg die strikt.
 - [x] 031 Procesdossier afwerken - afgerond 2026-12-28
 - [x] 034 (bonus) Uitbreidingen sectie 13: 034.4, 034.5, 034.3 en 034.6 — op vraag van de student vóór 032 gezet (2026-12-28)
 - [x] 032 Bijdrage- en reflectienota
-- [ ] 033 Eindcheck en voorbereiding mondelinge verdediging
+- [ ] 033 Eindcheck en voorbereiding mondelinge verdediging - GEBLOKKEERD: 033.1 wacht op antwoord docent (SEC-01)
 
 ---
 
@@ -685,9 +685,9 @@ indiening).
       een geslaagde login onbedoeld te veel vertrouwen geeft?"*
 - [x] 033.3 (2026-12-28: enrollment geoefend en voorcontrole OK; Jellyfin, kaart en Minecraft niet opnieuw geoefend, keuze student) Live demo-oefening: uitnodiging/enrollment, Jellyfin, wereldkaart, Minecraft — elk binnen de
       tijdslimieten uit sectie 11.
-- [ ] 033.4 Minstens één negatieve test/foutscenario goed kunnen tonen en uitleggen (de docent kiest er
+- [x] 033.4 Minstens één negatieve test/foutscenario goed kunnen tonen en uitleggen (de docent kiest er
       tijdens de verdediging zelf één).
-- [ ] 033.5 Resterende risico's (uit stap 029) kunnen benoemen, en minstens één component buiten de eigen
+- [x] 033.5 Resterende risico's (uit stap 029) kunnen benoemen, en minstens één component buiten de eigen
       hoofdtaak kunnen toelichten (relevant, ook al is dit een solo-project — sectie 12.2 vraagt dit
       expliciet).
 

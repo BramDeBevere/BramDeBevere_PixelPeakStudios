@@ -117,6 +117,8 @@ Mag er een firewall op de Proxmox-host, zodat alleen de beheerders 8006 en 22 be
 
 ## Exacte volgende actie
 
+2026-12-29: 033.2 t.e.m. 033.5 gedaan (uitleg in docs/architecture/verdediging.md). GEBLOKKEERD: 033.1 wacht op antwoord docent over een firewall op de Proxmox-host (SEC-01). Deadline 3 januari 2027.
+
 Stap 032 en 034 zijn afgerond. Volgende actie: 033.1, de eindcheck (sectie 15 van de opdracht). Bezig: op 2026-12-28 stonden alle 10 containers op edge01, media01 en game01 op Up; Git-geschiedenis op geheime bestanden en tokenpatronen nagekeken: niets gevonden; persoonsgegevens: zie decisions-log #55. Open voor 033.1 is enkel SEC-01 (Proxmox-host). 033.2 gedaan (slotvraag in procesdossier.md). 033.3 afgesloten (enrollment geoefend, rest niet opnieuw, keuze student). Volgende: 033.4 en 033.5.
 
 

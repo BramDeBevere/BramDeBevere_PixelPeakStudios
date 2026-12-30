@@ -61,4 +61,4 @@ Uitgebreid schema: [overview.md](docs/architecture/overview.md).
 
 - Geheimen staan nooit in Git. Zie `.env.example`.
 - Gebruik nooit `docker compose down -v`: dat wist de data.
-- Deze repo blijft privé.
+- Deze repo staat publiek. Wachtwoorden en sleutels horen er nooit in.

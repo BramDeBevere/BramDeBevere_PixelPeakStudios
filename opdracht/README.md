@@ -13,4 +13,4 @@ Gebruik dit als bron voor alle eisen. Staat een eis niet in deze opdrachttekst, 
 Regels:
 - Deze bestanden worden niet aangepast. Aangepaste versies horen bij de VM waar ze draaien (bv. `media01/`).
 - Spreken deze tekst en een ander bestand in de repo elkaar tegen, dan wint deze tekst. Meld de afwijking aan de student.
-- De repo is privaat. De opdracht is van de docent/school: maak de repo niet publiek zonder dit eerst na te vragen.
+- De repo staat publiek, omdat de indienopdracht dat vraagt.

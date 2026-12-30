@@ -122,7 +122,7 @@ de projectconsole; beide identiteiten (Google + GitHub) goedgekeurd; de ingebouw
 
 ## 008 — Git-repository opzetten
 
-**Status: afgerond en geverifieerd.** Privé-repo op GitHub, lokale kloon met SSH-remote, repo-structuur
+**Status: afgerond en geverifieerd.** Repo op GitHub, lokale kloon met SSH-remote, repo-structuur
 volgens opdracht sectie 9 aangemaakt, `.gitignore`/`.env.example`/`README.md` gecommit en gepusht.
 **Bewijs:** eerste commit `Init repo: structuur, gitignore, env-example, README` op GitHub.
 

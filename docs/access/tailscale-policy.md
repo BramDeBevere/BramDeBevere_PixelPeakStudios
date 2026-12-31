@@ -7,13 +7,13 @@
 | BramDeBevere@github | Admin, reservebeheerder | lid van group:minecraft-players |
 
 Beide identiteiten zijn van mij omdat ik alleen werk. Mijn e-mailadres heb ik vervangen door `beheerder@example.com`.
-Geen gedeelde accounts, elk teamlid/elke rol een eigen identiteit.
+Ik gebruik geen gedeelde accounts, elke rol heeft een eigen identiteit.
 
 ## Tags (horen bij nodes, niet bij gebruikers)
 `tag:edge` (edge01), `tag:media` (media01), `tag:game` (game01). Owner van alle tags: `autogroup:admin`.
 Geen subnetrouter, geen geadverteerde routes, geen exit node op geen van de drie nodes.
 
-## ACL / grants (opgeslagen, tests slagen - bevestigd door mij)
+## ACL / grants (opgeslagen, tests slagen)
 Zie `docs/architecture/decisions/decisions-log.md` #12 voor de motivatie. Samengevat:
 - alle tailnetleden (`autogroup:member`) -> `tag:edge` op tcp/80, tcp/443, tcp/53, udp/53 (DNS + Traefik; Authentik beslist verder over applicaties);
 - `group:minecraft-players` (enkel `BramDeBevere@github`) -> `tag:game` op tcp/25565;
@@ -106,7 +106,7 @@ De twee identiteiten uit de tabel bovenaan zijn van mij en draaien als twee Tail
 
 Wisselen (PowerShell op de pc): `tailscale switch <ID>`, daarna `tailscale status`. Bij het wisselen kan een melding "Failed to set the network category to private" verschijnen; die is onschuldig (gezien op 2026-12-07).
 
-Een nieuw profiel voor de GitHub-identiteit in het projecttailnet aanmaken: `tailscale login`, in de browser met GitHub inloggen, op de pagina "Select a tailnet" het tailnet `beheerder@example.com` kiezen en op Connect klikken. Wie die keuze mist, belandt in het oude tailnet `bramdebevere.github` (gebeurde tweemaal). Controle: `tailscale status` moet `edge01` en `game01` tonen. Staan er andere machines, dan is het oude tailnet actief en keer je terug met `tailscale switch 3eeb`. Deel de login-URL nooit.
+Een nieuw profiel voor de GitHub-identiteit in het projecttailnet aanmaken: `tailscale login`, in de browser met GitHub inloggen, op de pagina "Select a tailnet" het tailnet `beheerder@example.com` kiezen en op Connect klikken. Wie die keuze mist, belandt in het oude tailnet `bramdebevere.github` (gebeurde tweemaal). Controle: `tailscale status` moet `edge01` en `game01` tonen. Staan er andere machines, dan is het oude tailnet actief en keer je terug met `tailscale switch 3eeb`. Ik deel de login-URL nooit.
 
 Resultaten (alle commando's in PowerShell op de pc):
 

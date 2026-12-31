@@ -55,7 +55,6 @@ De backendpoort 8081 op media01 is enkel bereikbaar vanaf edge01 (DOCKER-USER-re
 De backendpoort 8082 op game01 (wereldkaart) is gebonden op het labadres van game01 en sinds 2026-12-08 enkel bereikbaar vanaf edge01 (zelfde DOCKER-USER-techniek, runbook sectie 15, decisions-log #29).
 Andere bronnen krijgen een timeout, de route via Traefik (`map.pixelpeak.test`) blijft werken.
 
-Dit overzicht moet bij elke nieuwe route in dezelfde stap worden bijgewerkt.
 
 ## 4. Ontwerpkeuzes
 

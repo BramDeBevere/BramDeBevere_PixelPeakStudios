@@ -1,14 +1,14 @@
 # Authentik: uitleg van alle namen
 
-Hier staat wat elke naam in Authentik betekent. De Authentik-interface staat in het Engels. Details en bewijs: `docs/operations/installation-runbook.md` sectie 16 tot en met 18 en de decisions-log (#30 tot en met #33). Komt er een nieuwe naam bij (groep, gebruiker, flow, stage, policy, applicatie, provider, outpost), voeg hem hier dan meteen toe.
+Hier staat wat elke naam in Authentik betekent. Ik gebruik hier de Engelse menunamen. Details en bewijs: `docs/operations/installation-runbook.md` sectie 16 tot en met 18 en de decisions-log (#30 tot en met #33).
 
 ## Afspraken over namen
 
 | Deel | Betekenis |
 |---|---|
-| `pp` | PixelPeak, de studio uit de opdracht (PixelPeak Studios). Groepen en gebruikers die wij zelf maken beginnen met `pp-`, zodat ze te onderscheiden zijn van de standaardnamen van Authentik die met `authentik` beginnen. |
+| `pp` | PixelPeak, de studio uit de opdracht (PixelPeak Studios). Groepen en gebruikers die ik zelf maak beginnen met `pp-`, zodat ze te onderscheiden zijn van de standaardnamen van Authentik die met `authentik` beginnen. |
 | `pp-test-` | Testidentiteit: een nepaccount om een recht afzonderlijk te kunnen aantonen. Geen echte persoon. |
-| kleine letters met koppeltekens | Afspraak voor onze eigen namen, zonder spaties of hoofdletters. |
+| kleine letters met koppeltekens | Afspraak voor mijn eigen namen, zonder spaties of hoofdletters. |
 
 ## Groepen (Directory > Groups)
 
@@ -24,7 +24,7 @@ Een groep bepaalt wat iemand mag. Aangemaakt in stap 020.1, alle zonder supergeb
 
 ## Standaardgroepen van Authentik
 
-Deze bestonden al bij de installatie, wij hebben ze niet gemaakt.
+Deze bestonden al bij de installatie, ik heb ze niet gemaakt.
 
 | Groep | Betekenis |
 |---|---|
@@ -78,7 +78,7 @@ De vijf testgebruikers zijn van het type Internal User, elk in precies een groep
 |---|---|---|
 | `nietmijnpp01` | Testkandidaat die via een uitnodiging registreerde, inactief, bewaard als bewijs voor IAM-03 en IAM-05 | geen groepen (sinds 021.2) |
 | `pp-demo-candidate11` | Eerdere testregistratie, inactief | `pp-pending-players` |
-| `AnonymousUser` | Systeemaccount van Authentik zelf, niet van ons | geen |
+| `AnonymousUser` | Systeemaccount van Authentik zelf, niet van mij | geen |
 
 ## Applicatie en provider voor Jellyfin (stap 023.1, Applications)
 
@@ -96,7 +96,7 @@ De vijf testgebruikers zijn van het type Internal User, elk in precies een groep
 | `pp-admin` (provider, Proxy) | Forward auth (single application), External host `http://admin.pixelpeak.test`, Authorization Flow `pp-admin-authorization` |
 | `authentik Embedded Outpost` | De ingebouwde outpost die `pp-admin` bedient (geen aparte container) |
 | `pp-admin-authorization` | De Authorization Flow van de provider `pp-admin` (titel PixelPeak Admin Authorization), bevat enkel `pp-admin-mfa` |
-| `pp-admin-mfa` | Authenticator Validation Stage, order 10: enkel TOTP, Last validation threshold seconds=0, Not configured action Deny (wie hem wanneer aanmaakte is niet onderzocht) |
+| `pp-admin-mfa` | Authenticator Validation Stage, order 10: enkel TOTP, Last validation threshold seconds=0, Not configured action Deny |
 | `TOTP Authenticator` | Het TOTP-apparaat van `pp-test-itadmin` (type TOTP Device), ingeschreven op 2026-12-20; de seed staat enkel bij mij |
 
 ## Wereldkaart (stap 025.1, Applications)

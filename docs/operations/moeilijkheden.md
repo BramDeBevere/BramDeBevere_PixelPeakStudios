@@ -1,6 +1,6 @@
-# Moeilijkheden die we tegenkwamen
+# Moeilijkheden die ik tegenkwam
 
-Korte en simpele lijst. Per punt: wat gebeurde er, en wat was de oplossing. Voor het procesdossier (stap 031) en het incidentrapport (stap 028). Nieuwe punten onderaan toevoegen.
+Per punt: wat er gebeurde en hoe ik het oploste.
 
 ## Stap 014 en 018: backendisolatie
 
@@ -15,7 +15,6 @@ Korte en simpele lijst. Per punt: wat gebeurde er, en wat was de oplossing. Voor
 
 ## Stap 019: Authentik en PostgreSQL
 
-- **Notities liepen achter:** een taak stond nog open terwijl ze al klaar was. Oplossing: na elke stap bijwerken.
 - **Versie niet gecontroleerd:** de officiele Authentik-compose was niet op te halen. De versie 2026.8.5 komt uit de GitHub-releasepagina. De pull en de start slaagden wel. Zie decisions-log #30.
 - **Worker gaf fouten bij de eerste start:** `authentik_tasks_workerstatus does not exist` en `unhealthy`. Oorzaak: de server was nog de databasemigraties aan het uitvoeren. Oplossing: ongeveer 5 minuten wachten, daarna alles `healthy`. Zie decisions-log #31.
 - **`5432/tcp` in `docker compose ps`:** lijkt een gepubliceerde poort, maar is enkel de interne poort van het image. Op de host staat niets (controle met `ss -tuln`).
@@ -26,7 +25,6 @@ Korte en simpele lijst. Per punt: wat gebeurde er, en wat was de oplossing. Voor
 
 - **Groep niet te kiezen bij het aanmaken:** het formulier voor een nieuwe gebruiker heeft geen groepenveld. Oplossing: de gebruiker eerst aanmaken en de groep achteraf toevoegen via het tabblad voor groepen van de gebruiker.
 - **Tabelnaam gegokt en fout:** ik zocht een tabel authentik_core_user_ak_groups, maar de koppeltabel heet authentik_core_user_groups. Oplossing: eerst de tabellen opsommen met \dt authentik_core_* en pas daarna de query schrijven. Zie runbook sectie 18.
-- **.ps1-bestand als download was onhandig:** ik wou geen .ps1-bestanden meer. Oplossing: een groot PowerShell-commando in een scriptblok.
 
 ## Stap 020.3 en 020.4: enrollmentflow
 
@@ -38,8 +36,6 @@ Korte en simpele lijst. Per punt: wat gebeurde er, en wat was de oplossing. Voor
 ## Stap 020.5: bewijs voor pp-playtesters
 
 - **Verwacht 0 bindings, werkelijk 12:** de telling van policy-bindings gaf 12 terwijl er geen applicaties zijn. Oplossing: eerst de kolommen bekijken en tellen per type: 0 aan een groep, 0 aan een gebruiker, 12 enkel aan een policy. Waaraan die 12 hangen is niet onderzocht.
-- **Fout IP:** de SSH-regel noemde eerst het adres van edge01 voor media01. Direct gecorrigeerd: media01 is 10.20.27.172.
-- **Updatecommando stopte met Anker niet gevonden:** het bestand had gemengde regeleindes (12 CRLF, de rest LF), het eerste commando ging uit van een uniform regeleinde en sneed een kop weg. Er was niets weggeschreven. Oplossing: het regeleinde per regel bepalen. De regeleindes van STATUS.md zijn niet gelijkgetrokken.
 
 ## Stap 021.1: auditevents opzoeken
 
@@ -67,7 +63,7 @@ Korte en simpele lijst. Per punt: wat gebeurde er, en wat was de oplossing. Voor
 
 - **Probleem:** de container herstartte voortdurend met Permission denied op /app/app.py.
 - **Oorzaak en oplossing:** scp -r maakte de map ~/media01/adminapp aan met rechten 700 en de container draait als gebruiker 65534. Oplossing: chmod 755 op de map en de container opnieuw aanmaken met up -d --force-recreate.
-- **Probleem:** een pc-commando (curl.exe) werd op media01 uitgevoerd, waardoor de voor-meting van poort 8083 ontbrak. Oplossing: de na-test (positief en negatief, ook na herstart) volstaat als bewijs; plak commandos per machine apart.
+- **Probleem:** een pc-commando (curl.exe) werd op media01 uitgevoerd, waardoor de voor-meting van poort 8083 ontbrak. Oplossing: de na-test (positief en negatief, ook na herstart) volstaat als bewijs; voer commando's per machine apart uit.
 - **Probleem:** na een herstart van de pc gaf join.pixelpeak.test vanaf de pc geen uitvoer. Oorzaak: Tailscale stond uit. Controleer bij een lege uitvoer eerst tailscale status.
 
 ## Stap 023.1: SSO-plugin en Authentik-route

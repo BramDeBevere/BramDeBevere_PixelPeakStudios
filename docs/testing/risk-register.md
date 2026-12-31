@@ -4,7 +4,7 @@
 
 | ID | Risico | Bron |
 |---|---|---|
-| R-01 | Solo-uitvoering en onbeantwoorde docentvragen (scope, deadline, pluginversie, Guest-client) | decisions-log #50 |
+| R-01 | Solo-uitvoering: al het werk en alle kennis zitten bij een persoon | decisions-log #50 |
 | R-02 | Authentik en PostgreSQL op media01 zijn een single point of failure voor de SSO-login van Jellyfin, de kaart en de adminapp | stap 026 |
 | R-03 | edge01 is een single point of failure voor Traefik, interne DNS en Tailscale-toegang tot de webdiensten | ip-plan, decisions-log #16 en #17 |
 | R-04 | Alle VM's draaien op een Proxmox-host, zonder hoge beschikbaarheid | resource-budget.md |
@@ -16,7 +16,7 @@
 | R-10 | Minecraft-poort 25565 is via het labpad bereikbaar zonder Tailscale | decisions-log #22 en #26 |
 | R-11 | Break-glass is een lokaal Jellyfin-beheerdersaccount buiten de centrale identiteit, zonder MFA via Authentik | decisions-log #45 |
 | R-12 | Beperkte herleidbaarheid: Jellyfin logt het adres van edge01, een weigering of sessieverwijdering heeft geen eigen auditevent | procesdossier.md 2.5 |
-| R-13 | Jellyfin SSO-plugin van een derde partij op vastgepinde versies, niet door de docent bevestigd, met niet onderzochte meldingen | decisions-log #43, open-punten.md punt 7 en 10 |
+| R-13 | Jellyfin SSO-plugin van een derde partij op vastgepinde versies, met niet onderzochte meldingen | decisions-log #43, open-punten.md punt 7 en 10 |
 | R-14 | Vastgepinde images en plugin krijgen geen automatische beveiligingsupdates | decisions-log #21, #30, #40 |
 | R-15 | Secrets (.env-bestanden, wachtwoorden, TOTP-seed) staan enkel lokaal of bij mij: bij verlies is herstel moeilijk | runbook, break-glass.md |
 | R-16 | authentik_host van de outpost is via een directe SQL-update gezet en zo niet reproduceerbaar uit de configuratie | decisions-log #46 |
@@ -29,7 +29,7 @@ Schaal: laag, middel, hoog. De inschatting geldt voor dit labproject. "Voorstel"
 
 | ID | Impact | Kans | Keuze | Bestaande maatregel of voorstel |
 |---|---|---|---|---|
-| R-01 | middel | hoog | beperken | Aannames staan gedocumenteerd. Voorstel: vragen aan de docent sturen |
+| R-01 | middel | hoog | beperken | Alles staat in de repo. Voorstel: een tweede persoon die het beheer kan overnemen |
 | R-02 | hoog | middel | aanvaarden | Fail-closed getest (stap 026), break-glass voor Jellyfin. Voorstel productie: redundante IdP en database |
 | R-03 | hoog | laag | aanvaarden | Configuratie staat in Git. Voorstel productie: tweede proxy en DNS |
 | R-04 | hoog | laag | aanvaarden | Opgelegd door het labbudget. Voorstel productie: cluster met minstens drie nodes |
@@ -41,7 +41,7 @@ Schaal: laag, middel, hoog. De inschatting geldt voor dit labproject. "Voorstel"
 | R-10 | laag | middel | aanvaarden | Online-mode en whitelist actief, RCON dicht |
 | R-11 | hoog | laag | aanvaarden | Wachtwoord enkel bij mij, poort 8096 enkel bereikbaar vanaf edge01 |
 | R-12 | middel | hoog | aanvaarden | Authentik-events bewaren de logins. Voorstel: trusted proxy in Jellyfin en centrale logging |
-| R-13 | middel | middel | aanvaarden | Versie vastgepind en login getest. Voorstel: meldingen onderzoeken, bevestiging docent |
+| R-13 | middel | middel | aanvaarden | Versie vastgepind en login getest. Voorstel: meldingen onderzoeken |
 | R-14 | middel | middel | beperken | Vaste versies geven reproduceerbaarheid. Voorstel: maandelijks updates nakijken en testen |
 | R-15 | hoog | laag | beperken | Niet in Git, rechten 600 op de .env van media01. Voorstel: wachtwoordkluis met back-up |
 | R-16 | middel | laag | aanvaarden | Vastgelegd in decisions-log #46. Voorstel: via de interface of een blueprint beheren |

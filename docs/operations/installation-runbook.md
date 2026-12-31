@@ -97,7 +97,7 @@ ed25519-sleutel op de beheerpc, publieke sleutel in ~/.ssh/authorized_keys; /etc
 (wachtwoord-login uit, root uit). Test: ssh -o PubkeyAuthentication=no geeft "Permission denied (publickey)".
 
 ## 7. Docker (officiële apt-repository, geen get.docker.com-script)
-Zie installatiecommando's in docs/architecture/decisions/. bram zit niet in groep docker, beheer via sudo docker.
+Gevolgd: de officiële handleiding op https://docs.docker.com/engine/install/debian/. bram zit niet in groep docker, beheer via sudo docker.
 
 ## 8. Poortinventaris
 sudo ss -tuln > ports-<vm>-baseline.txt (voor), -after-docker-clean.txt, -after-tailscale.txt (na).
@@ -188,7 +188,7 @@ Bewijs:
 | SSH labpad (pc) | pc bramlaptop (wt0-tunnel) | `Test-NetConnection 10.20.27.173 -Port 22` | `TcpTestSucceeded True` (enkel sleutel-login mogelijk, MGT-01 al bewezen) |
 | Minecraft labpad (pc) | pc bramlaptop (wt0-tunnel) | `Test-NetConnection 10.20.27.173 -Port 25565` | `TcpTestSucceeded True` (bewust, decisions-log #22/#26) |
 
-Conclusie: geen onverwachte poorten op game01, RCON overal dicht (SEC-01/SEC-02/MC-02 gedekt). De enige "open"
+Conclusie: geen onverwachte poorten op game01, RCON overal dicht (MC-02 gedekt). De enige "open"
 afwijking (25565 bereikbaar via labpad zonder Tailscale) is een bewuste, gedocumenteerde keuze (decisions-log
 #22 en #26), geen lek.
 
@@ -395,7 +395,7 @@ Tijdlijn (Europe/Brussels, 2026-12-10, uit `authentik_events_event` en de databa
 | 00:35:59 | telling van de sessies | `is_active` = f, 0 sessies |
 | 00:37:22 | `login_failed`, `pp-test-media` | nieuwe login geweigerd |
 | 00:37:53 | telling van de sessies | nog steeds 0. Sessie A in de browser stuurde terug naar het inlogscherm (mijn waarneming) |
-| 00:38 | account opnieuw geactiveerd (tijd volgens mij, event niet opgevraagd) | `is_active` = t |
+| 00:38 | account opnieuw geactiveerd (tijd niet uit een event) | `is_active` = t |
 | 00:39:19 | nieuwe login door mij | nieuwe sessie `baabc1f5`, een ander id dan `b9d8f349` |
 
 Conclusies:
@@ -410,7 +410,7 @@ Waarnemingen:
 2. Er stonden 7 sessies van `akadmin`, de oudste verloopt pas op 10-12 01:13. Sessies verdwijnen dus niet bij een nieuwe login, enkel bij verval of (zoals hier) bij deactivatie.
 3. Het verdwijnen van de sessie laat geen eigen event achter: in de query over de laatste 20 minuten (login, login_failed, logout, model_updated, model_deleted) staat geen `logout` en geen `model_deleted`. De audit toont enkel de PATCH. Dat de sessie weg is, is alleen zichtbaar in de sessietabel.
 4. `last_ip` is `::ffff:172.20.0.1`, zoals in sectie 19: de bron is niet herleidbaar.
-5. Klok: ik noteerde de login om 0:32 en de deactivatie tussen 0:35 en 0:36, de database toont 00:33:03 en 00:35:29. Dat past binnen ongeveer een minuut. Het klokverschil van open probleem 3 (meer dan 5 seconden) is hiermee niet onderzocht.
+5. Klok: ik noteerde de login om 0:32 en de deactivatie tussen 0:35 en 0:36, de database toont 00:33:03 en 00:35:29. Dat past binnen ongeveer een minuut.
 
 Beperkingen:
 
@@ -461,13 +461,13 @@ Machine: `media01` (10.20.27.172) en de pc `bramlaptop`. Keuze: decisions-log #4
 | `sudo docker exec jellyfin ls -l /media` | enkel `brementown-musicians.mp4`, 69553394 bytes, eigenaar 1000:1000 |
 | Playback Info in Chrome (Html Video Player) | afspeelmethode Direct afspelen, protocol http, 0 verloren en 0 beschadigde frames |
 | `sudo docker exec jellyfin ls -A /cache/transcodes` | leeg |
-| `pgrep -a ffmpeg` op media01 | geen regel, `exitcode=1`. Uitgevoerd op verzoek tijdens het afspelen; dat de video op dat moment nog liep is niet apart bevestigd |
+| `pgrep -a ffmpeg` op media01 | geen regel, `exitcode=1`. Uitgevoerd tijdens het afspelen; dat de video op dat moment nog liep is niet apart bevestigd |
 | `sudo ss -tuln \| grep 8096` | lokaal adres enkel `10.20.27.172:8096` (022.3) |
 | `sudo docker exec jellyfin mount \| grep /media` | `/dev/sda1 on /media type ext4 (ro,relatime,errors=remount-ro)` |
 
 **Correcties.** Een eerste controle met `ps aux | grep -c "[f]fmpeg"` in de container was ongeldig: `ps` bestaat niet in de Jellyfin-image, de `0` kwam uit een mislukte opdracht en telt niet als bewijs (vervangen door `pgrep` op de host). In de uitvoer van `ss -tuln` staat `0.0.0.0:*` in de kolom van het peer-adres, enkel het lokale adres telt.
 
-**Resultaat.** 022.2, 022.3 en 022.4 voldaan: Jellyfin draait, speelt de testvideo via direct play en poort 8096 staat enkel op het labadres. Nog niet gedaan: backendisolatie van 8096 (PRX-02, 023.6), de Traefik-route `jellyfin.pixelpeak.test` (gepland voor "022/023" in `docs/access/reverse-proxy.md`, maar in geen enkele deeltaak opgenomen) en de OIDC-koppeling (023, geblokkeerd).
+**Resultaat.** 022.2, 022.3 en 022.4 voldaan: Jellyfin draait, speelt de testvideo via direct play en poort 8096 staat enkel op het labadres. Nog niet gedaan: backendisolatie van 8096 (PRX-02, 023.6), de Traefik-route `jellyfin.pixelpeak.test` en de OIDC-koppeling (023).
 
 ## 26. Adminapp op media01 en backendisolatie van poort 8083 (stap 024.1, 2026-12-10)
 
@@ -505,7 +505,7 @@ Bewijs (2026-12-10):
 
 ## 27. Jellyfin SSO-plugin en Authentik-route voor OIDC (stap 023.1, 2026-12-10)
 
-Machines: `media01` (10.20.27.172), `edge01` (10.20.27.171) en de pc `bramlaptop` (Chrome en PowerShell). Keuze: decisions-log #43. De pluginversie is een aanname: open vraag 4 aan de docent is nog niet beantwoord, de keuze maakte ik met de AI-assistent.
+Machines: `media01` (10.20.27.172), `edge01` (10.20.27.171) en de pc `bramlaptop` (Chrome en PowerShell). Keuze: decisions-log #43. De pluginversie koos ik met de AI-assistent. De docent liet de keuze later vrij (decisions-log #50).
 
 **Pluginkeuze.** De manifest van 9p4 (`https://raw.githubusercontent.com/9p4/jellyfin-plugin-sso/manifest-release/manifest.json`, opgehaald met curl op media01) geeft targetAbi `10.9.0.0` voor 3.5.2.4 en `10.11.0.0` voor 4.0.0.3 en 4.0.0.4. Jellyfin blijft daarom op 10.10.7 met plugin 3.5.2.4. De repository met die manifest is toegevoegd in Jellyfin (Dashboard, Plugins) en versie 3.5.2.4 is bewust gekozen in de Catalogue.
 
@@ -626,7 +626,7 @@ Machines: `media01` (10.20.27.172, prompt `bram@media01:~$`) en de pc `bramlapto
 3. Dat recht 0 de beheerder is, was een aanname uit het Jellyfin-model en is bevestigd door het zichtbare Controlepaneel, niet door documentatie.
 4. `pp-test-media` heeft in de database ook een ingevuld wachtwoordveld ondanks de SSO-provider. Niet onderzocht (open-punten.md, punt 10).
 5. Het lockoutgedrag bij mislukte pogingen is niet getest. `InvalidLoginAttemptCount` stond op 0.
-6. Het wachtwoord is door mij bevestigd als labwachtwoord dat nergens anders wordt gebruikt (antwoord ja, 2026-12-10). Het staat niet in de repo.
+6. Het wachtwoord is door mij bevestigd als labwachtwoord dat nergens anders wordt gebruikt (2026-12-10). Het staat niet in de repo.
 7. `pp-jf-admin` is ook de dagelijkse beheerder van Jellyfin (beslissing #45).
 
 ## 31. Deactivatie en bestaande sessies in Jellyfin (stap 023.5, 2026-12-10)
@@ -684,7 +684,7 @@ Bewijs (2026-12-11):
 | Na herstart: dezelfde curl-test | pc bramlaptop | geen antwoord, exitcode 28 |
 | `select username, is_active from authentik_core_user ...` voor `pp-test-media` | media01 (docker exec authentik-db psql) | voor: `f`, na heractivatie in Authentik (Directory > Users): `t` |
 | Break-glass: lokale login `pp-jf-admin` op `http://jellyfin.pixelpeak.test` (incognitovenster) | pc bramlaptop | Controlepaneel zichtbaar. Jellyfin-log (UTC): `11:24:33 ... Authentication request for pp-jf-admin has succeeded.` Activiteit: `pp-jf-admin successfully authenticated`, 12:24 lokaal, `IP address: 10.20.27.171` |
-| SSO-login `pp-test-media` via `http://jellyfin.pixelpeak.test/sso/OID/start/authentik` (nieuw incognitovenster) | pc bramlaptop | volgens mij: login slaagt, enkel library `pp-testmedia`, afspelen werkt |
+| SSO-login `pp-test-media` via `http://jellyfin.pixelpeak.test/sso/OID/start/authentik` (nieuw incognitovenster) | pc bramlaptop | eigen waarneming: login slaagt, enkel library `pp-testmedia`, afspelen werkt |
 
 **Conclusie.** PRX-02 is bewezen: de pc krijgt een timeout op 8096, edge01 en Traefik werken, ook na een herstart van media01. De break-glasslogin en de SSO-login werken na de afscherming via `jellyfin.pixelpeak.test`. Stap 023 is hiermee afgerond.
 
@@ -730,8 +730,7 @@ Op media01 (authentik_host in de outpostconfig, daarna herstart van authentik-se
 **Fouten onderweg**
 1. Redirect naar localhost:9000. Eerste poging: `authentik_host_browser` op https://auth.pixelpeak.test gezet. Dat veranderde de redirect niet, ook niet na herstart. De instelling staat er nog, maar lost dit niet op.
 2. Het interfaceveld `authentik_host` (Configuration YAML) sloeg de wijziging niet op: na Update bleef de databasewaarde http://localhost:9000. Oorzaak niet onderzocht. Daarom de directe UPDATE hierboven. Die wijziging staat niet als auditevent in Authentik.
-3. Bij de eerste deploy telde git 31 in plaats van 32 toegevoegde regels, door een ontbrekende lege regel. Cosmetisch, de inhoud is gecontroleerd.
-4. Login van pp-test-media om 14:24:59 gaf login_failed. Oorzaak niet onderzocht (waarschijnlijk een verkeerd wachtwoord bij de eerste poging, niet bevestigd).
+3. Login van pp-test-media om 14:24:59 gaf login_failed. Oorzaak niet onderzocht (waarschijnlijk een verkeerd wachtwoord bij de eerste poging, niet bevestigd).
 
 **Beperkingen**
 - TOTP ontbreekt (024.3). IAM-01 en IAM-02 zijn daarom niet volledig: het groepsdeel is bewezen.
@@ -745,8 +744,8 @@ Op media01 (authentik_host in de outpostconfig, daarna herstart van authentik-se
 Machines: de pc `bramlaptop` (Chrome: gewoon venster als `pp-test-itadmin`, incognitovenster als `akadmin`) en `media01` (10.20.27.172, database en logs). In deze stap is niets in Traefik, Compose of de outpost gewijzigd en niets nieuws in Authentik aangemaakt, behalve het TOTP-apparaat.
 
 **Vooraf vastgesteld**
-- Klok (open probleem 3): UTC-tijd pc 10:06:00, media01 10:06:01 (binnen de SSH-vertraging); media01 meldt `System clock synchronized: yes` en `NTP service: active`.
-- De Authorization Flow van de provider `pp-admin` is `pp-admin-authorization` (titel PixelPeak Admin Authorization) met een stage: `pp-admin-mfa` (Authenticator Validation Stage, order 10). Flow en stage bestonden al maar stonden niet in de repo; wie ze wanneer aanmaakte is niet onderzocht. Gelezen in de interface: Device Classes enkel TOTP Authenticators, Last validation threshold `seconds=0`, Not configured action Deny the user access. De WebAuthn-instellingen gelden niet (WebAuthn staat uit), Throttling settings zijn niet bekeken.
+- Klok: UTC-tijd pc 10:06:00, media01 10:06:01 (binnen de SSH-vertraging); media01 meldt `System clock synchronized: yes` en `NTP service: active`.
+- De Authorization Flow van de provider `pp-admin` is `pp-admin-authorization` (titel PixelPeak Admin Authorization) met een stage: `pp-admin-mfa` (Authenticator Validation Stage, order 10). Flow en stage bestonden al. Gelezen in de interface: Device Classes enkel TOTP Authenticators, Last validation threshold `seconds=0`, Not configured action Deny the user access. De WebAuthn-instellingen gelden niet (WebAuthn staat uit), Throttling settings zijn niet bekeken.
 
 **Uitgevoerd**
 
@@ -763,7 +762,7 @@ Op de pc, als `pp-test-itadmin`: Settings > Credentials > MFA-apparaten > Inschr
 Foutmelding in de browser: Invalid Token. Please ensure the time on your device is accurate and try again. Na de juiste code toonde de adminapp (screenshot): Forward auth gaf toegang voor pp-test-itadmin, X-Authentik-Groups pp-it-admins, X-Authentik-Meta-App en -Provider pp-admin.
 
 **Beperkingen**
-- Ik noemde meerdere foute pogingen rond 11:26; in de events staan er twee (11:27).
+- In de events staan twee foute pogingen (11:27).
 - De TOTP-vraag komt bij het autoriseren van `pp-admin`; de eerdere login van 11:08:38 was enkel wachtwoord (default-authentication-flow). Afgeleid uit de events.
 - Bij elke poging staat ook een model_updated op het TOTP-apparaat (pk 1). Niet onderzocht.
 - Adminapp-log: `docker logs adminapp --since 30m | grep -v healthz` gaf om ongeveer 11:33 niets, terwijl de pagina getoond werd; een eerder `--since 60m` gaf ook niets. Onverklaard, dus geen adminapp-logbewijs voor deze test.

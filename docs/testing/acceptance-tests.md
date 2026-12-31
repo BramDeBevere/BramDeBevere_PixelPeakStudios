@@ -1,6 +1,6 @@
 # Acceptatietests (stap 027)
 
-Centrale testmatrix volgens opdracht sectie 7. Uitvoerder van alle tests: Bram De Bevere (solo).
+Centrale testmatrix volgens opdracht sectie 7. Ik heb alle tests zelf uitgevoerd.
 Samengesteld op 2026-12-22 uit het eerder verzamelde bewijs; er zijn hiervoor geen tests opnieuw uitgevoerd. SEC-02, VPN-01, VPN-04 en IAM-05 zijn daarna op 2026-12-22 uitgevoerd.
 BLOCKED betekent hier: nog niet (volledig) uitgevoerd, zie het issue.
 

@@ -1,6 +1,6 @@
 # Procesdossier PixelPeak Studios
 
-Solo gebouwd door Bram De Bevere. Dit dossier volgt eis 9.1. Het architectuurschema staat in `overview.md`, de details in `../operations/installation-runbook.md` ("runbook"). Met `#n` wordt een rij uit `decisions/decisions-log.md` bedoeld, met test-ID's de matrix in `../testing/acceptance-tests.md`.
+Ik heb dit project alleen gebouwd. Dit dossier volgt eis 9.1. Het architectuurschema staat in `overview.md`, de details in `../operations/installation-runbook.md` ("runbook"). Met `#n` wordt een rij uit `decisions/decisions-log.md` bedoeld, met test-ID's de matrix in `../testing/acceptance-tests.md`.
 
 ## 1. Chronologische bouwvolgorde per laag
 

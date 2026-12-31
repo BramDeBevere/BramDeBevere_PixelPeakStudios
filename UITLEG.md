@@ -1,6 +1,6 @@
 # UITLEG: alles over PixelPeak Studios
 
-Lees je dit van begin tot einde, dan ken je het project. Details en bewijs staan in [`docs/`](docs/README.md).
+Hier leg ik het hele project uit. Details en bewijs staan in [`docs/`](docs/README.md).
 
 ## Inhoud
 
@@ -23,7 +23,7 @@ Lees je dit van begin tot einde, dan ken je het project. Details en bewijs staan
 
 ## 1. Het project in het kort
 
-Integratieopdracht Ch11 (Enterprise Networking), solo gebouwd door Bram De Bevere. Het scenario: een game- en mediastudio die haar diensten veilig aanbiedt. Er zijn vijf toegangspatronen:
+Integratieopdracht Ch11 (Enterprise Networking), die ik alleen gebouwd heb. Het scenario: een game- en mediastudio die haar diensten veilig aanbiedt. Er zijn vijf toegangspatronen:
 
 | Nr | Dienst | Voor wie | Hoe beveiligd |
 |---|---|---|---|
@@ -172,7 +172,7 @@ Krijgt je pc een ander adres, herstel dan via de Proxmox-console (zelfde eerste 
 
 ### Testgebruikers
 
-`pp-test-pending`, `pp-test-playtester`, `pp-test-media`, `pp-test-map`, `pp-test-itadmin`: elk in de bijpassende groep. Wachtwoorden staan alleen bij Bram.
+`pp-test-pending`, `pp-test-playtester`, `pp-test-media`, `pp-test-map`, `pp-test-itadmin`: elk in de bijpassende groep. Wachtwoorden staan alleen bij mij.
 
 ### Levensloop van een speler
 

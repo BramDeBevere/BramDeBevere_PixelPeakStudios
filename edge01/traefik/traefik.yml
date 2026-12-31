@@ -1,8 +1,14 @@
 entryPoints:
   web:
     address: ":80"
+    http:
+      middlewares:
+        - sec-headers@file
   websecure:
     address: ":443"
+    http:
+      middlewares:
+        - sec-headers@file
 
 providers:
   file:
@@ -19,5 +25,8 @@ log:
 accessLog:
   filePath: "/var/log/traefik/access.log"
   fields:
+    names:
+      RequestPath: drop
+      RequestLine: drop
     headers:
       defaultMode: drop

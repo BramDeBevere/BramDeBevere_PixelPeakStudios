@@ -57,6 +57,11 @@ http:
       service: admin-svc
 
   middlewares:
+    sec-headers:
+      headers:
+        contentTypeNosniff: true
+        referrerPolicy: "same-origin"
+        customFrameOptionsValue: "SAMEORIGIN"
     status-allow:
       ipAllowList:
         sourceRange:

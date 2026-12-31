@@ -1,5 +1,7 @@
 # Installatierunbook
 
+De stapnummers (zoals 023.4) komen uit mijn eigen planning.
+
 Reproduceerbare installatie met het bewijs per stap, in volgorde van uitvoering.
 
 ## Inhoud
@@ -463,7 +465,7 @@ Machine: `media01` (10.20.27.172) en de pc `bramlaptop`. Keuze: decisions-log #4
 | `sudo ss -tuln \| grep 8096` | lokaal adres enkel `10.20.27.172:8096` (022.3) |
 | `sudo docker exec jellyfin mount \| grep /media` | `/dev/sda1 on /media type ext4 (ro,relatime,errors=remount-ro)` |
 
-**Eerlijke correcties.** Een eerste controle met `ps aux | grep -c "[f]fmpeg"` in de container was ongeldig: `ps` bestaat niet in de Jellyfin-image, de `0` kwam uit een mislukte opdracht en telt niet als bewijs (vervangen door `pgrep` op de host). In de uitvoer van `ss -tuln` staat `0.0.0.0:*` in de kolom van het peer-adres, enkel het lokale adres telt.
+**Correcties.** Een eerste controle met `ps aux | grep -c "[f]fmpeg"` in de container was ongeldig: `ps` bestaat niet in de Jellyfin-image, de `0` kwam uit een mislukte opdracht en telt niet als bewijs (vervangen door `pgrep` op de host). In de uitvoer van `ss -tuln` staat `0.0.0.0:*` in de kolom van het peer-adres, enkel het lokale adres telt.
 
 **Resultaat.** 022.2, 022.3 en 022.4 voldaan: Jellyfin draait, speelt de testvideo via direct play en poort 8096 staat enkel op het labadres. Nog niet gedaan: backendisolatie van 8096 (PRX-02, 023.6), de Traefik-route `jellyfin.pixelpeak.test` (gepland voor "022/023" in `docs/access/reverse-proxy.md`, maar in geen enkele deeltaak opgenomen) en de OIDC-koppeling (023, geblokkeerd).
 
@@ -499,7 +501,7 @@ Bewijs (2026-12-10):
 
 **Fout onderweg.** De container herstartte eerst voortdurend met `Permission denied` op `/app/app.py`: `scp -r` maakte `~/media01/adminapp` aan met rechten 700 (eigenaar `bram`) en de container draait als gebruiker 65534. Bevestigd met `ls -ldn` (`drwx------`), opgelost met `chmod 755 ~/media01/adminapp` en `docker compose up -d --force-recreate adminapp`.
 
-**Eerlijke beperkingen.** (1) De voor-meting vanaf de pc ontbreekt: dat commando is per ongeluk op media01 uitgevoerd (`command not found`) en de regels stonden daarna al. Het bewijs is de na-test, positief en negatief, ook na een herstart. (2) De eerste regressietest van `join.pixelpeak.test` vanaf de pc gaf geen uitvoer omdat Tailscale na een herstart van de pc nog uit stond; na het aanzetten gaf hij 200. Het actieve profiel op de pc was `BramDeBevere@` (de node `bramlaptop-1`, GitHub-identiteit). (3) De adminapp heeft nog geen Traefik-route en geen forward auth (024.2); ze is alleen bereikbaar vanaf edge01. De app neemt een zelfgezette `X-Authentik-Username` blind over (lokaal getest), dus rechtstreekse toegang blijft dicht tot 024.4 het bewijst.
+**Beperkingen.** (1) De voor-meting vanaf de pc ontbreekt: dat commando is per ongeluk op media01 uitgevoerd (`command not found`) en de regels stonden daarna al. Het bewijs is de na-test, positief en negatief, ook na een herstart. (2) De eerste regressietest van `join.pixelpeak.test` vanaf de pc gaf geen uitvoer omdat Tailscale na een herstart van de pc nog uit stond; na het aanzetten gaf hij 200. Het actieve profiel op de pc was `BramDeBevere@` (de node `bramlaptop-1`, GitHub-identiteit). (3) De adminapp heeft nog geen Traefik-route en geen forward auth (024.2); ze is alleen bereikbaar vanaf edge01. De app neemt een zelfgezette `X-Authentik-Username` blind over (lokaal getest), dus rechtstreekse toegang blijft dicht tot 024.4 het bewijst.
 
 ## 27. Jellyfin SSO-plugin en Authentik-route voor OIDC (stap 023.1, 2026-12-10)
 
@@ -532,7 +534,7 @@ Bewijs (2026-12-10):
 | `SSO-Auth.xml` zonder de secretregel | media01 | provider authentik, endpoint, Client ID, Enabled true, DisableHttps true, validatie aan, Roles leeg |
 | `grep -o` op OidSecret met `wc -c` | media01 | 140 (zonder de waarde te tonen) |
 
-**Eerlijke beperkingen.** (1) Er is nog geen login getest en nog geen Traefik-route `jellyfin.pixelpeak.test`, dus de redirect-URI is nog niet doorlopen. (2) De dubbele redirect-regel in de provider is niet opgeruimd (geen extra toegang, ze moet exact matchen). (3) De scopes in de provider zijn niet apart gecontroleerd; de plugin vraagt de standaardscopes (OidScopes leeg) en of de groepsclaim in de respons zit, is nog niet onderzocht. (4) Zonder TLS reizen de OIDC-gegevens onversleuteld over het lab- en tailnetpad; aanvaard als lab-beperking tot de bonus (034.1). (5) Het secret is enkel op lengte gecontroleerd (140 min 12 voor het element en het regeleinde geeft 128 tekens, afgeleid), niet op juistheid; een echte login volgt in 023.2. (6) Poort 8096 is nog rechtstreeks bereikbaar (023.6). (7) De basis-URL van Authentik staat nog op `http://localhost:9000` en is niet aangepast, onzeker of dat nodig is.
+**Beperkingen.** (1) Er is nog geen login getest en nog geen Traefik-route `jellyfin.pixelpeak.test`, dus de redirect-URI is nog niet doorlopen. (2) De dubbele redirect-regel in de provider is niet opgeruimd (geen extra toegang, ze moet exact matchen). (3) De scopes in de provider zijn niet apart gecontroleerd; de plugin vraagt de standaardscopes (OidScopes leeg) en of de groepsclaim in de respons zit, is nog niet onderzocht. (4) Zonder TLS reizen de OIDC-gegevens onversleuteld over het lab- en tailnetpad; aanvaard als lab-beperking tot de bonus (034.1). (5) Het secret is enkel op lengte gecontroleerd (140 min 12 voor het element en het regeleinde geeft 128 tekens, afgeleid), niet op juistheid; een echte login volgt in 023.2. (6) Poort 8096 is nog rechtstreeks bereikbaar (023.6). (7) De basis-URL van Authentik staat nog op `http://localhost:9000` en is niet aangepast, onzeker of dat nodig is.
 
 ## 28. Jellyfin: groepsbinding, rolcontrole, TLS voor Authentik en de logintests JEL-01 en JEL-02 (stap 023.2, 2026-12-10)
 
@@ -569,7 +571,7 @@ Bewijs (2026-12-10; de logtijden van Jellyfin zijn UTC, afgeleid uit een herstar
 | Jellyfin-log van de laatste 10 minuten, geteld met `grep -ci pp-test-playtester` | media01 | 0 (er is geen Jellyfin-gebruiker aangemaakt) |
 | Authentik-events van `pp-test-playtester` (query op `authentik_events_event`) | media01 | enkel `password_set` (13:39:45) en `login` (13:40:20); geen apart event voor de weigering zichtbaar |
 
-**Eerlijke beperkingen.**
+**Beperkingen.**
 
 1. De weigering bij JEL-02 komt van de Authentik-binding (eerste laag). De rolcontrole in de plugin is niet apart getest, dus niet bewezen dat die ook zou weigeren als de binding ontbrak. Dat `pp-test-media` wel binnenkwam met Roles ingevuld wijst erop dat de groepsclaim in de respons zit (afgeleid).
 2. Het weigeringsevent is niet gevonden in de Authentik-events van `pp-test-playtester` (enkel password_set en login). Waar de weigering terug te vinden is, hoort bij 023.3.
@@ -594,7 +596,7 @@ Drie bronnen, alle op media01: (1) de tabel `authentik_events_event`, opgevraagd
 | Mislukte login | events | `login_failed` voor gebruikersnaam pp-testmedia (13:36:35 en 13:36:43, bestaat niet, afgeleid: vergissing met de librarynaam) en voor akadmin (12:06:01) |
 | Beheerwijzigingen | events van akadmin | model_created provider (toen nog pp-jellyfind) en application pp-jellyfin 12:12:32 (PUT `/api/v3/core/transactional/applications/`); model_updated application 12:13:19; model_updated provider 12:20:46 en 12:22:38 (PATCH `/api/v3/providers/oauth2/2/`); model_created policybinding 12:47:50 (POST `/api/v3/policies/bindings/`) |
 
-**Eerlijke beperkingen.**
+**Beperkingen.**
 
 1. De weigering is enkel indirect aantoonbaar: een login zonder `authorize_application`, en in de serverlog authorize 200 zonder token-aanvraag. Dat 200 de weigerpagina is, is afgeleid uit het verschil met de geslaagde login en uit wat ik in de browser zag (sectie 28).
 2. De events van een beheerwijziging tonen model, methode en pad maar geen diff.
@@ -617,7 +619,7 @@ Machines: `media01` (10.20.27.172, prompt `bram@media01:~$`) en de pc `bramlapto
 | `sudo docker logs jellyfin --since 10m`, gefilterd op `pp-jf-admin` | media01 | `Authentication request for pp-jf-admin has succeeded.` om 22:28:03 (UTC, gelijk aan 23:28 lokaal in het Activiteit-paneel) |
 | `sudo docker logs authentik-server --since 10m`, geteld op `pp-jf-admin` | media01 | `0`: de login liep niet via Authentik |
 
-**Eerlijke beperkingen.**
+**Beperkingen.**
 
 1. Dit bewijst de lokale login, niet het gedrag tijdens een uitval van Authentik. Dat volgt in 026 (FAIL-01).
 2. De login ging rechtstreeks naar poort 8096, niet via Traefik. Na 023.6 bereikt de pc die poort niet meer en moet de login opnieuw getest worden via `http://jellyfin.pixelpeak.test`.
@@ -646,7 +648,7 @@ Machines: `media01` (10.20.27.172, prompt `bram@media01:~$`) en de pc `bramlapto
 
 **Conclusie.** Een nieuwe login wordt in Authentik geweigerd en de Authentik-sessies verdwijnen, maar een lopende Jellyfin-sessie blijft werken omdat Jellyfin een eigen aanmelding bijhoudt (tabel `Devices`) die Authentik niet kent. Bij offboarding moet naast het deactiveren in Authentik ook de Jellyfin-aanmelding van die gebruiker ingetrokken worden.
 
-**Eerlijke beperkingen.**
+**Beperkingen.**
 
 1. Het intrekken via het Jellyfin-Dashboard is niet getest: venster A was de volgende dag al gesloten en ik ga ervan uit dat het werkt. Het menu-item Apparaten bestaat (zichtbaar op de screenshot van het Controlepaneel), het intrekken zelf en de exacte knop zijn niet gezien.
 2. Hoe lang een Jellyfin-aanmelding zonder activiteit geldig blijft, is niet bekeken. De oude rijen van 12:37 UTC bestaan nog; of die tokens nog geldig zijn, is niet getest.
@@ -686,7 +688,7 @@ Bewijs (2026-12-11):
 
 **Conclusie.** PRX-02 is bewezen: de pc krijgt een timeout op 8096, edge01 en Traefik werken, ook na een herstart van media01. De break-glasslogin en de SSO-login werken na de afscherming via `jellyfin.pixelpeak.test`. Stap 023 is hiermee afgerond.
 
-**Eerlijke beperkingen.**
+**Beperkingen.**
 
 1. Bronadres via Traefik: Jellyfin toont 10.20.27.171 (edge01), terwijl rechtstreekse logins eerder die dag 10.21.2.100 (de pc) toonden. Jellyfin ziet enkel de proxy; forwarded headers en de instelling voor bekende proxies zijn niet onderzocht. De herleidbaarheid van logins in de Jellyfin-audit is daardoor beperkt (procesdossier.md 2.5).
 2. De SSO-hertest is een waarneming van mij; er is geen screenshot of logregel van bewaard en de Authentik-events zijn niet bekeken.

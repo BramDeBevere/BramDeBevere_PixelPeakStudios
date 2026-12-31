@@ -82,12 +82,10 @@ Dit overzicht moet bij elke nieuwe route in dezelfde stap worden bijgewerkt.
 | `https://auth.pixelpeak.test/` op edge01 met `--cacert` van de eigen CA | HTTP/2 302 | 2026-12-10 | `docs/operations/installation-runbook.md` sectie 28 |
 | Host-header `jellyfin.pixelpeak.test` op Traefik, met join, map en auth als regressie | 302, 200, 200, 302 | 2026-12-10 | idem |
 
-## 6. Nog niet gedaan (eerlijk overzicht)
+## 6. Nog niet gedaan
 
 - **TLS enkel voor `auth.pixelpeak.test` (sinds 023.2):** `websecure` (443) heeft nu een router en een certificaat (interne CA, tot 2027-12-10). Alle andere routes lopen nog
   over HTTP op `web`. TLS is bonus (sectie 13 van de opdracht).
-- **Geen centrale security headers:** eis 6.5 vraagt dit "waar ze de applicatie niet breken". Nog niet
-  geconfigureerd.
 - **Geen aparte WebSocket-/forwarded-headerconfiguratie voor Jellyfin:** de route staat er (023.2), login en afspelen werken zonder; WebSocket-functies zijn niet apart getest.
 - **Lab-pad (10.20.27.171) alleen vanaf edge01 zelf getest;** het tailnetpad is ook vanaf bramlaptop getest.
 

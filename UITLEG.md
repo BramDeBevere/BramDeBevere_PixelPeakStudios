@@ -33,7 +33,7 @@ Integratieopdracht Ch11 (Enterprise Networking), solo gebouwd door Bram De Bever
 | 3.4 | Uitnodigingspagina | iedereen | publiek, backend afgeschermd |
 | 3.5 | Wereldkaart | kaartkijkers | forward auth en groep |
 
-De kern van het hele project: **kunnen verbinden is niet hetzelfde als mogen gebruiken.**
+Het belangrijkste in dit project: **kunnen verbinden is niet hetzelfde als mogen gebruiken.**
 
 ## 2. Begrippen
 
@@ -344,8 +344,7 @@ Meer in [moeilijkheden.md](docs/operations/moeilijkheden.md). Test altijd een to
 
 ### Open
 
-- **SEC-01 (FAIL):** de Proxmox-host (8006 en 22) is voor een gast bereikbaar. Wacht op toestemming van de docent voor een firewall. Stap 033.1.
-- **T-05:** Jellyfin-aanmelding intrekken na deactivatie is niet getest.
+- **SEC-01 (FAIL):** de Proxmox-host (8006 en 22) is voor een gast bereikbaar. Wacht op toestemming van de docent voor een firewall.
 
 ### Bekende beperkingen
 

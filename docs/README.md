@@ -1,6 +1,6 @@
 # Documentatie
 
-Nieuw in het project? Lees eerst [UITLEG.md](../UITLEG.md). Hieronder staat alle detaildocumentatie.
+Begin bij [UITLEG.md](../UITLEG.md). Hieronder staan de andere documenten.
 
 ## Architectuur
 

@@ -1,6 +1,6 @@
 # Authentik: uitleg van alle namen
 
-Korte uitleg voor een nieuwe lezer: wat betekent elke naam die in Authentik staat? De Authentik-interface staat in het Engels. Details en bewijs: `docs/operations/installation-runbook.md` sectie 16 tot en met 18 en de decisions-log (#30 tot en met #33). Komt er een nieuwe naam bij (groep, gebruiker, flow, stage, policy, applicatie, provider, outpost), voeg hem hier dan meteen toe.
+Hier staat wat elke naam in Authentik betekent. De Authentik-interface staat in het Engels. Details en bewijs: `docs/operations/installation-runbook.md` sectie 16 tot en met 18 en de decisions-log (#30 tot en met #33). Komt er een nieuwe naam bij (groep, gebruiker, flow, stage, policy, applicatie, provider, outpost), voeg hem hier dan meteen toe.
 
 ## Afspraken over namen
 
@@ -29,8 +29,8 @@ Deze bestonden al bij de installatie, wij hebben ze niet gemaakt.
 | Groep | Betekenis |
 |---|---|
 | `authentik Admins` | De beheerdersgroep met supergebruiker-rechten (is_superuser = t). Bevat `akadmin`. Dit is de enige groep met die vlag. |
-| `authentik Agent-Users` | Standaardgroep van Authentik, door ons niet gebruikt. Precieze betekenis onzeker, nog niet onderzocht. |
-| `authentik Read-only` | Standaardgroep van Authentik, door ons niet gebruikt. Precieze betekenis onzeker, nog niet onderzocht. |
+| `authentik Agent-Users` | Standaardgroep van Authentik, door mij niet gebruikt. Ik heb niet nagekeken wat ze precies doet. |
+| `authentik Read-only` | Standaardgroep van Authentik, door mij niet gebruikt. Ik heb niet nagekeken wat ze precies doet. |
 
 ## Gebruikers (Directory > Users)
 

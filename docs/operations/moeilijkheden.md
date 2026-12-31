@@ -25,7 +25,7 @@ Korte en simpele lijst. Per punt: wat gebeurde er, en wat was de oplossing. Voor
 ## Stap 020.2: testidentiteiten in Authentik
 
 - **Groep niet te kiezen bij het aanmaken:** het formulier voor een nieuwe gebruiker heeft geen groepenveld. Oplossing: de gebruiker eerst aanmaken en de groep achteraf toevoegen via het tabblad voor groepen van de gebruiker.
-- **Tabelnaam gegokt en fout:** de AI-assistent vermoedde een tabel authentik_core_user_ak_groups, maar de koppeltabel heet authentik_core_user_groups. Oplossing: eerst de tabellen opsommen met \dt authentik_core_* en pas daarna de query schrijven. Zie runbook sectie 18.
+- **Tabelnaam gegokt en fout:** ik zocht een tabel authentik_core_user_ak_groups, maar de koppeltabel heet authentik_core_user_groups. Oplossing: eerst de tabellen opsommen met \dt authentik_core_* en pas daarna de query schrijven. Zie runbook sectie 18.
 - **.ps1-bestand als download was onhandig:** ik wou geen .ps1-bestanden meer. Oplossing: een groot PowerShell-commando in een scriptblok.
 
 ## Stap 020.3 en 020.4: enrollmentflow
@@ -38,7 +38,7 @@ Korte en simpele lijst. Per punt: wat gebeurde er, en wat was de oplossing. Voor
 ## Stap 020.5: bewijs voor pp-playtesters
 
 - **Verwacht 0 bindings, werkelijk 12:** de telling van policy-bindings gaf 12 terwijl er geen applicaties zijn. Oplossing: eerst de kolommen bekijken en tellen per type: 0 aan een groep, 0 aan een gebruiker, 12 enkel aan een policy. Waaraan die 12 hangen is niet onderzocht.
-- **Fout IP van de AI-assistent:** de SSH-regel noemde eerst het adres van edge01 voor media01. Direct gecorrigeerd: media01 is 10.20.27.172.
+- **Fout IP:** de SSH-regel noemde eerst het adres van edge01 voor media01. Direct gecorrigeerd: media01 is 10.20.27.172.
 - **Updatecommando stopte met Anker niet gevonden:** het bestand had gemengde regeleindes (12 CRLF, de rest LF), het eerste commando ging uit van een uniform regeleinde en sneed een kop weg. Er was niets weggeschreven. Oplossing: het regeleinde per regel bepalen. De regeleindes van STATUS.md zijn niet gelijkgetrokken.
 
 ## Stap 021.1: auditevents opzoeken

@@ -6,7 +6,7 @@
 | beheerder@example.com (Google) | Owner, beheerder | gewone tailnetgebruiker (geen Minecraft-groep) |
 | BramDeBevere@github | Admin, reservebeheerder | lid van group:minecraft-players |
 
-Beide identiteiten zijn van mij omdat ik alleen werk.
+Beide identiteiten zijn van mij omdat ik alleen werk. Mijn e-mailadres heb ik vervangen door `beheerder@example.com`.
 Geen gedeelde accounts, elk teamlid/elke rol een eigen identiteit.
 
 ## Tags (horen bij nodes, niet bij gebruikers)

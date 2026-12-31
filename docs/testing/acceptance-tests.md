@@ -47,7 +47,7 @@ BLOCKED betekent hier: nog niet (volledig) uitgevoerd, zie het issue.
 - Identiteit en precondities: Proxmox-beheerder; drie VM's aangemaakt
 - Actie: Toegewezen vCPU, RAM en disk per VM vergelijken met het budget
 - Verwacht: Samen binnen 5 vCPU, 15 GB RAM en 75 GB
-- Werkelijk: 5 vCPU, 10752 MB RAM, 50 GB disk. Dit zijn toegewezen waarden, geen meting van het verbruik
+- Werkelijk: 5 vCPU, 10752 MB RAM, 50 GB disk. Dit zijn de toegewezen waarden. Het verbruik staat in resource-budget.md
 - Bewijs: proxmox/vm-inventory.md, docs/architecture/resource-budget.md
 
 ### SEC-01 (FAIL)

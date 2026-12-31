@@ -1,6 +1,6 @@
 # Identiteits- en toegangsmatrix (Authentik)
 
-Dit document koppelt elke Authentik-groep en elke testidentiteit aan wat ze mag, waar dat wordt afgedwongen en welke test het bewijst. Wat nog niet bewezen is, staat er eerlijk bij. Namen en uitleg: `docs/access/authentik-namen.md`. Bewijs: `docs/operations/installation-runbook.md` sectie 17 tot en met 20 en later (per rij vermeld). Eisen: opdracht 6.6, 6.8, 6.9 en 6.10.
+Dit document koppelt elke Authentik-groep en elke testidentiteit aan wat ze mag, waar dat wordt afgedwongen en welke test het bewijst. Namen en uitleg: `docs/access/authentik-namen.md`. Bewijs: `docs/operations/installation-runbook.md` sectie 17 tot en met 20 en later (per rij vermeld). Eisen: opdracht 6.6, 6.8, 6.9 en 6.10.
 
 ## Hoe lees je deze matrix
 

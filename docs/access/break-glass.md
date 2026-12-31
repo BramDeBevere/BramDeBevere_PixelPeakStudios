@@ -9,7 +9,7 @@ Eis: opdracht 6.8. Bewijs: `docs/operations/installation-runbook.md` sectie 30, 
 | Account | `pp-jf-admin` |
 | Waar | Jellyfin op media01 (10.20.27.172). Lokaal account (provider DefaultAuthenticationProvider), dus geen Authentik-gebruiker en geen lid van een Authentik-groep |
 | Rechten | Jellyfin-beheerder (het Controlepaneel is bereikbaar). Het is het enige account met dat recht: de SSO-gebruiker `pp-test-media` heeft het niet en Admin Roles in de SSO-plugin staat leeg (runbook sectie 28 en 30) |
-| Wachtwoord | enkel bij mij, nooit in de repo, een chat, een screenshot of een logboek. Het is een labwachtwoord dat ik nergens anders gebruik |
+| Wachtwoord | enkel bij mij, nooit in de repo, een screenshot of een logboek. Het is een labwachtwoord dat ik nergens anders gebruik |
 
 ## Waarom dit account (beslissing #45)
 

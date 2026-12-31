@@ -10,31 +10,15 @@ Begin bij [UITLEG.md](UITLEG.md). Daar leg ik het hele project uit.
 
 ```mermaid
 flowchart LR
-  client["Client in het lab of via Tailscale"]
-  subgraph E["edge01"]
-    traefik["Traefik"]
-    dns["DNS"]
-    status["Statuspagina"]
-  end
-  subgraph M["media01"]
-    join["Uitnodigingspagina"]
-    jf["Jellyfin"]
-    admin["Adminapp"]
-    ak["Authentik"]
-  end
-  subgraph G["game01"]
-    map["Wereldkaart"]
-    mc["Minecraft"]
-  end
-  client -->|"DNS"| dns
-  client -->|"HTTP en HTTPS"| traefik
-  traefik --> status
-  traefik --> join
-  traefik --> jf
-  traefik --> admin
-  traefik --> ak
-  traefik --> map
-  client -->|"TCP 25565"| mc
+  pc["Client<br/>lab of Tailscale"]
+  edge["edge01<br/>Traefik, DNS, statuspagina"]
+  media["media01<br/>Jellyfin, Authentik,<br/>adminapp, uitnodigingspagina"]
+  kaart["game01<br/>Wereldkaart"]
+  spel["game01<br/>Minecraft"]
+  pc -->|"DNS, HTTP en HTTPS"| edge
+  edge --> media
+  edge --> kaart
+  pc -->|"TCP 25565"| spel
 ```
 
 Het uitgebreide schema staat in [overview.md](docs/architecture/overview.md).

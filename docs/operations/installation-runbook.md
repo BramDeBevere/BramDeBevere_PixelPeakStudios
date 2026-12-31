@@ -688,7 +688,7 @@ Bewijs (2026-12-11):
 
 **Eerlijke beperkingen.**
 
-1. Bronadres via Traefik: Jellyfin toont 10.20.27.171 (edge01), terwijl rechtstreekse logins eerder die dag 10.21.2.100 (de pc) toonden. Jellyfin ziet enkel de proxy; forwarded headers en de instelling voor bekende proxies zijn niet onderzocht. De herleidbaarheid van logins in de Jellyfin-audit is daardoor beperkt (open-punten.md, punt 11).
+1. Bronadres via Traefik: Jellyfin toont 10.20.27.171 (edge01), terwijl rechtstreekse logins eerder die dag 10.21.2.100 (de pc) toonden. Jellyfin ziet enkel de proxy; forwarded headers en de instelling voor bekende proxies zijn niet onderzocht. De herleidbaarheid van logins in de Jellyfin-audit is daardoor beperkt (procesdossier.md 2.5).
 2. De SSO-hertest is een waarneming van mij; er is geen screenshot of logregel van bewaard en de Authentik-events zijn niet bekeken.
 3. Het Tailscale-pad naar 8096 is niet apart getest. Afgeleid uit sectie 24 en 27: Jellyfin luistert enkel op 10.20.27.172, niet op het Tailscale-adres.
 4. Meldingen in het Jellyfin-Controlepaneel: `User pp-test-media has been deleted` (2026-12-10 om 13:36), terwijl `pp-test-media` op 2026-12-10 om 23:47 weer online kwam. Afgeleid, niet onderzocht: de SSO-login maakte de gebruiker opnieuw aan.
@@ -735,7 +735,7 @@ Op media01 (authentik_host in de outpostconfig, daarna herstart van authentik-se
 - TOTP ontbreekt (024.3). IAM-01 en IAM-02 zijn daarom niet volledig: het groepsdeel is bewezen.
 - Header-spoofing (024.4) en fail-closed (024.5) zijn niet getest. De adminapp neemt X-Authentik-headers nog blind over (sectie 26), maar poort 8083 is enkel bereikbaar vanaf edge01 (DOCKER-USER).
 - Het Tailscale-pad naar admin.pixelpeak.test is niet apart getest.
-- Het bronadres in de adminapp-log is edge01 (10.20.27.171), net als bij Jellyfin via Traefik (open-punten.md, punt 11).
+- Het bronadres in de adminapp-log is edge01 (10.20.27.171), net als bij Jellyfin via Traefik (procesdossier.md 2.5).
 - authentik_host is via SQL gezet. Controleer in de interface of de waarde klopt (Applications > Outposts > authentik Embedded Outpost).
 
 ## 34. TOTP als step-up MFA voor de adminapp (stap 024.3, 2026-12-20)

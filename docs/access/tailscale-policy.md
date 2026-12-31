@@ -140,3 +140,28 @@ Dit is het plan. Het is nog niet uitgevoerd.
 4. **Split DNS:** de nameserver voor `pixelpeak.test` verwijderen onder DNS.
 5. **Policy en gebruikers:** groep, tags en grants verwijderen en de reservebeheerder verwijderen onder Users.
 6. **Controle:** Machines toont geen projectnodes meer.
+
+## Padanalyse
+
+Gemeten op 2026-12-31 van thuis met profiel 2270 (`bramlaptop-1`), met `tailscale status`, `tailscale ping` en `tailscale netcheck`. Ik heb geen pad geforceerd.
+
+| Bestemming | Pad | Tijd |
+|---|---|---|
+| `edge01` | direct (UDP) | 15 ms |
+| `game01` | relay via DERP Amsterdam, 10 pings | 18 tot 35 ms |
+
+Er was geen peer relay. Waarom `game01` geen directe verbinding kreeg heb ik niet onderzocht. `tailscale status` toonde enkel `edge01` en `game01`, zoals de policy voorschrijft. `netcheck` gaf UDP beschikbaar en `MappingVariesByDestIP: false`.
+
+## Zichtbaarheid
+
+Wie ziet wat wanneer ik van thuis via Tailscale verbind:
+
+| Wie | Ziet wel | Ziet niet |
+|---|---|---|
+| Lokaal netwerk (thuis) | publieke IP-adressen van de andere kant of de relay, poorten, hoeveelheid verkeer en tijdstippen | de inhoud, tailnetadressen en opgevraagde diensten |
+| ISP | hetzelfde als het lokale netwerk | de inhoud en opgevraagde diensten |
+| Tailscale (controleserver) | accounts, namen van toestellen, tags, adressen en de policy | de inhoud van het verkeer |
+| DERP-relay | adressen van beide kanten, publieke sleutels van de toestellen, hoeveelheid en tijdstippen | de inhoud, want die is versleuteld met WireGuard |
+| Bestemming (`edge01` of `game01`) | mijn tailnetadres en de volledige inhoud, zoals de opgevraagde pagina of de spelersnaam | mijn andere verkeer |
+
+Op het labpad zonder Tailscale zijn de HTTP-routes niet versleuteld. Iemand op het labnetwerk kan die inhoud dus lezen.

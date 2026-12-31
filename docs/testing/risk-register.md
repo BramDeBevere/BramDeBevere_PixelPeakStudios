@@ -15,7 +15,7 @@
 | R-09 | Proxmox-host (8006 en 22) is via het labpad bereikbaar voor een gast | T-01 |
 | R-10 | Minecraft-poort 25565 is via het labpad bereikbaar zonder Tailscale | decisions-log #22 en #26 |
 | R-11 | Break-glass is een lokaal Jellyfin-beheerdersaccount buiten de centrale identiteit, zonder MFA via Authentik | decisions-log #45 |
-| R-12 | Beperkte herleidbaarheid: Jellyfin logt het adres van edge01, een weigering of sessieverwijdering heeft geen eigen auditevent | open-punten.md punt 11 |
+| R-12 | Beperkte herleidbaarheid: Jellyfin logt het adres van edge01, een weigering of sessieverwijdering heeft geen eigen auditevent | procesdossier.md 2.5 |
 | R-13 | Jellyfin SSO-plugin van een derde partij op vastgepinde versies, niet door de docent bevestigd, met niet onderzochte meldingen | decisions-log #43, open-punten.md punt 7 en 10 |
 | R-14 | Vastgepinde images en plugin krijgen geen automatische beveiligingsupdates | decisions-log #21, #30, #40 |
 | R-15 | Secrets (.env-bestanden, wachtwoorden, TOTP-seed) staan enkel lokaal of bij mij: bij verlies is herstel moeilijk | runbook, break-glass.md |

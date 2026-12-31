@@ -58,7 +58,7 @@ Het uitgebreide schema staat in [overview.md](docs/architecture/overview.md).
 | [`monitoring/`](monitoring/README.md) | waarschuwingen en statuspagina (bonus) |
 | [`proxmox/`](proxmox/vm-inventory.md) | VM overzicht en [netwerkplan](proxmox/network-plan.md) |
 | [`scripts/`](scripts/README.md) | controles en testen |
-| [`opdracht/`](opdracht/README.md) | de opdracht van de docent |
+| [`opdracht/`](opdracht/) | de opdracht van de docent |
 
 ## Belangrijk
 

@@ -346,7 +346,6 @@ Meer in [moeilijkheden.md](docs/operations/moeilijkheden.md). Test altijd een to
 
 - **SEC-01 (FAIL):** de Proxmox-host (8006 en 22) is voor een gast bereikbaar. Wacht op toestemming van de docent voor een firewall. Stap 033.1.
 - **T-05:** Jellyfin-aanmelding intrekken na deactivatie is niet getest.
-- **Nog te doen voor de eisen:** padanalyse en zichtbaarheidstabel (6.4), CPU-limiet Minecraft (6.2), security headers, gekende proxy en accesslog (6.5), verbruik meten (4.1). Zie [open punten](docs/operations/open-punten.md).
 
 ### Bekende beperkingen
 
@@ -356,7 +355,6 @@ Meer in [moeilijkheden.md](docs/operations/moeilijkheden.md). Test altijd een to
 - Minecraft is op het labpad bewust zonder VPN bereikbaar.
 - Jellyfin logt het adres van edge01 in plaats van dat van de client.
 - dnsmasq-lab en dnsmasq-ts botsen soms op hetzelfde pidbestand; systemd herstart vanzelf.
-- Geen centrale security headers.
 - Niet getest: het Tailscale-pad naar de adminapp, SSH-regels na herstart.
 
 Alles met impact en kans: [risk-register.md](docs/testing/risk-register.md).

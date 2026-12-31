@@ -90,3 +90,15 @@ Dit overzicht moet bij elke nieuwe route in dezelfde stap worden bijgewerkt.
   geconfigureerd.
 - **Geen aparte WebSocket-/forwarded-headerconfiguratie voor Jellyfin:** de route staat er (023.2), login en afspelen werken zonder; WebSocket-functies zijn niet apart getest.
 - **Lab-pad (10.20.27.171) alleen vanaf edge01 zelf getest;** het tailnetpad is ook vanaf bramlaptop getest.
+
+## Security headers en accesslog
+
+De middleware `sec-headers` (in `dynamic.yml`) hangt in `traefik.yml` aan beide entrypoints en geldt dus voor alle routes:
+
+- `X-Content-Type-Options: nosniff`
+- `X-Frame-Options: SAMEORIGIN`
+- `Referrer-Policy: same-origin`
+
+In de accesslog worden `RequestPath` en `RequestLine` weggelaten, zodat er geen URL's met tokens bewaard worden. Regels van voor deze wijziging bevatten nog wel URL's.
+
+Getest op edge01 op 2026-12-31: `join` geeft 200 met de drie headers, `jellyfin` geeft 302 en de nieuwe logregels tonen `-` in plaats van de URL.

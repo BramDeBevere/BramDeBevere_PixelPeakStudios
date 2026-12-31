@@ -4,9 +4,9 @@ Solo gebouwd door Bram De Bevere. Dit dossier volgt eis 9.1. Het architectuursch
 
 ## 1. Chronologische bouwvolgorde per laag
 
-De eerste commit is van 2026-12-04. VM-werk van voor die commit is achteraf gedocumenteerd, de commits tonen daar dus niet het bouwmoment.
+Het werk aan de VM's gebeurde deels voor de eerste commit. Dat deel heb ik achteraf opgeschreven.
 
-### 1.1 VM's en basis (stappen 002-005, t.e.m. 4 december)
+### 1.1 VM's en basis
 
 Drie Debian 13-VM's (edge01, media01, game01) binnen het resourcebudget, met vaste adressen, SSH met sleutels en Docker uit de officiële apt-repository.
 
@@ -14,7 +14,7 @@ Drie Debian 13-VM's (edge01, media01, game01) binnen het resourcebudget, met vas
 - Commits: `12b918d`, `ac2fd05`, `d6f9c05`, `0cfc64f`.
 - Klaar toen: de toegewezen resources binnen het budget bleven en SSH zonder sleutel geweigerd werd. Tests: PVE-01, MGT-01.
 
-### 1.2 Netwerk en VPN (stappen 006-011, 4-6 december)
+### 1.2 Netwerk en VPN
 
 Eerst een apart tailnet met tags en een policy, daarna de zonematrix en Split DNS met twee dnsmasq-instanties.
 
@@ -22,7 +22,7 @@ Eerst een apart tailnet met tags en een policy, daarna de zonematrix en Split DN
 - Commits: `9363a89`, `e44153f`, `3ddfee7`.
 - Klaar toen: de ingebouwde policytests slaagden en een echte tailnetclient de namen kon opzoeken. Tests: DNS-01, VPN-01 t.e.m. VPN-04 (deels pas later uitgevoerd).
 
-### 1.3 Reverse proxy en publieke pagina (stappen 012-014, 4-7 december)
+### 1.3 Reverse proxy en publieke pagina
 
 Traefik op edge01 met de file-provider, de uitnodigingspagina op media01 als eerste route, daarna de afscherming van de backendpoort.
 
@@ -30,7 +30,7 @@ Traefik op edge01 met de file-provider, de uitnodigingspagina op media01 als eer
 - Commits: `b53b98c`, `1f6310a`, `0f5fb7b`, `4287409`.
 - Klaar toen: de pagina via Traefik 200 gaf en rechtstreeks enkel vanaf edge01 bereikbaar was, ook na een herstart. Tests: WEB-01, WEB-02.
 
-### 1.4 Minecraft en wereldkaart (stappen 015-018, 7-8 december)
+### 1.4 Minecraft en wereldkaart
 
 Minecraft met whitelist en zonder RCON, daarna een statische wereldkaart met een eigen script en dezelfde backendafscherming.
 
@@ -38,7 +38,7 @@ Minecraft met whitelist en zonder RCON, daarna een statische wereldkaart met een
 - Commits: `01fc6f5`, `11439ba`, `69ff96b`, `933bd61`, `003d49c`.
 - Klaar toen: de speler kon joinen, de poorten verklaard waren en poort 8082 enkel voor edge01 openstond. Tests: MC-01, VPN-02, VPN-03.
 
-### 1.5 Identity (stappen 019-021, 8-10 december)
+### 1.5 Identity
 
 Authentik met PostgreSQL in aparte Docker-netwerken, daarna groepen, testidentiteiten, enrollment, audit, offboarding en sessies.
 
@@ -46,7 +46,7 @@ Authentik met PostgreSQL in aparte Docker-netwerken, daarna groepen, testidentit
 - Commits: `7db7346`, `a4f1ba1`, `b80869c`, `cfe1a25`, `9c7d891`, `1032db8`, `a0f5317`, `4bb8715`, `6f53d53`, `ca8fb1e`.
 - Klaar toen: de containers healthy waren, een uitnodiging een inactief account zonder rechten gaf en ongeldige uitnodigingen geweigerd werden. Tests: IAM-03, IAM-04, IAM-05, IAM-06.
 
-### 1.6 Applicaties achter identity (stappen 022-025, 10-22 december)
+### 1.6 Applicaties achter identity
 
 Jellyfin eerst zonder login-koppeling, dan de adminapp-container, dan Jellyfin via OIDC, daarna forward auth met TOTP op de adminapp en forward auth op de kaart.
 
@@ -54,7 +54,7 @@ Jellyfin eerst zonder login-koppeling, dan de adminapp-container, dan Jellyfin v
 - Commits: `eac3ed3`, `d33ccde`, `e4eb1de`, `dc2cb48`, `9b26403`, `0d8bf96`, `1f018e9`, `121fd38`, `f196404`, `16b3b55`, `9db5158`, `f2707be`, `691bd11`, `3c33883`, `754d802`, `dfb0a2f`, `4cdb5dd`.
 - Klaar toen: per dienst een toegelaten en een geweigerde gebruiker getest waren en de backend niet te omzeilen was. Tests: JEL-01, JEL-02, IAM-01, IAM-02, MAP-01 t.e.m. MAP-03, PRX-02.
 
-### 1.7 Tests en afronding (stappen 026-030, 22-27 december)
+### 1.7 Tests en afronding
 
 Uitvaltest, testmatrix, incidentrapport, risicoregister en architectuurschema.
 
@@ -68,7 +68,7 @@ De volledige lijst staat in `../operations/moeilijkheden.md`. Hieronder staat wa
 
 ### 2.1 Backendisolatie (stap 014)
 
-De eerste firewallregel op poort 8081 matchte niet, omdat Docker de poort al vertaalt (DNAT) voor de DOCKER-USER-keten. De tweede poging met `--ctorigdstport` blokkeerde ook de antwoorden aan edge01. Met `--ctdir ORIGINAL` op de DROP-regel was dat opgelost. Sindsdien testen we elke afscherming met een toegelaten en een geweigerde bron (#19, #20, `../operations/incident-report.md`). Het patroon is hergebruikt voor de poorten 8082, 8083 en 8096.
+De eerste firewallregel op poort 8081 matchte niet, omdat Docker de poort al vertaalt (DNAT) voor de DOCKER-USER-keten. De tweede poging met `--ctorigdstport` blokkeerde ook de antwoorden aan edge01. Met `--ctdir ORIGINAL` op de DROP-regel was dat opgelost. Sindsdien test ik elke afscherming met een toegelaten en een geweigerde bron (#19, #20, `../operations/incident-report.md`). Het patroon is hergebruikt voor de poorten 8082, 8083 en 8096.
 
 ### 2.2 Identity en login
 
@@ -91,7 +91,7 @@ De les: controleer eerst of de testopstelling en het testcommando kloppen voor j
 
 ### 2.4 Werkwijze
 
-Een PowerShell-script maakte zeven bestanden leeg (een eigen functie `Rd` botste met een alias) en `Get-Content` zonder encoding verknoeide accenten. Hersteld via Git (commit `929204e`). Daarna gelden vaste regels voor bestandswijzigingen (`START.md` sectie 3).
+Een PowerShell-script maakte zeven bestanden leeg (een eigen functie `Rd` botste met een alias) en `Get-Content` zonder encoding verknoeide accenten. Hersteld via Git (commit `929204e`). Sindsdien gebruik ik geen functienamen die op aliassen lijken en geef ik altijd de encoding mee.
 
 ### 2.5 Wat niet opgelost is
 

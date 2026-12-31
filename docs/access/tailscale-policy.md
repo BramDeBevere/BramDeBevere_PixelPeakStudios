@@ -3,17 +3,17 @@
 ## Identiteiten
 | Identiteit | Rol in tailnet | Testrol |
 |---|---|---|
-| bram.de.bevere@gmail.com (Google) | Owner, beheerder | gewone tailnetgebruiker (geen Minecraft-groep) |
+| beheerder@example.com (Google) | Owner, beheerder | gewone tailnetgebruiker (geen Minecraft-groep) |
 | BramDeBevere@github | Admin, reservebeheerder | lid van group:minecraft-players |
 
-Beide identiteiten zijn van dezelfde student (solo-project); eerlijk zo gedocumenteerd.
+Beide identiteiten zijn van mij omdat ik alleen werk.
 Geen gedeelde accounts, elk teamlid/elke rol een eigen identiteit.
 
 ## Tags (horen bij nodes, niet bij gebruikers)
 `tag:edge` (edge01), `tag:media` (media01), `tag:game` (game01). Owner van alle tags: `autogroup:admin`.
 Geen subnetrouter, geen geadverteerde routes, geen exit node op geen van de drie nodes.
 
-## ACL / grants (opgeslagen, tests slagen - bevestigd door student 2026-12-04)
+## ACL / grants (opgeslagen, tests slagen - bevestigd door mij)
 Zie `docs/architecture/decisions/decisions-log.md` #12 voor de motivatie. Samengevat:
 - alle tailnetleden (`autogroup:member`) -> `tag:edge` op tcp/80, tcp/443, tcp/53, udp/53 (DNS + Traefik; Authentik beslist verder over applicaties);
 - `group:minecraft-players` (enkel `BramDeBevere@github`) -> `tag:game` op tcp/25565;
@@ -53,7 +53,7 @@ Volledige policy-JSON (HuJSON, zoals opgeslagen in de Tailscale-console):
 	// Positieve en negatieve policytests, bij elke save automatisch gecontroleerd
 	"tests": [
 		{
-			"src":    "bram.de.bevere@gmail.com",
+			"src":    "beheerder@example.com",
 			"accept": ["tag:edge:443", "tag:edge:53"],
 			"deny":   ["tag:game:25565", "tag:game:22", "tag:media:8096"],
 		},
@@ -84,7 +84,7 @@ Getest (DNS-01, rechtstreeks op edge01, 2026-12-04):
 
 Getest vanaf een echte, aparte tailnetclient (DNS-01, 2026-12-06):
 - Device: pc `bramlaptop` (Windows 11, Tailscale 1.102.4, tailscale-IP 100.110.149.107), gerouteerd subnet (bronadres 10.21.2.100), dus niet edge01 zelf.
-- Identiteit: bram.de.bevere@gmail.com (Google, testrol gewone tailnetgebruiker), projecttailnet `tailadf91f.ts.net`. `tailscale status` toonde enkel edge01, zoals de policy voorschrijft.
+- Identiteit: beheerder@example.com (Google, testrol gewone tailnetgebruiker), projecttailnet `tailadf91f.ts.net`. `tailscale status` toonde enkel edge01, zoals de policy voorschrijft.
 - Commando (PowerShell): `Resolve-DnsName <naam>.pixelpeak.test -DnsOnly -Type A`, eenmaal met `-Server 100.123.3.121` (nameserver rechtstreeks) en eenmaal zonder `-Server` (Windows-resolver, bewijst dat Split DNS naar de client gepusht wordt).
 
 | Naam | met -Server 100.123.3.121 | via systeemresolver |
@@ -96,17 +96,17 @@ Resultaat DNS-01: PASS. Het lab-pad (`dnsmasq-lab`, 10.20.27.171) is alleen gete
 
 ## Testprofielen op de beheerpc (VPN-02 en VPN-03, getest 2026-12-07)
 
-De twee identiteiten uit de tabel bovenaan zijn van dezelfde student en draaien als twee Tailscale-profielen op dezelfde pc (`bramlaptop`). De profiel-ID's uit `tailscale switch --list` zijn lokaal en verschillen per installatie.
+De twee identiteiten uit de tabel bovenaan zijn van mij en draaien als twee Tailscale-profielen op dezelfde pc (`bramlaptop`). De profiel-ID's uit `tailscale switch --list` zijn lokaal en verschillen per installatie.
 
 | Profiel | Tailnet | Account | Node en Tailscale-IP | Gebruik |
 |---|---|---|---|---|
-| 3eeb | bram.de.bevere@gmail.com | bram.de.bevere@gmail.com | bramlaptop, 100.110.149.107 | gewone tailnetgebruiker (VPN-03, negatieve test) |
-| 2270 | bram.de.bevere@gmail.com | BramDeBevere@github | bramlaptop-1, 100.80.23.120 | Minecraft-speler (VPN-02, positieve test) |
+| 3eeb | beheerder@example.com | beheerder@example.com | bramlaptop, 100.110.149.107 | gewone tailnetgebruiker (VPN-03, negatieve test) |
+| 2270 | beheerder@example.com | BramDeBevere@github | bramlaptop-1, 100.80.23.120 | Minecraft-speler (VPN-02, positieve test) |
 | 805e | bramdebevere.github | BramDeBevere@github | (oud tailnet) | niet gebruiken, zie decisions-log #10 |
 
 Wisselen (PowerShell op de pc): `tailscale switch <ID>`, daarna `tailscale status`. Bij het wisselen kan een melding "Failed to set the network category to private" verschijnen; die is onschuldig (gezien op 2026-12-07).
 
-Een nieuw profiel voor de GitHub-identiteit in het projecttailnet aanmaken: `tailscale login`, in de browser met GitHub inloggen, op de pagina "Select a tailnet" het tailnet `bram.de.bevere@gmail.com` kiezen en op Connect klikken. Wie die keuze mist, belandt in het oude tailnet `bramdebevere.github` (gebeurde tweemaal). Controle: `tailscale status` moet `edge01` en `game01` tonen. Staan er andere machines, dan is het oude tailnet actief en keer je terug met `tailscale switch 3eeb`. Deel de login-URL nooit.
+Een nieuw profiel voor de GitHub-identiteit in het projecttailnet aanmaken: `tailscale login`, in de browser met GitHub inloggen, op de pagina "Select a tailnet" het tailnet `beheerder@example.com` kiezen en op Connect klikken. Wie die keuze mist, belandt in het oude tailnet `bramdebevere.github` (gebeurde tweemaal). Controle: `tailscale status` moet `edge01` en `game01` tonen. Staan er andere machines, dan is het oude tailnet actief en keer je terug met `tailscale switch 3eeb`. Deel de login-URL nooit.
 
 Resultaten (alle commando's in PowerShell op de pc):
 

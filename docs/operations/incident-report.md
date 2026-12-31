@@ -32,7 +32,7 @@ Bezoekers komen binnen via Traefik op edge01.
 Eerste poging (mislukt): een DROP-regel in DOCKER-USER met -p tcp --dport 8081.
 Tweede poging: -m conntrack --ctorigdstport 8081, met RETURN voor 10.20.27.171 en DROP voor de rest.
 
-Diagnosecommando's op media01, zoals klaargezet in STATUS.md (commit b07dea0):
+Diagnosecommando's op media01, (commit b07dea0):
 
     sudo timeout 10 tcpdump -ni any port 8081 -c 20
     sudo iptables -L FORWARD -n -v --line-numbers | head -10

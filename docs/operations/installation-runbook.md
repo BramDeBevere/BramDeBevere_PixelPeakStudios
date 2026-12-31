@@ -249,7 +249,7 @@ Opstartruis: de eerste 3 tot 5 minuten geeft de worker fouten omdat de server no
 
 Machine: `media01`, 10.20.27.172, map `~/media01`; tunnel en browser op de pc `bramlaptop`. Keuzes: decisions-log #32.
 
-Poort tijdelijk enkel op loopback: onder `authentik-server` staat `ports: - "127.0.0.1:9000:9000"`. Vanaf de pc: `ssh -N -L 9000:127.0.0.1:9000 bram@10.20.27.172`, daarna in Chrome `http://localhost:9000/`. Het pad `/if/flow/initial-setup/` gaf Aanvraag is geweigerd, de root-URL werkte. Het beheerderswachtwoord kiest de student zelf en wordt nergens gedeeld.
+Poort tijdelijk enkel op loopback: onder `authentik-server` staat `ports: - "127.0.0.1:9000:9000"`. Vanaf de pc: `ssh -N -L 9000:127.0.0.1:9000 bram@10.20.27.172`, daarna in Chrome `http://localhost:9000/`. Het pad `/if/flow/initial-setup/` gaf Aanvraag is geweigerd, de root-URL werkte. Het beheerderswachtwoord kies ik zelf en wordt nergens gedeeld.
 
 | Controle | Resultaat |
 |---|---|
@@ -323,9 +323,9 @@ Conclusie: er is geen applicatie en geen binding aan een groep of gebruiker, dus
 
 Beperkingen en aandachtspunten:
 
-1. De 12 bindings die enkel aan een policy hangen zijn niet onderzocht (⚠ vermoedelijk standaardbindings van Authentik, niet bevestigd). Ze hangen niet aan een groep of gebruiker.
-2. De uitleg in de Authentik-interface zegt dat een applicatie zichtbaar is voor een gebruiker met toegang via policies, of wanneer de applicatie geen policies gebonden heeft. Een applicatie zonder binding is dus mogelijk voor elke ingelogde gebruiker bereikbaar (⚠ gedrag nog niet getest). In 023 en 025 moet daarom elke applicatie expliciet aan de juiste groep gebonden worden en moet de weigering getest worden met `pp-test-playtester`.
-3. De `pp-test-*`-gebruikers hebben nog geen wachtwoord. Voor JEL-02 en MAP-02 stelt de student lokaal zelf een wachtwoord in en deelt het nooit in de chat.
+1. De 12 bindings die enkel aan een policy hangen zijn niet onderzocht (vermoedelijk standaardbindings van Authentik, niet bevestigd). Ze hangen niet aan een groep of gebruiker.
+2. De uitleg in de Authentik-interface zegt dat een applicatie zichtbaar is voor een gebruiker met toegang via policies, of wanneer de applicatie geen policies gebonden heeft. Een applicatie zonder binding is dus mogelijk voor elke ingelogde gebruiker bereikbaar (gedrag nog niet getest). In 023 en 025 moet daarom elke applicatie expliciet aan de juiste groep gebonden worden en moet de weigering getest worden met `pp-test-playtester`.
+3. De `pp-test-*`-gebruikers hebben nog geen wachtwoord. Voor JEL-02 en MAP-02 stel ik lokaal zelf een wachtwoord in.
 
 ## 21. Auditevents van activeren, groep toekennen en deactiveren (stap 021.1, 2026-12-09)
 
@@ -339,13 +339,13 @@ sudo docker exec authentik-db psql -U authentik -d authentik -c "SELECT to_char(
 
 | Tijd | Event | Model | Pad | Betekenis |
 |---|---|---|---|---|
-| 22:32:06 | model_updated | user (Niet Mijn) | PATCH `/api/v3/core/users/13/` | account geactiveerd door de student |
+| 22:32:06 | model_updated | user (Niet Mijn) | PATCH `/api/v3/core/users/13/` | account geactiveerd door mij |
 | 22:32:46 | model_updated | group (`pp-media-users`) | POST `.../groups/<uuid>/add_user/` | groep toegekend |
 | 22:34:37 | model_updated | user (Niet Mijn) | PATCH `/api/v3/core/users/13/` | account gedeactiveerd |
 
 Controle van de eindstand (zelfde machine, na 22:34, query op `authentik_core_user` en `authentik_core_user_groups`): `nietmijnpp01`, `is_active` = f, groepen `pp-media-users, pp-pending-players`.
 
-Beperkingen: het event van een gebruikerswijziging bevat enkel `model` en `http_request`, geen diff. Wat er veranderde volgt uit de handeling van de student en de logins eromheen. Details en open punten: `docs/access/enrollment-lifecycle.md`.
+Beperkingen: het event van een gebruikerswijziging bevat enkel `model` en `http_request`, geen diff. Wat er veranderde volgt uit mijn handeling en de logins eromheen. Details en open punten: `docs/access/enrollment-lifecycle.md`.
 
 Staat na de test: `nietmijnpp01` is inactief en zit in `pp-media-users` en `pp-pending-players` (op te ruimen in 021.2).
 
@@ -368,7 +368,7 @@ Waarnemingen:
 - Een groep weghalen is een eigen event op de groep (`remove_user/`), net als `add_user/` bij toekennen. Het event bevat geen diff.
 - De eerste joinpogingen met `game.pixelpeak.test` gaven een timeout en lieten geen regel in de serverlog achter. Voor profiel 2270 wijst die naam naar `100.68.78.106` (Tailscale-pad), en dat pad was net dichtgezet. Dat is dus een netwerkweigering, geen whitelistweigering. Voor de whitelisttest is daarom het adres `10.20.27.173` gebruikt.
 - De serverlog toont het echte clientadres: via het labpad `10.21.2.100`, via Tailscale `100.80.23.120`. Sectie 13 noemde `172.18.0.1` (Docker-bridge). Waarom het nu anders is, is niet onderzocht.
-- Tijdzone: de Authentik-query is in Europe/Brussels, de serverlog waarschijnlijk in UTC (⚠ niet apart gecontroleerd). Daarmee klopt de volgorde: de weigering (22:03 in de serverlog) kwam na het opslaan van de policy (22:50 Brussels).
+- Tijdzone: de Authentik-query is in Europe/Brussels, de serverlog waarschijnlijk in UTC (niet apart gecontroleerd). Daarmee klopt de volgorde: de weigering (22:03 in de serverlog) kwam na het opslaan van de policy (22:50 Brussels).
 - Beperking: de drie lagen zijn apart bewezen, maar niet allemaal met hetzelfde account. IAM-06 is pas volledig als ook de sessies zijn onderzocht (021.3) en komt in de testmatrix (027).
 - Opruimen: de back-up `~/game01/.env.bak-021` op game01 bevat een whitelistnaam, staat buiten Git en moet na de test worden verwijderd.
 
@@ -376,7 +376,7 @@ Waarnemingen:
 
 Machines: `media01`, 10.20.27.172 (databasecontrole) en de pc `bramlaptop` (Chrome via de SSH-tunnel naar `http://localhost:9000/`: een normaal venster als `akadmin` en een incognitovenster als `pp-test-media`). Beslissing: decisions-log #39. Doel: onderzoeken wat er gebeurt met een lopende en een nieuwe Authentik-sessie nadat een account is gedeactiveerd (eis 6.6 punt 7, voorbereiding op IAM-06).
 
-Testsubject: `pp-test-media` (gebruiker 9, groep `pp-media-users`). De student zette zelf een wachtwoord (Set password, enkel bij de student). De sessiesleutel en de sessiedata zijn nooit opgevraagd, want de sleutel werkt als wachtwoord: een sessie is herkend aan de eerste 8 tekens van haar uuid. Authentik bewaart sessies in `authentik_core_session` (verloop, laatste gebruik, IP) en koppelt ze via `authentik_core_authenticatedsession` aan een gebruiker. Commando op media01 (prompt `bram@media01:~$`):
+Testsubject: `pp-test-media` (gebruiker 9, groep `pp-media-users`). Ik zette zelf een wachtwoord (Set password, enkel bij mij). De sessiesleutel en de sessiedata zijn nooit opgevraagd, want de sleutel werkt als wachtwoord: een sessie is herkend aan de eerste 8 tekens van haar uuid. Authentik bewaart sessies in `authentik_core_session` (verloop, laatste gebruik, IP) en koppelt ze via `authentik_core_authenticatedsession` aan een gebruiker. Commando op media01 (prompt `bram@media01:~$`):
 
 ```bash
 sudo docker exec authentik-db psql -U authentik -d authentik -c "SELECT u.username, left(a.uuid::text,8) AS sessie, s.expiring, to_char(s.expires AT TIME ZONE 'Europe/Brussels','DD-MM HH24:MI:SS') AS verloopt, to_char(s.last_used AT TIME ZONE 'Europe/Brussels','HH24:MI:SS') AS laatst_gebruikt, s.last_ip FROM authentik_core_authenticatedsession a JOIN authentik_core_session s ON s.session_key = a.session_id JOIN authentik_core_user u ON u.id = a.user_id ORDER BY s.last_used;"
@@ -392,31 +392,31 @@ Tijdlijn (Europe/Brussels, 2026-12-10, uit `authentik_events_event` en de databa
 | 00:35:29 | `model_updated`, `akadmin`, PATCH `/api/v3/core/users/9/` | account gedeactiveerd |
 | 00:35:59 | telling van de sessies | `is_active` = f, 0 sessies |
 | 00:37:22 | `login_failed`, `pp-test-media` | nieuwe login geweigerd |
-| 00:37:53 | telling van de sessies | nog steeds 0. Sessie A in de browser stuurde terug naar het inlogscherm (waarneming student) |
-| 00:38 | account opnieuw geactiveerd (tijd volgens de student, event niet opgevraagd) | `is_active` = t |
-| 00:39:19 | nieuwe login door de student | nieuwe sessie `baabc1f5`, een ander id dan `b9d8f349` |
+| 00:37:53 | telling van de sessies | nog steeds 0. Sessie A in de browser stuurde terug naar het inlogscherm (mijn waarneming) |
+| 00:38 | account opnieuw geactiveerd (tijd volgens mij, event niet opgevraagd) | `is_active` = t |
+| 00:39:19 | nieuwe login door mij | nieuwe sessie `baabc1f5`, een ander id dan `b9d8f349` |
 
 Conclusies:
 
-- **Lopende sessie:** na de deactivatie is ze uit de database verdwenen, tussen 00:35:29 (PATCH) en 00:35:59 (0 sessies), en de browser keerde terug naar het inlogscherm. Dat het door de deactivatie komt, volgt uit de volgorde 00:34:16 (1 sessie), 00:35:29 (PATCH), 00:35:59 (0 sessies) en niet uit een event ⚠.
+- **Lopende sessie:** na de deactivatie is ze uit de database verdwenen, tussen 00:35:29 (PATCH) en 00:35:59 (0 sessies), en de browser keerde terug naar het inlogscherm. Dat het door de deactivatie komt, volgt uit de volgorde 00:34:16 (1 sessie), 00:35:29 (PATCH), 00:35:59 (0 sessies) en niet uit een event.
 - **Nieuwe sessie:** een login na de deactivatie wordt geweigerd en geeft het event `login_failed`.
-- **Heractivatie:** de oude sessie is niet teruggekomen, een nieuwe login gaf een nieuwe sessie. De student logde in voor de telling, dus dit volgt uit 0 sessies na de deactivatie en het nieuwe id, niet uit een aparte verversing van sessie A na de heractivatie ⚠.
+- **Heractivatie:** de oude sessie is niet teruggekomen, een nieuwe login gaf een nieuwe sessie. Ik logde in voor de telling, dus dit volgt uit 0 sessies na de deactivatie en het nieuwe id, niet uit een aparte verversing van sessie A na de heractivatie.
 
 Waarnemingen:
 
-1. Sessieduur: bij elke rij ligt `verloopt` 24 uur na `laatst_gebruikt` en is `expiring` = t. Afgeleid, want de datum van `laatst_gebruikt` is niet getoond ⚠.
+1. Sessieduur: bij elke rij ligt `verloopt` 24 uur na `laatst_gebruikt` en is `expiring` = t. Afgeleid, want de datum van `laatst_gebruikt` is niet getoond.
 2. Er stonden 7 sessies van `akadmin`, de oudste verloopt pas op 10-12 01:13. Sessies verdwijnen dus niet bij een nieuwe login, enkel bij verval of (zoals hier) bij deactivatie.
 3. Het verdwijnen van de sessie laat geen eigen event achter: in de query over de laatste 20 minuten (login, login_failed, logout, model_updated, model_deleted) staat geen `logout` en geen `model_deleted`. De audit toont enkel de PATCH. Dat de sessie weg is, is alleen zichtbaar in de sessietabel.
 4. `last_ip` is `::ffff:172.20.0.1`, zoals in sectie 19: de bron is niet herleidbaar.
-5. Klok: de student noteerde de login om 0:32 en de deactivatie tussen 0:35 en 0:36, de database toont 00:33:03 en 00:35:29. Dat past binnen ongeveer een minuut. Het klokverschil van open probleem 3 (meer dan 5 seconden) is hiermee niet onderzocht ⚠.
+5. Klok: ik noteerde de login om 0:32 en de deactivatie tussen 0:35 en 0:36, de database toont 00:33:03 en 00:35:29. Dat past binnen ongeveer een minuut. Het klokverschil van open probleem 3 (meer dan 5 seconden) is hiermee niet onderzocht.
 
 Beperkingen:
 
 1. Enkel Authentik-sessies zijn onderzocht. Sessies en tokens van applicaties (Jellyfin via OIDC, de proxy-outpost met de tabel `authentik_providers_proxy_proxysession`, Traefik) zijn aparte zaken en volgen in 023.5, 024 en 026. Er bestaan nu geen applicaties.
 2. Hoe Authentik de sessie verwijdert, is niet onderzocht.
-3. Enkel deactiveren via de webinterface is getest. Of het weghalen van een groep een lopende sessie raakt, is niet getest ⚠.
+3. Enkel deactiveren via de webinterface is getest. Of het weghalen van een groep een lopende sessie raakt, is niet getest.
 
-Staat na de test: `pp-test-media` is actief en heeft een wachtwoord (enkel bij de student). Er loopt een sessie `baabc1f5` in het incognitovenster, die verloopt 24 uur na het laatste gebruik of eerder bij uitloggen.
+Staat na de test: `pp-test-media` is actief en heeft een wachtwoord (enkel bij mij). Er loopt een sessie `baabc1f5` in het incognitovenster, die verloopt 24 uur na het laatste gebruik of eerder bij uitloggen.
 
 ## 24. Jellyfin-container op media01 (stap 022.1, 2026-12-10)
 
@@ -450,7 +450,7 @@ Machine: `media01` (10.20.27.172) en de pc `bramlaptop`. Keuze: decisions-log #4
 | Codecs (Playback Info) | H264 Main, AAC LC, 628x480, 1,1 Mbps |
 | Licentie | het Internet Archive-item `pdcartooncollection` (PD Cartoon Collection, publicdate 2015-03-27) geeft `licenseurl` http://creativecommons.org/publicdomain/mark/1.0/ (Public Domain Mark 1.0). Let op: dit is de licentie op itemniveau, per bestand is ze niet apart nagekeken |
 
-**Jellyfin-setup (022.2).** Startwizard doorlopen in Chrome op `http://10.20.27.172:8096` (labpad: de pc bereikt poort 8096 tijdelijk rechtstreeks, tot de backendisolatie van 023.6). Lokale beheerder `pp-jf-admin` (wachtwoord enkel bij de student, niet in de repo). Library `pp-testmedia`, inhoudstype Home Videos and Photos, map `/media`. Remote connections aan en automatic port mapping (UPnP) uit, volgens de instructies in de chat (niet apart gecontroleerd). `/System/Info/Public` gaf `StartupWizardCompleted:false` voor en `true` na de wizard, de student zag de video in de library. De ServerName is nog de container-id (`3be0b2d01464`), cosmetisch.
+**Jellyfin-setup (022.2).** Startwizard doorlopen in Chrome op `http://10.20.27.172:8096` (labpad: de pc bereikt poort 8096 tijdelijk rechtstreeks, tot de backendisolatie van 023.6). Lokale beheerder `pp-jf-admin` (wachtwoord enkel bij mij, niet in de repo). Library `pp-testmedia`, inhoudstype Home Videos and Photos, map `/media`. Remote connections aan en automatic port mapping (UPnP) uit (niet apart gecontroleerd). `/System/Info/Public` gaf `StartupWizardCompleted:false` voor en `true` na de wizard, ik zag de video in de library. De ServerName is nog de container-id (`3be0b2d01464`), cosmetisch.
 
 **Bewijs direct play en poort (022.3 en 022.4, 2026-12-10).**
 
@@ -503,7 +503,7 @@ Bewijs (2026-12-10):
 
 ## 27. Jellyfin SSO-plugin en Authentik-route voor OIDC (stap 023.1, 2026-12-10)
 
-Machines: `media01` (10.20.27.172), `edge01` (10.20.27.171) en de pc `bramlaptop` (Chrome en PowerShell). Keuze: decisions-log #43. De pluginversie is een aanname: open vraag 4 aan de docent is nog niet beantwoord, de student liet de keuze aan de AI.
+Machines: `media01` (10.20.27.172), `edge01` (10.20.27.171) en de pc `bramlaptop` (Chrome en PowerShell). Keuze: decisions-log #43. De pluginversie is een aanname: open vraag 4 aan de docent is nog niet beantwoord, de keuze maakte ik met de AI-assistent.
 
 **Pluginkeuze.** De manifest van 9p4 (`https://raw.githubusercontent.com/9p4/jellyfin-plugin-sso/manifest-release/manifest.json`, opgehaald met curl op media01) geeft targetAbi `10.9.0.0` voor 3.5.2.4 en `10.11.0.0` voor 4.0.0.3 en 4.0.0.4. Jellyfin blijft daarom op 10.10.7 met plugin 3.5.2.4. De repository met die manifest is toegevoegd in Jellyfin (Dashboard, Plugins) en versie 3.5.2.4 is bewust gekozen in de Catalogue.
 
@@ -564,7 +564,7 @@ Bewijs (2026-12-10; de logtijden van Jellyfin zijn UTC, afgeleid uit een herstar
 | `openssl x509 -noout -fingerprint -sha256` op het CA-certificaat | edge01 en media01 | identiek: AD:F0:47:0F:68:44:29:BB:AA:5F:EA:57:F0:C0:83:3F:B9:ED:B7:90:26:61:B6:11:D3:D3:95:E0:FF:7F:34:70 |
 | `curl -sI --cacert pp-ca.crt --resolve auth.pixelpeak.test:443:127.0.0.1 https://auth.pixelpeak.test/` | edge01 | `HTTP/2 302` |
 | `docker exec jellyfin curl -sI --cacert /etc/ssl/pp-ca-bundle.crt https://auth.pixelpeak.test/` | media01 | `HTTP/2 302`; `SSL_CERT_FILE` staat goed in de container |
-| JEL-01: login via `http://jellyfin.pixelpeak.test/sso/OID/start/authentik` met `pp-test-media`, nieuw incognitovenster | pc bramlaptop | na de certificaatwaarschuwing en de Authentik-login terug in Jellyfin. Log: `SSO user pp-test-media ... creating...` en `Auth request created...`. Eerste keer een lege lijst (geen maprechten); na het aanvinken van `pp-testmedia`, het verwijderen van de Jellyfin-gebruiker en een nieuwe login: bibliotheek `pp-testmedia` zichtbaar en `brementown-musicians` speelt af (gezien door de student, screenshot) |
+| JEL-01: login via `http://jellyfin.pixelpeak.test/sso/OID/start/authentik` met `pp-test-media`, nieuw incognitovenster | pc bramlaptop | na de certificaatwaarschuwing en de Authentik-login terug in Jellyfin. Log: `SSO user pp-test-media ... creating...` en `Auth request created...`. Eerste keer een lege lijst (geen maprechten); na het aanvinken van `pp-testmedia`, het verwijderen van de Jellyfin-gebruiker en een nieuwe login: bibliotheek `pp-testmedia` zichtbaar en `brementown-musicians` speelt af (door mij gezien, screenshot) |
 | JEL-02: login met `pp-test-playtester` (lid van enkel `pp-playtesters`) | pc bramlaptop | Authentik toont Toestemming geweigerd / Verzoek is geweigerd, de gebruiker komt niet in Jellyfin |
 | Jellyfin-log van de laatste 10 minuten, geteld met `grep -ci pp-test-playtester` | media01 | 0 (er is geen Jellyfin-gebruiker aangemaakt) |
 | Authentik-events van `pp-test-playtester` (query op `authentik_events_event`) | media01 | enkel `password_set` (13:39:45) en `login` (13:40:20); geen apart event voor de weigering zichtbaar |
@@ -573,7 +573,7 @@ Bewijs (2026-12-10; de logtijden van Jellyfin zijn UTC, afgeleid uit een herstar
 
 1. De weigering bij JEL-02 komt van de Authentik-binding (eerste laag). De rolcontrole in de plugin is niet apart getest, dus niet bewezen dat die ook zou weigeren als de binding ontbrak. Dat `pp-test-media` wel binnenkwam met Roles ingevuld wijst erop dat de groepsclaim in de respons zit (afgeleid).
 2. Het weigeringsevent is niet gevonden in de Authentik-events van `pp-test-playtester` (enkel password_set en login). Waar de weigering terug te vinden is, hoort bij 023.3.
-3. De waarschuwing `User ... was found with invalid/missing Authentication Provider ... Assigning user to InvalidAuthProvider` verschijnt bij elke SSO-login. Login en afspelen werken. Niet onderzocht (⚠ vermoedelijk gedrag van de plugin).
+3. De waarschuwing `User ... was found with invalid/missing Authentication Provider ... Assigning user to InvalidAuthProvider` verschijnt bij elke SSO-login. Login en afspelen werken. Niet onderzocht (vermoedelijk gedrag van de plugin).
 4. Dat plugin 3.5.2.4 het vinkje Disable OpenID HTTPS Discovery negeert is een sterk vermoeden (dezelfde melding in een issue van de plugin, broncode niet gelezen); de werkende login over https ondersteunt het.
 5. Er staat nog een tweede, uitgeschakeld item met een lege naam (`<string />`) in `SSO-Auth.xml`, ontstaan doordat de instellingen eerst zonder Load Provider zijn opgeslagen. Niet opgeruimd.
 6. De http-router `auth` bestaat nog naast `auth-secure`: de Authentik-loginpagina is dus nog via http bereikbaar. De browser toont een certificaatwaarschuwing omdat de pc de CA niet vertrouwt (doorgeklikt). Het certificaat verloopt op 2027-12-10.
@@ -596,11 +596,11 @@ Drie bronnen, alle op media01: (1) de tabel `authentik_events_event`, opgevraagd
 
 **Eerlijke beperkingen.**
 
-1. De weigering is enkel indirect aantoonbaar: een login zonder `authorize_application`, en in de serverlog authorize 200 zonder token-aanvraag. Dat 200 de weigerpagina is, is afgeleid uit het verschil met de geslaagde login en uit wat de student in de browser zag (sectie 28).
+1. De weigering is enkel indirect aantoonbaar: een login zonder `authorize_application`, en in de serverlog authorize 200 zonder token-aanvraag. Dat 200 de weigerpagina is, is afgeleid uit het verschil met de geslaagde login en uit wat ik in de browser zag (sectie 28).
 2. De events van een beheerwijziging tonen model, methode en pad maar geen diff.
 3. Wijzigingen in de Jellyfin-pluginconfiguratie en in Jellyfin zelf staan niet in Authentik.
 4. Het Client IP is 172.18.0.1 (Docker-gateway), dus de bron van een login of beheerhandeling is niet herleidbaar.
-5. Er bestaat een applicatie `pp-admin` (aangemaakt 14:28:57 lokaal) die niet in de repo staat; zie STATUS-historiek.md, open probleem 9.
+5. Er bestaat een applicatie `pp-admin` (aangemaakt 14:28:57 lokaal) die niet in de repo staat; zie open-punten.md, punt 9.
 
 ## 30. Break-glassaccount voor Jellyfin (stap 023.4, 2026-12-10)
 
@@ -621,10 +621,10 @@ Machines: `media01` (10.20.27.172, prompt `bram@media01:~$`) en de pc `bramlapto
 
 1. Dit bewijst de lokale login, niet het gedrag tijdens een uitval van Authentik. Dat volgt in 026 (FAIL-01).
 2. De login ging rechtstreeks naar poort 8096, niet via Traefik. Na 023.6 bereikt de pc die poort niet meer en moet de login opnieuw getest worden via `http://jellyfin.pixelpeak.test`.
-3. ⚠ Dat recht 0 de beheerder is, was een aanname uit het Jellyfin-model en is bevestigd door het zichtbare Controlepaneel, niet door documentatie.
-4. ⚠ `pp-test-media` heeft in de database ook een ingevuld wachtwoordveld ondanks de SSO-provider. Niet onderzocht (STATUS-historiek.md, open probleem 10).
+3. Dat recht 0 de beheerder is, was een aanname uit het Jellyfin-model en is bevestigd door het zichtbare Controlepaneel, niet door documentatie.
+4. `pp-test-media` heeft in de database ook een ingevuld wachtwoordveld ondanks de SSO-provider. Niet onderzocht (open-punten.md, punt 10).
 5. Het lockoutgedrag bij mislukte pogingen is niet getest. `InvalidLoginAttemptCount` stond op 0.
-6. Het wachtwoord is door de student bevestigd als labwachtwoord dat nergens anders wordt gebruikt (antwoord ja, 2026-12-10). Het is nooit in de chat of de repo gekomen.
+6. Het wachtwoord is door mij bevestigd als labwachtwoord dat nergens anders wordt gebruikt (antwoord ja, 2026-12-10). Het staat niet in de repo.
 7. `pp-jf-admin` is ook de dagelijkse beheerder van Jellyfin (beslissing #45).
 
 ## 31. Deactivatie en bestaande sessies in Jellyfin (stap 023.5, 2026-12-10)
@@ -639,8 +639,8 @@ Machines: `media01` (10.20.27.172, prompt `bram@media01:~$`) en de pc `bramlapto
 | voor deactivatie | Jellyfin-log | SSO-login geslaagd om 22:40:17, afspeelbeleid om 22:40:22 (UTC) |
 | voor deactivatie | Jellyfin, tabel `Devices` (alleen-lezen kopie) | 4 aanmeldingen: `pp-test-media` 12:37 en 22:40, `pp-jf-admin` 12:37 en 22:28 (UTC) |
 | deactivatie | Authentik-event | `model_updated` door `akadmin`, PATCH `/api/v3/core/users/9/`, 23:45:43 lokaal |
-| erna, venster A | waarneming student | de video bleef spelen |
-| erna, venster B | student en Authentik-event | inloggen lukte niet, `login_failed` voor `pp-test-media` om 23:46:31 lokaal |
+| erna, venster A | mijn waarneming | de video bleef spelen |
+| erna, venster B | ik en Authentik-event | inloggen lukte niet, `login_failed` voor `pp-test-media` om 23:46:31 lokaal |
 | erna | Authentik (psql) | `is_active` f en 0 sessies |
 | erna | Jellyfin, tabel `Devices` | de rijen van `pp-test-media` bestaan nog, laatste activiteit van de sessie van 22:40 is 22:46:28 UTC (23:46:28 lokaal), dus na de deactivatie |
 
@@ -648,9 +648,9 @@ Machines: `media01` (10.20.27.172, prompt `bram@media01:~$`) en de pc `bramlapto
 
 **Eerlijke beperkingen.**
 
-1. ⚠ Het intrekken via het Jellyfin-Dashboard is niet getest: venster A was de volgende dag al gesloten en de student gaat ervan uit dat het werkt. Het menu-item Apparaten bestaat (zichtbaar op de screenshot van het Controlepaneel), het intrekken zelf en de exacte knop zijn niet gezien.
+1. Het intrekken via het Jellyfin-Dashboard is niet getest: venster A was de volgende dag al gesloten en ik ga ervan uit dat het werkt. Het menu-item Apparaten bestaat (zichtbaar op de screenshot van het Controlepaneel), het intrekken zelf en de exacte knop zijn niet gezien.
 2. Hoe lang een Jellyfin-aanmelding zonder activiteit geldig blijft, is niet bekeken. De oude rijen van 12:37 UTC bestaan nog; of die tokens nog geldig zijn, is niet getest.
-3. Dat de video bleef spelen is een waarneming van de student, geen logregel.
+3. Dat de video bleef spelen is een waarneming van mij, geen logregel.
 4. Het weghalen van een groep tijdens een lopende sessie is niet getest.
 5. De kolom `IsActive` in `Devices` stond overal op 0 en de betekenis is onbekend; ze is niet als bewijs gebruikt.
 6. Of `pp-test-media` in Authentik daarna is geheractiveerd, staat niet vast.
@@ -682,16 +682,16 @@ Bewijs (2026-12-11):
 | Na herstart: dezelfde curl-test | pc bramlaptop | geen antwoord, exitcode 28 |
 | `select username, is_active from authentik_core_user ...` voor `pp-test-media` | media01 (docker exec authentik-db psql) | voor: `f`, na heractivatie in Authentik (Directory > Users): `t` |
 | Break-glass: lokale login `pp-jf-admin` op `http://jellyfin.pixelpeak.test` (incognitovenster) | pc bramlaptop | Controlepaneel zichtbaar. Jellyfin-log (UTC): `11:24:33 ... Authentication request for pp-jf-admin has succeeded.` Activiteit: `pp-jf-admin successfully authenticated`, 12:24 lokaal, `IP address: 10.20.27.171` |
-| SSO-login `pp-test-media` via `http://jellyfin.pixelpeak.test/sso/OID/start/authentik` (nieuw incognitovenster) | pc bramlaptop | volgens de student: login slaagt, enkel library `pp-testmedia`, afspelen werkt |
+| SSO-login `pp-test-media` via `http://jellyfin.pixelpeak.test/sso/OID/start/authentik` (nieuw incognitovenster) | pc bramlaptop | volgens mij: login slaagt, enkel library `pp-testmedia`, afspelen werkt |
 
 **Conclusie.** PRX-02 is bewezen: de pc krijgt een timeout op 8096, edge01 en Traefik werken, ook na een herstart van media01. De break-glasslogin en de SSO-login werken na de afscherming via `jellyfin.pixelpeak.test`. Stap 023 is hiermee afgerond.
 
 **Eerlijke beperkingen.**
 
-1. Bronadres via Traefik: Jellyfin toont 10.20.27.171 (edge01), terwijl rechtstreekse logins eerder die dag 10.21.2.100 (de pc) toonden. Jellyfin ziet enkel de proxy; forwarded headers en de instelling voor bekende proxies zijn niet onderzocht. De herleidbaarheid van logins in de Jellyfin-audit is daardoor beperkt (STATUS-historiek, open probleem 11).
-2. De SSO-hertest is een waarneming van de student; er is geen screenshot of logregel van bewaard en de Authentik-events zijn niet bekeken.
+1. Bronadres via Traefik: Jellyfin toont 10.20.27.171 (edge01), terwijl rechtstreekse logins eerder die dag 10.21.2.100 (de pc) toonden. Jellyfin ziet enkel de proxy; forwarded headers en de instelling voor bekende proxies zijn niet onderzocht. De herleidbaarheid van logins in de Jellyfin-audit is daardoor beperkt (open-punten.md, punt 11).
+2. De SSO-hertest is een waarneming van mij; er is geen screenshot of logregel van bewaard en de Authentik-events zijn niet bekeken.
 3. Het Tailscale-pad naar 8096 is niet apart getest. Afgeleid uit sectie 24 en 27: Jellyfin luistert enkel op 10.20.27.172, niet op het Tailscale-adres.
-4. ⚠ Meldingen in het Jellyfin-Controlepaneel: `User pp-test-media has been deleted` (2026-12-10 om 13:36), terwijl `pp-test-media` op 2026-12-10 om 23:47 weer online kwam. Afgeleid, niet onderzocht: de SSO-login maakte de gebruiker opnieuw aan.
+4. Meldingen in het Jellyfin-Controlepaneel: `User pp-test-media has been deleted` (2026-12-10 om 13:36), terwijl `pp-test-media` op 2026-12-10 om 23:47 weer online kwam. Afgeleid, niet onderzocht: de SSO-login maakte de gebruiker opnieuw aan.
 5. Niet getest: het lockoutgedrag van de break-glasslogin en de login tijdens een Authentik-uitval (026).
 
 ## 33. Adminapp achter Traefik forward auth met pp-it-admins (stap 024.2, 2026-12-11)
@@ -735,7 +735,7 @@ Op media01 (authentik_host in de outpostconfig, daarna herstart van authentik-se
 - TOTP ontbreekt (024.3). IAM-01 en IAM-02 zijn daarom niet volledig: het groepsdeel is bewezen.
 - Header-spoofing (024.4) en fail-closed (024.5) zijn niet getest. De adminapp neemt X-Authentik-headers nog blind over (sectie 26), maar poort 8083 is enkel bereikbaar vanaf edge01 (DOCKER-USER).
 - Het Tailscale-pad naar admin.pixelpeak.test is niet apart getest.
-- Het bronadres in de adminapp-log is edge01 (10.20.27.171), net als bij Jellyfin via Traefik (STATUS-historiek, open probleem 11).
+- Het bronadres in de adminapp-log is edge01 (10.20.27.171), net als bij Jellyfin via Traefik (open-punten.md, punt 11).
 - authentik_host is via SQL gezet. Controleer in de interface of de waarde klopt (Applications > Outposts > authentik Embedded Outpost).
 
 ## 34. TOTP als step-up MFA voor de adminapp (stap 024.3, 2026-12-20)
@@ -744,11 +744,11 @@ Machines: de pc `bramlaptop` (Chrome: gewoon venster als `pp-test-itadmin`, inco
 
 **Vooraf vastgesteld**
 - Klok (open probleem 3): UTC-tijd pc 10:06:00, media01 10:06:01 (binnen de SSH-vertraging); media01 meldt `System clock synchronized: yes` en `NTP service: active`.
-- De Authorization Flow van de provider `pp-admin` is `pp-admin-authorization` (titel PixelPeak Admin Authorization) met een stage: `pp-admin-mfa` (Authenticator Validation Stage, order 10). Flow en stage bestonden al maar stonden niet in de repo; wie ze wanneer aanmaakte is niet onderzocht (⚠). Gelezen in de interface: Device Classes enkel TOTP Authenticators, Last validation threshold `seconds=0`, Not configured action Deny the user access. De WebAuthn-instellingen gelden niet (WebAuthn staat uit), Throttling settings zijn niet bekeken.
+- De Authorization Flow van de provider `pp-admin` is `pp-admin-authorization` (titel PixelPeak Admin Authorization) met een stage: `pp-admin-mfa` (Authenticator Validation Stage, order 10). Flow en stage bestonden al maar stonden niet in de repo; wie ze wanneer aanmaakte is niet onderzocht. Gelezen in de interface: Device Classes enkel TOTP Authenticators, Last validation threshold `seconds=0`, Not configured action Deny the user access. De WebAuthn-instellingen gelden niet (WebAuthn staat uit), Throttling settings zijn niet bekeken.
 
 **Uitgevoerd**
 
-Op de pc, als `pp-test-itadmin`: Settings > Credentials > MFA-apparaten > Inschrijven, type TOTP. Het apparaat heet `TOTP Authenticator` (type TOTP Device), aangemaakt om 11:14:53. De seed staat enkel in de authenticator-app van de student, nooit in de repo of een chat.
+Op de pc, als `pp-test-itadmin`: Settings > Credentials > MFA-apparaten > Inschrijven, type TOTP. Het apparaat heet `TOTP Authenticator` (type TOTP Device), aangemaakt om 11:14:53. De seed staat enkel in de authenticator-app van mij, nooit in de repo.
 
 **Bewijs (lokale tijd, tabel `authentik_events_event` op media01, gebruiker `pp-test-itadmin`)**
 
@@ -761,10 +761,10 @@ Op de pc, als `pp-test-itadmin`: Settings > Credentials > MFA-apparaten > Inschr
 Foutmelding in de browser: Invalid Token. Please ensure the time on your device is accurate and try again. Na de juiste code toonde de adminapp (screenshot): Forward auth gaf toegang voor pp-test-itadmin, X-Authentik-Groups pp-it-admins, X-Authentik-Meta-App en -Provider pp-admin.
 
 **Beperkingen**
-- De student noemde meerdere foute pogingen rond 11:26; in de events staan er twee (11:27).
+- Ik noemde meerdere foute pogingen rond 11:26; in de events staan er twee (11:27).
 - De TOTP-vraag komt bij het autoriseren van `pp-admin`; de eerdere login van 11:08:38 was enkel wachtwoord (default-authentication-flow). Afgeleid uit de events.
-- Bij elke poging staat ook een model_updated op het TOTP-apparaat (pk 1). Niet onderzocht (⚠).
-- Adminapp-log: `docker logs adminapp --since 30m | grep -v healthz` gaf om ongeveer 11:33 niets, terwijl de pagina getoond werd; een eerder `--since 60m` gaf ook niets. Onverklaard (⚠), dus geen adminapp-logbewijs voor deze test.
+- Bij elke poging staat ook een model_updated op het TOTP-apparaat (pk 1). Niet onderzocht.
+- Adminapp-log: `docker logs adminapp --since 30m | grep -v healthz` gaf om ongeveer 11:33 niets, terwijl de pagina getoond werd; een eerder `--since 60m` gaf ook niets. Onverklaard, dus geen adminapp-logbewijs voor deze test.
 - Not configured action Deny is gelezen maar niet getest (geen gebruiker zonder TOTP-apparaat geprobeerd).
 - IAM-01: het groepsdeel is bewezen in sectie 33, het TOTP-deel hier. De volledige testmatrix volgt in 027.
 
@@ -837,7 +837,7 @@ Vanaf de pc bramlaptop, curl.exe met X-authentik-username akadmin en X-authentik
 Op media01 (10.20.27.172) authentik-server gestopt (de embedded outpost draait daarin) en daarna weer gestart.
 
 - Tijdens de uitval, map.pixelpeak.test via Traefik met valse X-authentik-headers: 500, geen kaart.
-- Na de start: authentik-server healthy en de kaart weer zichtbaar (waarneming student).
+- Na de start: authentik-server healthy en de kaart weer zichtbaar (mijn waarneming).
 - Niet vastgelegd: wat een al aangemelde browsersessie tijdens de uitval toonde. Uitval van enkel de database of de worker is niet getest.
 
 
@@ -863,15 +863,15 @@ Machines: `media01` (10.20.27.172), Traefik op `edge01` (10.20.27.171) en de pc 
 
 Pc bramlaptop, PowerShell en Chrome incognito. Er is niets aan de configuratie gewijzigd.
 
-- VPN-01, profiel 3eeb (bram.de.bevere@gmail.com): jellyfin.pixelpeak.test wijst naar 100.123.3.121, route via de adapter Tailscale, curl 302. SSO-login pp-test-media, video speelt. Authentik-events (lokale tijd): 13:10:31 login, 13:10:32 authorize_application (pp-jellyfin).
+- VPN-01, profiel 3eeb (beheerder@example.com): jellyfin.pixelpeak.test wijst naar 100.123.3.121, route via de adapter Tailscale, curl 302. SSO-login pp-test-media, video speelt. Authentik-events (lokale tijd): 13:10:31 login, 13:10:32 authorize_application (pp-jellyfin).
 - VPN-04, profiel 2270 (BramDeBevere@github): zelfde naam en route via Tailscale, curl 302. pp-test-playtester krijgt Toestemming geweigerd (gezien op screenshot). Test-NetConnection 100.123.3.121 -Port 22 geeft False.
 - VPN-04, SSH: naar 10.20.27.171 (labpad), met PubkeyAuthentication=no en met gebruiker onbekend: beide Permission denied (publickey).
 
 ## 43. IAM-05: pending-account tegen alle beschermde diensten (stap 027.2, 2026-12-22)
 
-Pc bramlaptop, Chrome incognito. Account pp-test-pending: actief, enkel pp-pending-players (gecontroleerd door de student). Enige wijziging: de student stelde een wachtwoord in.
+Pc bramlaptop, Chrome incognito. Account pp-test-pending: actief, enkel pp-pending-players (door mij gecontroleerd). Enige wijziging: ik stelde een wachtwoord in.
 
-- Jellyfin-SSO, map.pixelpeak.test en admin.pixelpeak.test: toegang geweigerd (waarneming student).
+- Jellyfin-SSO, map.pixelpeak.test en admin.pixelpeak.test: toegang geweigerd (mijn waarneming).
 - https://auth.pixelpeak.test/if/admin/: komt op /if/user/ met Geen beschikbare toepassingen, geen beheer (screenshot).
 - Niet getest met dit account: Minecraft. Het heeft geen Tailscale-identiteit en staat niet op de whitelist (zie VPN-03, sectie 13).
 

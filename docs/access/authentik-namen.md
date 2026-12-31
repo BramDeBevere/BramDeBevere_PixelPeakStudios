@@ -1,6 +1,6 @@
 # Authentik: uitleg van alle namen
 
-Korte uitleg voor een nieuwe lezer (mens of AI): wat betekent elke naam die in Authentik staat? De Authentik-interface staat in het Engels. Details en bewijs: `docs/operations/installation-runbook.md` sectie 16 tot en met 18 en de decisions-log (#30 tot en met #33). Komt er een nieuwe naam bij (groep, gebruiker, flow, stage, policy, applicatie, provider, outpost), voeg hem hier dan meteen toe.
+Korte uitleg voor een nieuwe lezer: wat betekent elke naam die in Authentik staat? De Authentik-interface staat in het Engels. Details en bewijs: `docs/operations/installation-runbook.md` sectie 16 tot en met 18 en de decisions-log (#30 tot en met #33). Komt er een nieuwe naam bij (groep, gebruiker, flow, stage, policy, applicatie, provider, outpost), voeg hem hier dan meteen toe.
 
 ## Afspraken over namen
 
@@ -29,21 +29,21 @@ Deze bestonden al bij de installatie, wij hebben ze niet gemaakt.
 | Groep | Betekenis |
 |---|---|
 | `authentik Admins` | De beheerdersgroep met supergebruiker-rechten (is_superuser = t). Bevat `akadmin`. Dit is de enige groep met die vlag. |
-| `authentik Agent-Users` | Standaardgroep van Authentik, door ons niet gebruikt. Precieze betekenis ⚠ onzeker, nog niet onderzocht. |
-| `authentik Read-only` | Standaardgroep van Authentik, door ons niet gebruikt. Precieze betekenis ⚠ onzeker, nog niet onderzocht. |
+| `authentik Agent-Users` | Standaardgroep van Authentik, door ons niet gebruikt. Precieze betekenis onzeker, nog niet onderzocht. |
+| `authentik Read-only` | Standaardgroep van Authentik, door ons niet gebruikt. Precieze betekenis onzeker, nog niet onderzocht. |
 
 ## Gebruikers (Directory > Users)
 
 | Gebruiker | Wat het is | Groep |
 |---|---|---|
-| `akadmin` | De eerste beheerder, aangemaakt bij de setup (stap 019.3). Het wachtwoord heeft alleen de student. | `authentik Admins` |
+| `akadmin` | De eerste beheerder, aangemaakt bij de setup (stap 019.3). Het wachtwoord heeft alleen ik. | `authentik Admins` |
 | `pp-test-pending` | Testidentiteit voor een nieuw account dat nog niets mag (IAM-05) | `pp-pending-players` |
 | `pp-test-playtester` | Testidentiteit die enkel playtester is, om te bewijzen dat die groep op zichzelf niets geeft (stap 020.5) | `pp-playtesters` |
 | `pp-test-media` | Testidentiteit voor Jellyfin-toegang (JEL-01) | `pp-media-users` |
 | `pp-test-map` | Testidentiteit voor kaarttoegang (MAP-01) | `pp-map-viewers` |
 | `pp-test-itadmin` | Testidentiteit voor de adminapp (IAM-01), geen beheerder van Authentik zelf | `pp-it-admins` |
 
-De vijf testgebruikers zijn van het type Internal User, elk in precies een groep. Wachtwoorden staan enkel bij de student (decisions-log #33 en #39).
+De vijf testgebruikers zijn van het type Internal User, elk in precies een groep. Wachtwoorden staan enkel bij mij (decisions-log #33 en #39).
 
 ## Containers, netwerken en volumes op media01
 
@@ -96,8 +96,8 @@ De vijf testgebruikers zijn van het type Internal User, elk in precies een groep
 | `pp-admin` (provider, Proxy) | Forward auth (single application), External host `http://admin.pixelpeak.test`, Authorization Flow `pp-admin-authorization` |
 | `authentik Embedded Outpost` | De ingebouwde outpost die `pp-admin` bedient (geen aparte container) |
 | `pp-admin-authorization` | De Authorization Flow van de provider `pp-admin` (titel PixelPeak Admin Authorization), bevat enkel `pp-admin-mfa` |
-| `pp-admin-mfa` | Authenticator Validation Stage, order 10: enkel TOTP, Last validation threshold seconds=0, Not configured action Deny (⚠ wie hem wanneer aanmaakte is niet onderzocht) |
-| `TOTP Authenticator` | Het TOTP-apparaat van `pp-test-itadmin` (type TOTP Device), ingeschreven op 2026-12-20; de seed staat enkel bij de student |
+| `pp-admin-mfa` | Authenticator Validation Stage, order 10: enkel TOTP, Last validation threshold seconds=0, Not configured action Deny (wie hem wanneer aanmaakte is niet onderzocht) |
+| `TOTP Authenticator` | Het TOTP-apparaat van `pp-test-itadmin` (type TOTP Device), ingeschreven op 2026-12-20; de seed staat enkel bij mij |
 
 ## Wereldkaart (stap 025.1, Applications)
 

@@ -1,6 +1,6 @@
 # Enrollment en lifecycle
 
-Status op 2026-12-29: stap 021 afgerond, aangevuld met de tests uit 023.5 en 027. Eis: opdracht 6.6. Bewijs: `docs/operations/installation-runbook.md` sectie 19, 21, 22 en 23, beslissingen #35, #37, #38 en #39 in de decisions-log.
+Stap 021 afgerond, aangevuld met de tests uit 023.5 en 027. Eis: opdracht 6.6. Bewijs: `docs/operations/installation-runbook.md` sectie 19, 21, 22 en 23, beslissingen #35, #37, #38 en #39 in de decisions-log.
 
 ## Toestandsketen
 
@@ -47,10 +47,10 @@ Wat de events laten zien:
 
 Beperkingen:
 
-1. Het event van een gebruikerswijziging bevat enkel `model` en `http_request`, geen diff. Dat het om activeren of deactiveren gaat, volgt uit de handeling van de student op dat moment (22:32:06 en 22:34:37) en uit `is_active` voor en na, niet uit het event zelf.
-2. De student kon `nietmijnpp01` pas aan de groep toevoegen nadat het account actief was. Dat de lijst enkel actieve gebruikers toont is ⚠ niet apart getest.
+1. Het event van een gebruikerswijziging bevat enkel `model` en `http_request`, geen diff. Dat het om activeren of deactiveren gaat, volgt uit mijn handeling op dat moment (22:32:06 en 22:34:37) en uit `is_active` voor en na, niet uit het event zelf.
+2. Ik kon `nietmijnpp01` pas aan de groep toevoegen nadat het account actief was. Dat de lijst enkel actieve gebruikers toont is niet apart getest.
 3. Het Client IP in de events is nog `172.20.0.1` (zie runbook sectie 19), dus de bron van de beheerhandeling is niet herleidbaar.
-4. Bij goedkeuren blijft `pp-pending-players` staan naast de nieuwe groep. ⚠ Of de beheerder die groep bij goedkeuren moet weghalen, staat niet in eis 6.6 punt 5 ("alleen de noodzakelijke groep of groepen"). Beslist in 021.2: bij goedkeuren verdwijnt `pp-pending-players` (beslissing #37).
+4. Bij goedkeuren blijft `pp-pending-players` staan naast de nieuwe groep. Of de beheerder die groep bij goedkeuren moet weghalen, staat niet in eis 6.6 punt 5 ("alleen de noodzakelijke groep of groepen"). Beslist in 021.2: bij goedkeuren verdwijnt `pp-pending-players` (beslissing #37).
 
 ## Offboarding (stap 021.2, 2026-12-10)
 
@@ -70,7 +70,7 @@ Getest met `pp-test-media` (runbook sectie 23, beslissing #39): een lopende sess
 
 | Situatie | Wat gebeurt er | Bewijs |
 |---|---|---|
-| Lopende sessie bij deactivatie | De sessie verdwijnt uit de database tussen de PATCH (00:35:29) en de volgende controle (00:35:59): 1 sessie voor, 0 erna. De browser keert terug naar het inlogscherm. | sessietabellen, waarneming van de student |
+| Lopende sessie bij deactivatie | De sessie verdwijnt uit de database tussen de PATCH (00:35:29) en de volgende controle (00:35:59): 1 sessie voor, 0 erna. De browser keert terug naar het inlogscherm. | sessietabellen, mijn waarneming |
 | Nieuwe login na deactivatie | Geweigerd, event `login_failed` (00:37:22) | Events > Logs, tabel `authentik_events_event` |
 | Heractivatie | De oude sessie komt niet terug, een nieuwe login geeft een nieuwe sessie (`baabc1f5` tegenover `b9d8f349`) | sessietabellen |
 
@@ -79,12 +79,12 @@ Wat dit voor de lifecycle betekent: deactiveren in Authentik beeindigt zowel een
 Beperkingen:
 
 1. Enkel Authentik-sessies zijn onderzocht. Jellyfin: zie hieronder.
-2. Dat de sessie door de deactivatie verdwijnt, volgt uit de timing en niet uit een event ⚠.
-3. Of het weghalen van een groep een lopende sessie raakt, is niet getest ⚠.
+2. Dat de sessie door de deactivatie verdwijnt, volgt uit de timing en niet uit een event.
+3. Of het weghalen van een groep een lopende sessie raakt, is niet getest.
 
 ## Sessies in Jellyfin (stap 023.5, 2026-12-10)
 
-Deactiveren in Authentik weigert een nieuwe login en verwijdert de Authentik-sessies, maar een lopende Jellyfin-sessie blijft werken: de video bleef spelen en de aanmelding stond nog in de Jellyfin-tabel `Devices`. Bij offboarding hoort daarom ook het intrekken van de Jellyfin-aanmelding van die gebruiker (Dashboard van Jellyfin, deel Apparaten). ⚠ Dat intrekken is niet getest. Bewijs: runbook sectie 31.
+Deactiveren in Authentik weigert een nieuwe login en verwijdert de Authentik-sessies, maar een lopende Jellyfin-sessie blijft werken: de video bleef spelen en de aanmelding stond nog in de Jellyfin-tabel `Devices`. Bij offboarding hoort daarom ook het intrekken van de Jellyfin-aanmelding van die gebruiker (Dashboard van Jellyfin, deel Apparaten). Dat intrekken is niet getest. Bewijs: runbook sectie 31.
 
 ## Wat bewezen is
 

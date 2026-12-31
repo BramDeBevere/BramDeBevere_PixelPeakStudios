@@ -3,7 +3,7 @@
 Dit document beschrijft hoe webverkeer naar de backends loopt, welke routes er zijn, hoe de configuratie
 is opgebouwd en welke ontwerpkeuzes erachter zitten. Het volgt eis 6.5 van de opdracht.
 
-Laatst gecontroleerd tegen de live configuratie op edge01 (10.20.27.171): 2026-12-10 (dynamic.yml en compose.yml; de live compose-map is /home/bram/traefik).
+Gecontroleerd met de live configuratie op edge01 (10.20.27.171) (dynamic.yml en compose.yml; de live compose-map is /home/bram/traefik).
 
 ## 1. Rol van Traefik
 

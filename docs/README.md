@@ -11,7 +11,6 @@ Nieuw in het project? Lees eerst [UITLEG.md](../UITLEG.md). Hieronder staat alle
 | [Beslissingenlog](architecture/decisions/decisions-log.md) | elke keuze met reden |
 | [Procesdossier](architecture/procesdossier.md) | bouwvolgorde, problemen, bronnen en slotvraag |
 | [Bijdrage en reflectie](architecture/bijdrage-reflectie.md) | eigen werk en terugblik |
-| [Verdediging](architecture/verdediging.md) | demoplan en negatieve tests |
 
 ## Netwerk
 
@@ -47,6 +46,6 @@ Nieuw in het project? Lees eerst [UITLEG.md](../UITLEG.md). Hieronder staat alle
 | [Risicoregister](testing/risk-register.md) | restrisico's |
 | [CI- en policytests](testing/ci-checks.md) | automatische controles |
 
-## Projectopvolging
+## Open werk
 
-Zie [project/](project/README.md): status, stappenplan en historiek.
+Zie [open punten](operations/open-punten.md).

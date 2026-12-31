@@ -81,7 +81,7 @@ BLOCKED betekent hier: nog niet (volledig) uitgevoerd, zie het issue.
 ### VPN-01 (PASS)
 
 - Datum: 2026-12-22
-- Identiteit en precondities: pp-test-media op Tailscale-profiel 3eeb (bram.de.bevere@gmail.com)
+- Identiteit en precondities: pp-test-media op Tailscale-profiel 3eeb (beheerder@example.com)
 - Actie: Jellyfin openen via Traefik over Tailscale en aanmelden
 - Verwacht: Bereikbaar, en nog altijd login via Authentik
 - Werkelijk: jellyfin.pixelpeak.test wijst naar 100.123.3.121 via de Tailscale-adapter, curl 302; om 13:10:31 login en 13:10:32 authorize_application (pp-jellyfin); video speelt

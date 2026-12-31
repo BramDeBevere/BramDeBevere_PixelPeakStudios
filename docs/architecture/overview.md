@@ -13,6 +13,7 @@ flowchart TB
     subgraph EDGE["edge01 - 10.20.27.171 / 100.123.3.121 (tag:edge)"]
       DNS["dnsmasq-lab en dnsmasq-ts<br/>53 tcp/udp"]
       TR["Traefik<br/>web :80, websecure :443 (enkel auth)"]
+      ST["statuspagina nginx<br/>status.pixelpeak.test"]
     end
     subgraph MEDIA["media01 - 10.20.27.172 / 100.95.153.67 (tag:media)"]
       subgraph APPS["Docker-netwerk media01-apps"]
@@ -41,6 +42,7 @@ flowchart TB
   TR -->|"3.4 join.pixelpeak.test, geen login"| JOIN
   TR -->|"3.5 map.pixelpeak.test, forward auth + pp-map-viewers"| MAP
   TR -->|"auth.pixelpeak.test en forwardAuth-controle"| AK
+  TR -->|"status.pixelpeak.test, enkel beheerpc"| ST
   JF -.->|"3.1 OIDC via https://auth.pixelpeak.test"| TR
   AK --> PG
   WK --> PG

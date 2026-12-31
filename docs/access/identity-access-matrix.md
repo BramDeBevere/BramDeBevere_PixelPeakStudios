@@ -1,6 +1,6 @@
 # Identiteits- en toegangsmatrix (Authentik)
 
-Status op 2026-12-29. Dit document koppelt elke Authentik-groep en elke testidentiteit aan wat ze mag, waar dat wordt afgedwongen en welke test het bewijst. Wat nog niet bewezen is, staat er eerlijk bij. Namen en uitleg: `docs/access/authentik-namen.md`. Bewijs: `docs/operations/installation-runbook.md` sectie 17 tot en met 20 en later (per rij vermeld). Eisen: opdracht 6.6, 6.8, 6.9 en 6.10.
+Dit document koppelt elke Authentik-groep en elke testidentiteit aan wat ze mag, waar dat wordt afgedwongen en welke test het bewijst. Wat nog niet bewezen is, staat er eerlijk bij. Namen en uitleg: `docs/access/authentik-namen.md`. Bewijs: `docs/operations/installation-runbook.md` sectie 17 tot en met 20 en later (per rij vermeld). Eisen: opdracht 6.6, 6.8, 6.9 en 6.10.
 
 ## Hoe lees je deze matrix
 
@@ -20,7 +20,7 @@ Opmerking: eis 6.10 laat ook `pp-it-admins` toe op de kaart, indien gemotiveerd.
 
 ## Testidentiteiten
 
-Alle vijf zijn Internal User en hebben intussen een wachtwoord, enkel bij de student (decisions-log #33 en #39).
+Alle vijf zijn Internal User en hebben intussen een wachtwoord, enkel bij mij (decisions-log #33 en #39).
 
 | Gebruiker | Groep | Bewijst | Test-ID's |
 |---|---|---|---|
@@ -30,7 +30,7 @@ Alle vijf zijn Internal User en hebben intussen een wachtwoord, enkel bij de stu
 | `pp-test-map` | `pp-map-viewers` | kaarttoegang | MAP-01 |
 | `pp-test-itadmin` | `pp-it-admins` | adminapp met TOTP, geen beheer van Authentik | IAM-01 |
 
-Accounts uit de enrollmentflow (`nietmijnpp01`, `pp-demo-candidate11`): inactief, bewaard als bewijs voor IAM-03 en IAM-05. `nietmijnpp01` heeft sinds 021.2 geen groepen meer (decisions-log #37), `pp-demo-candidate11` zit nog in `pp-pending-players` (⚠ niet opnieuw gecontroleerd).
+Accounts uit de enrollmentflow (`nietmijnpp01`, `pp-demo-candidate11`): inactief, bewaard als bewijs voor IAM-03 en IAM-05. `nietmijnpp01` heeft sinds 021.2 geen groepen meer (decisions-log #37), `pp-demo-candidate11` zit nog in `pp-pending-players` (niet opnieuw gecontroleerd).
 
 ## Lokaal account buiten Authentik (stap 023.4)
 
@@ -40,7 +40,7 @@ Accounts uit de enrollmentflow (`nietmijnpp01`, `pp-demo-candidate11`): inactief
 
 1. In de Authentik-events staat als Client IP `::ffff:172.20.0.1` (waarschijnlijk de Docker-gateway). De bron is in de audit daardoor niet herleidbaar tot het IP van de pc. Niet onderzocht.
 2. Er bestaan 12 policy-bindings die niet aan een groep of gebruiker hangen. Niet onderzocht.
-3. Een applicatie zonder gebonden policies is volgens de uitleg in Authentik zichtbaar voor ingelogde gebruikers. Elke applicatie moet dus expliciet aan een groep gebonden worden (⚠ gedrag nog niet getest).
+3. Een applicatie zonder gebonden policies is volgens de uitleg in Authentik zichtbaar voor ingelogde gebruikers. Elke applicatie moet dus expliciet aan een groep gebonden worden (gedrag nog niet getest).
 4. Authentik beeindigt een lopende sessie bij deactivatie van het account (021.3, runbook sectie 23). Een lopende Jellyfin-sessie blijft wel werken (runbook sectie 31, T-05).
 
 De testresultaten staan in `docs/testing/acceptance-tests.md`.

@@ -11,11 +11,11 @@ Korte en simpele lijst. Per punt: wat gebeurde er, en wat was de oplossing. Voor
 ## PowerShell-scripts die bestanden aanpassen (2026-12-07)
 
 - **Probleem:** een eigen functie `Rd` werd overruled door de ingebouwde alias en maakte zeven bestanden leeg. Ook verknoeide `Get-Content` zonder encoding de accenten.
-- **Oplossing:** geen functienamen die op aliassen lijken, en altijd `[System.IO.File]::ReadAllText` en `WriteAllText` met UTF-8 zonder BOM. Zie START.md sectie 3.
+- **Oplossing:** geen functienamen die op aliassen lijken, en altijd `[System.IO.File]::ReadAllText` en `WriteAllText` met UTF-8 zonder BOM.
 
 ## Stap 019: Authentik en PostgreSQL
 
-- **STATUS.md liep achter:** zei dat 019.1 nog moest, terwijl die al klaar was. Oplossing: STATUS.md bijwerken na elke tussenstand.
+- **Notities liepen achter:** een taak stond nog open terwijl ze al klaar was. Oplossing: na elke stap bijwerken.
 - **Versie niet gecontroleerd:** de officiele Authentik-compose was niet op te halen. De versie 2026.8.5 komt uit de GitHub-releasepagina. De pull en de start slaagden wel. Zie decisions-log #30.
 - **Worker gaf fouten bij de eerste start:** `authentik_tasks_workerstatus does not exist` en `unhealthy`. Oorzaak: de server was nog de databasemigraties aan het uitvoeren. Oplossing: ongeveer 5 minuten wachten, daarna alles `healthy`. Zie decisions-log #31.
 - **`5432/tcp` in `docker compose ps`:** lijkt een gepubliceerde poort, maar is enkel de interne poort van het image. Op de host staat niets (controle met `ss -tuln`).
@@ -25,21 +25,21 @@ Korte en simpele lijst. Per punt: wat gebeurde er, en wat was de oplossing. Voor
 ## Stap 020.2: testidentiteiten in Authentik
 
 - **Groep niet te kiezen bij het aanmaken:** het formulier voor een nieuwe gebruiker heeft geen groepenveld. Oplossing: de gebruiker eerst aanmaken en de groep achteraf toevoegen via het tabblad voor groepen van de gebruiker.
-- **Tabelnaam gegokt en fout:** de AI vermoedde een tabel authentik_core_user_ak_groups, maar de koppeltabel heet authentik_core_user_groups. Oplossing: eerst de tabellen opsommen met \dt authentik_core_* en pas daarna de query schrijven. Zie runbook sectie 18.
-- **.ps1-bestand als download was onhandig:** de student wil geen .ps1-bestanden meer. Oplossing: een groot PowerShell-commando in een scriptblok. Zie START.md sectie 3.
+- **Tabelnaam gegokt en fout:** de AI-assistent vermoedde een tabel authentik_core_user_ak_groups, maar de koppeltabel heet authentik_core_user_groups. Oplossing: eerst de tabellen opsommen met \dt authentik_core_* en pas daarna de query schrijven. Zie runbook sectie 18.
+- **.ps1-bestand als download was onhandig:** ik wou geen .ps1-bestanden meer. Oplossing: een groot PowerShell-commando in een scriptblok.
 
 ## Stap 020.3 en 020.4: enrollmentflow
 
 - **Probleem:** de eerste testregistratie crashte met AnonymousUser en group_attributes.
 - **Oorzaak:** de Prompt Stage had bij Validation Policies 15 policies voorgeselecteerd. Oplossing: de selectie leegmaken (0 items) en opslaan. Zie decisions-log #35 en runbook sectie 19.
 - **Ongeldig wachtwoord bij inloggen:** geen fout. Het nieuwe account is bewust inactief, dus inloggen kan niet tot een beheerder het activeert.
-- **Controlequery gaf 0 rijen:** er werd op een andere gebruikersnaam gezocht dan de student had ingevuld. Eerst de echte naam nagaan (Directory > Users).
+- **Controlequery gaf 0 rijen:** er werd op een andere gebruikersnaam gezocht dan ik had ingevuld. Eerst de echte naam nagaan (Directory > Users).
 
 ## Stap 020.5: bewijs voor pp-playtesters
 
 - **Verwacht 0 bindings, werkelijk 12:** de telling van policy-bindings gaf 12 terwijl er geen applicaties zijn. Oplossing: eerst de kolommen bekijken en tellen per type: 0 aan een groep, 0 aan een gebruiker, 12 enkel aan een policy. Waaraan die 12 hangen is niet onderzocht.
-- **Fout IP in een AI-bericht:** de SSH-regel noemde eerst het adres van edge01 voor media01. Direct gecorrigeerd: media01 is 10.20.27.172.
-- **Updatecommando stopte met Anker niet gevonden:** STATUS.md heeft gemengde regeleindes (12 CRLF, de rest LF), het eerste commando ging uit van een uniform regeleinde en sneed een kop weg. Er was niets weggeschreven. Oplossing: het regeleinde per regel bepalen. De regeleindes van STATUS.md zijn niet gelijkgetrokken.
+- **Fout IP van de AI-assistent:** de SSH-regel noemde eerst het adres van edge01 voor media01. Direct gecorrigeerd: media01 is 10.20.27.172.
+- **Updatecommando stopte met Anker niet gevonden:** het bestand had gemengde regeleindes (12 CRLF, de rest LF), het eerste commando ging uit van een uniform regeleinde en sneed een kop weg. Er was niets weggeschreven. Oplossing: het regeleinde per regel bepalen. De regeleindes van STATUS.md zijn niet gelijkgetrokken.
 
 ## Stap 021.1: auditevents opzoeken
 
@@ -55,7 +55,7 @@ Korte en simpele lijst. Per punt: wat gebeurde er, en wat was de oplossing. Voor
 
 ## Stap 021.3: sessies na deactivatie
 
-- **Probleem:** de student logde opnieuw in voordat de sessies geteld waren, dus de telling (1 sessie) liet niet zien of de oude sessie was teruggekomen. Oplossing: de sessie-id vergelijken, `baabc1f5` is een ander id dan de oude `b9d8f349`.
+- **Probleem:** ik logde opnieuw in voordat de sessies geteld waren, dus de telling (1 sessie) liet niet zien of de oude sessie was teruggekomen. Oplossing: de sessie-id vergelijken, `baabc1f5` is een ander id dan de oude `b9d8f349`.
 - **Beperking:** het verdwijnen van de sessie laat geen eigen auditevent achter, dus het bewijs komt uit de sessietabel en niet uit Events > Logs.
 
 ## Stap 022.4: controle op ffmpeg

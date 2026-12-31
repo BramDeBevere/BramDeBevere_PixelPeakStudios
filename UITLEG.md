@@ -1,6 +1,6 @@
 # UITLEG: alles over PixelPeak Studios
 
-Lees je dit van begin tot einde, dan ken je het project. Details en bewijs staan in [`docs/`](docs/README.md). Stand: 29 december 2026.
+Lees je dit van begin tot einde, dan ken je het project. Details en bewijs staan in [`docs/`](docs/README.md).
 
 ## Inhoud
 
@@ -18,7 +18,6 @@ Lees je dit van begin tot einde, dan ken je het project. Details en bewijs staan
 12. [Problemen oplossen](#12-problemen-oplossen)
 13. [Testen en CI](#13-testen-en-ci)
 14. [Zwakke punten en open werk](#14-zwakke-punten-en-open-werk)
-15. [Verdediging](#15-verdediging)
 
 ---
 
@@ -206,7 +205,6 @@ Nieuwe logins falen, adminapp en kaart geven een fout (fail-closed), de uitnodig
 | `.github/workflows/checks.yml` | CI bij elke push |
 | `.env.example` | Welke variabelen nodig zijn |
 | `docs/` | Documentatie ([inhoud](docs/README.md)) |
-| `docs/project/` | START, STATUS, STAPPENPLAN en de historiek |
 | `proxmox/`, `opdracht/` | VM-gegevens en de opdracht |
 
 ### Op de VM's
@@ -348,7 +346,7 @@ Meer in [moeilijkheden.md](docs/operations/moeilijkheden.md). Test altijd een to
 
 - **SEC-01 (FAIL):** de Proxmox-host (8006 en 22) is voor een gast bereikbaar. Wacht op toestemming van de docent voor een firewall. Stap 033.1.
 - **T-05:** Jellyfin-aanmelding intrekken na deactivatie is niet getest.
-- **Nog te doen voor de eisen:** padanalyse en zichtbaarheidstabel (6.4), CPU-limiet Minecraft (6.2), security headers, gekende proxy en accesslog (6.5), verbruik meten (4.1). Zie [STATUS](docs/project/STATUS.md).
+- **Nog te doen voor de eisen:** padanalyse en zichtbaarheidstabel (6.4), CPU-limiet Minecraft (6.2), security headers, gekende proxy en accesslog (6.5), verbruik meten (4.1). Zie [open punten](docs/operations/open-punten.md).
 
 ### Bekende beperkingen
 
@@ -362,23 +360,3 @@ Meer in [moeilijkheden.md](docs/operations/moeilijkheden.md). Test altijd een to
 - Niet getest: het Tailscale-pad naar de adminapp, SSH-regels na herstart.
 
 Alles met impact en kans: [risk-register.md](docs/testing/risk-register.md).
-
-## 15. Verdediging
-
-Ongeveer 20 minuten: architectuur (4), demo (8), negatieve test (5), vragen. Draaiboek: [verdediging.md](docs/architecture/verdediging.md).
-
-**Waarom verschillende beveiligingslagen?** Elke dienst heeft een ander publiek en protocol. Een statische pagina mag publiek zijn, Jellyfin kent OIDC, de kaart heeft geen eigen login (dus forward auth) en Minecraft is geen webverkeer (dus VPN en whitelist).
-
-**Verschil netwerktoegang en authenticatie?** Tailscale en firewall bepalen wat je bereikt, Authentik wie je bent, de applicatie of proxy wat je mag.
-
-**Geeft registreren rechten?** Nee: het account is inactief en zonder diensten tot een beheerder goedkeurt.
-
-**Kun je de login omzeilen met eigen headers?** Nee: Traefik vraagt Authentik en de backend aanvaardt alleen edge01.
-
-**Waarom twee DNS-diensten?** Lab- en Tailscale-clients moeten voor dezelfde naam een ander adres krijgen.
-
-**Waarom Minecraft niet via Traefik?** Traefik is hier als webproxy ingesteld; Minecraft gebruikt een eigen TCP-protocol.
-
-**Wat zou je in productie doen?** Back-ups met geteste restore, redundante Authentik, TLS overal, firewall op de host, sessies intrekken bij offboarding.
-
-Lastige fout om te vertellen: de firewallregel voor poort 8081 (zie hoofdstuk 6).

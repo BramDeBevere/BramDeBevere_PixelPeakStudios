@@ -43,7 +43,7 @@ Guest is vastgelegd in decisions-log #50.
 
 Status van de technische afdwinging per rij: zie de testmatrix. De backendisolatie van media01:8081 (WEB-02) werkt sinds 2026-12-06 (zie decisions-log #20). De backendisolatie van game01:8082 (kaartbackend, netwerkdeel van MAP-03) werkt sinds 2026-12-08 (zie decisions-log #29 en `docs/operations/installation-runbook.md` sectie 15); de header-spoofingtest van MAP-03 is gedaan in stap 025.3. De Minecraft-rijen (VPN-02, VPN-03 en het RCON-deel van MC-02) zijn getest op 2026-12-07; zie `docs/operations/installation-runbook.md` sectie 13 en `docs/access/tailscale-policy.md`.
 
-⚠ Verduidelijking SEC-01/poort 25565 (toegevoegd 2026-12-07, zie decisions-log #26): de rij "Guest-testclient
+Uitleg bij SEC-01 en poort 25565 (decisions-log #26): de rij "Guest-testclient
 -> interne zones/management: deny" (SEC-01) blijft het uitgangspunt. Poort 25565 op game01 is echter bewust
 ook op het labadres bereikbaar zonder Tailscale (decisions-log #22), omdat het Minecraft-protocol niet via
 Traefik/HTTP geproxyd wordt en zowel het labpad als het Tailscale-pad moesten werken. Dit is dus een bewust

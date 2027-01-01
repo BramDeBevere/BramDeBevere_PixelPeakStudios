@@ -85,7 +85,7 @@ Andere bronnen krijgen een timeout, de route via Traefik (`map.pixelpeak.test`) 
 
 - **TLS enkel voor `auth.pixelpeak.test` (sinds 023.2):** `websecure` (443) heeft nu een router en een certificaat (interne CA, tot 2027-12-10). Alle andere routes lopen nog
   over HTTP op `web`. TLS is bonus (sectie 13 van de opdracht).
-- **WebSockets voor Jellyfin zijn niet apart getest.** Login en afspelen werken. Traefik (10.20.27.171) staat sinds 2027-01-01 als bekende proxy in Jellyfin (runbook sectie 46).
+- **WebSockets voor Jellyfin werken.** Getest op 2027-01-01 in Chrome vanaf de pc: `/socket` via Traefik geeft status 101. Traefik (10.20.27.171) staat sinds 2027-01-01 als bekende proxy in Jellyfin (runbook sectie 46).
 - **Lab-pad (10.20.27.171) alleen vanaf edge01 zelf getest;** het tailnetpad is ook vanaf bramlaptop getest.
 
 ## Security headers en accesslog

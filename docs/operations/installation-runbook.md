@@ -512,7 +512,7 @@ Machines: `media01` (10.20.27.172), `edge01` (10.20.27.171) en de pc `bramlaptop
 
 **Netwerk.** Authentik moet voor de browser en voor de Jellyfin-container op hetzelfde adres bereikbaar zijn: `http://auth.pixelpeak.test`. (1) DOCKER-USER-regels voor poort 9000 op media01, zelfde recept als sectie 12 en 26: `sudo iptables -I DOCKER-USER -p tcp -m conntrack --ctorigdstport 9000 --ctdir ORIGINAL -j DROP`, daarna `sudo iptables -I DOCKER-USER -s 10.20.27.171 -p tcp -m conntrack --ctorigdstport 9000 -j RETURN` en `sudo netfilter-persistent save`. Eerst de afscherming en pas daarna de poort, zodat die nooit even open stond. (2) `media01/compose.yml` (5116 bytes): authentik-server publiceert naast `127.0.0.1:9000` nu ook `10.20.27.172:9000`, en de jellyfin-service kreeg `extra_hosts` met `auth.pixelpeak.test:10.20.27.171`, omdat het lab-DNS .test niet kent. (3) `edge01/traefik/dynamic.yml` (638 bytes): router `auth` (Host `auth.pixelpeak.test`, entrypoint web) naar service `auth-svc` op `http://10.20.27.172:9000`, zonder forward auth. Op edge01 eerst vergeleken met de live versie (diff: enkel de twee nieuwe blokken) en daarna geinstalleerd met `sudo install -m 644` in `/etc/traefik/dynamic/dynamic.yml`. Traefik las het zelf opnieuw in.
 
-**Authentik.** Applicatie `pp-jellyfin` (aangemaakt met Create with Provider) met provider `pp-jellyfin`: OAuth2/OpenID, Client type Confidential, Client ID `pp-jellyfin`, Invalidation Flow `default-provider-invalidation-flow` (Logged out of application), Authentication Flow leeg. Redirect-URI `http://jellyfin.pixelpeak.test/sso/OID/redirect/authentik` met matching mode Strict (de wizard toonde de regel tweemaal). Het client secret staat enkel in Authentik en in de plugin, niet in Git of in een chat.
+**Authentik.** Applicatie `pp-jellyfin` (aangemaakt met Create with Provider) met provider `pp-jellyfin`: OAuth2/OpenID, Client type Confidential, Client ID `pp-jellyfin`, Invalidation Flow `default-provider-invalidation-flow` (Logged out of application), Authentication Flow leeg. Redirect-URI `http://jellyfin.pixelpeak.test/sso/OID/redirect/authentik` met matching mode Strict (de wizard toonde de regel tweemaal). Het client secret staat enkel in Authentik en in de plugin, niet in Git.
 
 **Plugininstellingen** (Dashboard, Plugins, SSO-Auth, herstart nodig): provider `authentik`, OID Endpoint `http://auth.pixelpeak.test/application/o/pp-jellyfin`, Client ID `pp-jellyfin`, Enabled aan, Disable OpenID HTTPS Discovery (Insecure) aan omdat er geen TLS is (bonus, sectie 13), validatie van endpoints en issuer blijft aan. Roles, Admin Roles, Role Claim, folderinstellingen en extra scopes zijn leeg: dat is stap 023.2. Er is dus nog geen groepscontrole.
 
@@ -543,7 +543,7 @@ Machines: `media01` (10.20.27.172), `edge01` (10.20.27.171) en de pc `bramlaptop
 
 **Aanpak in volgorde.** (1) De applicatie `pp-jellyfin` in Authentik aan de groep `pp-media-users` gebonden (Applications > Applications > pp-jellyfin, tabblad Policy / Group / User Bindings, binding van het type Group, negate uit, order 0). (2) Gecontroleerd dat de groepsclaim bestaat: de scope-mapping `profile` bevat `groups` en is aan de provider gekoppeld. (3) In de Jellyfin SSO-plugin (Settings, eerst Load Provider, dan wijzigen) voor provider `authentik`: Roles `pp-media-users`, Role Claim `groups`, Enable Authorization by Plugin aan, onder Enabled Folders enkel `pp-testmedia`, Enable All Folders uit, Admin Roles leeg. (4) Traefik-route `jellyfin.pixelpeak.test` naar `http://10.20.27.172:8096` (dynamic.yml). (5) De eerste login mislukte met `HTTPS required`: de plugin weigert een http-endpoint ook als Disable OpenID HTTPS Discovery aanstaat. Daarom TLS voor `auth.pixelpeak.test` met een eigen interne CA (recept hieronder). (6) Logintests JEL-01 en JEL-02.
 
-**TLS-recept (edge01, map `~/pki`, sleutels nooit in Git of chat):**
+**TLS-recept (edge01, map `~/pki`, sleutels nooit in Git):**
 
 ```
 openssl req -x509 -newkey rsa:3072 -nodes -keyout pp-ca.key -out pp-ca.crt -days 365 -subj "/CN=PixelPeak Lab CA" -addext "basicConstraints=critical,CA:TRUE" -addext "keyUsage=critical,keyCertSign,cRLSign"
@@ -691,7 +691,7 @@ Bewijs (2026-12-11):
 
 **Beperkingen.**
 
-1. Bronadres via Traefik: Jellyfin toont 10.20.27.171 (edge01), terwijl rechtstreekse logins eerder die dag 10.21.2.100 (de pc) toonden. Jellyfin ziet enkel de proxy; de instelling voor bekende proxies is later gezet (sectie 46). De herleidbaarheid van logins in de Jellyfin-audit is daardoor beperkt (procesdossier.md 2.5).
+1. Bronadres via Traefik: Jellyfin toont 10.20.27.171 (edge01), terwijl rechtstreekse logins eerder die dag 10.21.2.100 (de pc) toonden. Jellyfin ziet enkel de proxy; de instelling voor bekende proxies is later gezet (sectie 46). De herleidbaarheid van logins in de Jellyfin-audit is daardoor beperkt.
 2. De SSO-hertest is een waarneming van mij; er is geen screenshot of logregel van bewaard en de Authentik-events zijn niet bekeken.
 3. Het Tailscale-pad naar 8096 is niet apart getest. Afgeleid uit sectie 24 en 27: Jellyfin luistert enkel op 10.20.27.172, niet op het Tailscale-adres.
 4. Meldingen in het Jellyfin-Controlepaneel: `User pp-test-media has been deleted` (2026-12-10 om 13:36), terwijl `pp-test-media` op 2026-12-10 om 23:47 weer online kwam. Afgeleid, niet onderzocht: de SSO-login maakte de gebruiker opnieuw aan.
@@ -737,7 +737,7 @@ Op media01 (authentik_host in de outpostconfig, daarna herstart van authentik-se
 - TOTP ontbreekt (024.3). IAM-01 en IAM-02 zijn daarom niet volledig: het groepsdeel is bewezen.
 - Header-spoofing (024.4) en fail-closed (024.5) zijn niet getest. De adminapp neemt X-Authentik-headers nog blind over (sectie 26), maar poort 8083 is enkel bereikbaar vanaf edge01 (DOCKER-USER).
 - Het Tailscale-pad naar admin.pixelpeak.test is niet apart getest.
-- Het bronadres in de adminapp-log is edge01 (10.20.27.171), net als bij Jellyfin via Traefik (procesdossier.md 2.5).
+- Het bronadres in de adminapp-log is edge01 (10.20.27.171), net als bij Jellyfin via Traefik.
 - authentik_host is via SQL gezet. Controleer in de interface of de waarde klopt (Applications > Outposts > authentik Embedded Outpost).
 
 ## 34. TOTP als step-up MFA voor de adminapp (stap 024.3, 2026-12-20)

@@ -70,7 +70,7 @@ De vijf testgebruikers zijn van het type Internal User, elk in precies een groep
 
 ## Uitnodigingen (Directory > Invitations)
 
-`pp-test-enrollment-NN` zijn testuitnodigingen: eenmalig (Single use) en kort geldig. Na gebruik verwijdert Authentik ze zelf. `pp-test-enrollment-expired` was een uitnodiging die bewust verliep, voor de test van een verlopen uitnodiging. De links staan nooit in Git of in de chat.
+`pp-test-enrollment-NN` zijn testuitnodigingen: eenmalig (Single use) en kort geldig. Na gebruik verwijdert Authentik ze zelf. `pp-test-enrollment-expired` was een uitnodiging die bewust verliep, voor de test van een verlopen uitnodiging. De links staan nooit in Git.
 
 ## Accounts uit de enrollmentflow
 

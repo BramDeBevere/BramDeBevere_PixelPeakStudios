@@ -1,6 +1,5 @@
 # Beslissingenlogboek
 
-Bij technische keuzes gebruikte ik een AI-chatassistent als hulp. De stapnummers komen uit mijn eigen planning.
 
 | # | Beslissing | Reden |
 |---|---|---|

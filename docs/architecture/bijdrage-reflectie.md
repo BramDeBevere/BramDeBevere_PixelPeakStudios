@@ -11,7 +11,7 @@ Ik heb dit project alleen gemaakt.
 - Minecraft en wereldkaart
 - testen en documentatie
 
-Ik gebruikte een AI-chatassistent voor stappen, commando's, foutzoeken en documentatie.
+Ik gebruik gemaakt van AI.
 
 ## Bestede tijd
 

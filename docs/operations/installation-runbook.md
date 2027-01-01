@@ -1,9 +1,5 @@
 # Installatierunbook
 
-De stapnummers (zoals 023.4) komen uit mijn eigen planning.
-
-Reproduceerbare installatie met het bewijs per stap, in volgorde van uitvoering.
-
 ## Inhoud
 
 **Basisinstallatie, netwerk en proxy**

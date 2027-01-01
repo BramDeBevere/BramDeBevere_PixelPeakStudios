@@ -65,6 +65,7 @@ Reproduceerbare installatie met het bewijs per stap, in volgorde van uitvoering.
 - [43. IAM-05: pending-account tegen alle beschermde diensten (stap 027.2, 2026-12-22)](#43-iam-05-pending-account-tegen-alle-beschermde-diensten-stap-0272-2026-12-22)
 - [44. SEC-02: beheerinterfaces als Staff en playtester (stap 027.2, 2026-12-22)](#44-sec-02-beheerinterfaces-als-staff-en-playtester-stap-0272-2026-12-22)
 - [45. SEC-01: SSH beperken tot de beheerpc (2026-12-27)](#45-sec-01-ssh-beperken-tot-de-beheerpc-2026-12-27)
+- [46. Jellyfin: bekende proxy, sessie bij uitval en uitloggen (2027-01-01)](#46-jellyfin-bekende-proxy-sessie-bij-uitval-en-uitloggen-2027-01-01)
 
 ## VM-baseline (Debian 13)
 
@@ -690,7 +691,7 @@ Bewijs (2026-12-11):
 
 **Beperkingen.**
 
-1. Bronadres via Traefik: Jellyfin toont 10.20.27.171 (edge01), terwijl rechtstreekse logins eerder die dag 10.21.2.100 (de pc) toonden. Jellyfin ziet enkel de proxy; forwarded headers en de instelling voor bekende proxies zijn niet onderzocht. De herleidbaarheid van logins in de Jellyfin-audit is daardoor beperkt (procesdossier.md 2.5).
+1. Bronadres via Traefik: Jellyfin toont 10.20.27.171 (edge01), terwijl rechtstreekse logins eerder die dag 10.21.2.100 (de pc) toonden. Jellyfin ziet enkel de proxy; de instelling voor bekende proxies is later gezet (sectie 46). De herleidbaarheid van logins in de Jellyfin-audit is daardoor beperkt (procesdossier.md 2.5).
 2. De SSO-hertest is een waarneming van mij; er is geen screenshot of logregel van bewaard en de Authentik-events zijn niet bekeken.
 3. Het Tailscale-pad naar 8096 is niet apart getest. Afgeleid uit sectie 24 en 27: Jellyfin luistert enkel op 10.20.27.172, niet op het Tailscale-adres.
 4. Meldingen in het Jellyfin-Controlepaneel: `User pp-test-media has been deleted` (2026-12-10 om 13:36), terwijl `pp-test-media` op 2026-12-10 om 23:47 weer online kwam. Afgeleid, niet onderzocht: de SSO-login maakte de gebruiker opnieuw aan.
@@ -902,3 +903,13 @@ Resultaat: SSH vanaf de beheerpc werkt, vanaf een andere VM exitcode 124. Traefi
 Niet getest: het gedrag na een herstart en de IPv6-regel. Niet bevestigd: of andere gebruikers van de labtunnel ook als 10.21.2.100 binnenkomen.
 
 Herstel als de beheerpc een ander adres krijgt: via de Proxmox-console op de VM `sudo iptables -D INPUT -i ens18 -p tcp --dport 22 ! -s 10.21.2.100 -j DROP`.
+
+## 46. Jellyfin: bekende proxy, sessie bij uitval en uitloggen (2027-01-01)
+
+Machines: `media01` (10.20.27.172) en de pc `bramlaptop` via Tailscale.
+
+**Bekende proxy.** In Jellyfin onder Controlepaneel > Netwerken staat bij Bekende proxy's `10.20.27.171` (edge01). Daarna `sudo docker restart jellyfin`. Controle: `network.xml` bevat dat adres onder `KnownProxies`. Een nieuwe login van `pp-jf-admin` om 11:53 toont in Activiteit het Tailscale-adres van de pc (100.110.149.x) in plaats van edge01. Op 2026-12-11 stond daar nog 10.20.27.171 (sectie 32). Het labpad is niet opnieuw getest.
+
+**Bestaande sessie bij uitval.** `pp-test-media` ingelogd via SSO met de video. Daarna `sudo docker compose stop authentik-server`. Ook na het herladen van de pagina bleef de video werken. Daarna `sudo docker compose start authentik-server`. Jellyfin houdt dus een eigen sessie bij die niet van Authentik afhangt.
+
+**Uitloggen.** Afgemeld in Jellyfin en in hetzelfde venster opnieuw `/sso/OID/start/authentik` geopend: meteen binnen zonder wachtwoord. Uitloggen in Jellyfin beeindigt de sessie in Authentik dus niet. Wie echt wil uitloggen moet ook in Authentik uitloggen (niet getest).

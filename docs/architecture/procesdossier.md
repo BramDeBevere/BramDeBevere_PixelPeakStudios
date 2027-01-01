@@ -97,7 +97,6 @@ Een PowerShell-script maakte zeven bestanden leeg (een eigen functie `Rd` botste
 
 - SEC-01 staat op FAIL: de Proxmox-host is voor gasten bereikbaar (#51).
 - Een lopende Jellyfin-sessie blijft werken na deactivatie in Authentik (runbook 31). Het intrekken via het Dashboard is niet getest.
-- Via Traefik ziet Jellyfin het adres van edge01 in plaats van dat van de client, wat de audit beperkt.
 
 ## 3. Reflectie
 

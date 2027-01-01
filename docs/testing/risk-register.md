@@ -15,7 +15,7 @@
 | R-09 | Proxmox-host (8006 en 22) is via het labpad bereikbaar voor een gast | T-01 |
 | R-10 | Minecraft-poort 25565 is via het labpad bereikbaar zonder Tailscale | decisions-log #22 en #26 |
 | R-11 | Break-glass is een lokaal Jellyfin-beheerdersaccount buiten de centrale identiteit, zonder MFA via Authentik | decisions-log #45 |
-| R-12 | Beperkte herleidbaarheid: Jellyfin logt het adres van edge01, een weigering of sessieverwijdering heeft geen eigen auditevent | procesdossier.md 2.5 |
+| R-12 | Beperkte herleidbaarheid: Een weigering of sessieverwijdering heeft geen eigen auditevent | procesdossier.md 2.5 |
 | R-13 | Jellyfin SSO-plugin van een derde partij op vastgepinde versies, met niet onderzochte meldingen | decisions-log #43, open-punten.md punt 7 en 10 |
 | R-14 | Vastgepinde images en plugin krijgen geen automatische beveiligingsupdates | decisions-log #21, #30, #40 |
 | R-15 | Secrets (.env-bestanden, wachtwoorden, TOTP-seed) staan enkel lokaal of bij mij: bij verlies is herstel moeilijk | runbook, break-glass.md |
@@ -40,7 +40,7 @@ Schaal: laag, middel, hoog. De inschatting geldt voor dit labproject. "Voorstel"
 | R-09 | middel | middel | aanvaarden | Login vereist. Voorstel: in overleg met de docent een firewall op de Proxmox-host |
 | R-10 | laag | middel | aanvaarden | Online-mode en whitelist actief, RCON dicht |
 | R-11 | hoog | laag | aanvaarden | Wachtwoord enkel bij mij, poort 8096 enkel bereikbaar vanaf edge01 |
-| R-12 | middel | hoog | aanvaarden | Authentik-events bewaren de logins. Voorstel: trusted proxy in Jellyfin en centrale logging |
+| R-12 | middel | hoog | aanvaarden | Authentik-events bewaren de logins. Voorstel: centrale logging |
 | R-13 | middel | middel | aanvaarden | Versie vastgepind en login getest. Voorstel: meldingen onderzoeken |
 | R-14 | middel | middel | beperken | Vaste versies geven reproduceerbaarheid. Voorstel: maandelijks updates nakijken en testen |
 | R-15 | hoog | laag | beperken | Niet in Git, rechten 600 op de .env van media01. Voorstel: wachtwoordkluis met back-up |

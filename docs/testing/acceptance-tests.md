@@ -274,8 +274,8 @@ BLOCKED betekent hier: nog niet (volledig) uitgevoerd, zie het issue.
 - Identiteit en precondities: authentik-server gestopt op media01
 - Actie: Nieuwe Jellyfin-login, adminapp, kaart en join-pagina proberen
 - Verwacht: Beveiligde diensten weigeren, join blijft bereikbaar
-- Werkelijk: Jellyfin-SSO fout, admin en kaart 500, join 200; na herstart werkt alles
-- Bewijs: docs/operations/installation-runbook.md sectie 41
+- Werkelijk: Jellyfin-SSO fout, admin en kaart 500, join 200; na herstart werkt alles. Op 2027-01-01 apart bekeken: een lopende Jellyfin-sessie blijft tijdens de uitval werken
+- Bewijs: docs/operations/installation-runbook.md secties 41 en 46
 
 ### MC-01 (PASS)
 

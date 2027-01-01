@@ -235,7 +235,7 @@ Dit heb je extra nodig om het lab opnieuw te bouwen:
 | CA-bundel | `~/media01/jellyfin/pp-ca-bundle.crt` | zie hoofdstuk 10 |
 | Privésleutels | edge01 `~/pki`, `/etc/traefik/certs` | nooit kopiëren naar Git |
 | Authentik-instellingen | database | groepen, flows, apps: er is geen export of blueprint |
-| Jellyfin-instellingen en SSO-plugin 3.5.2.4 | volume | bevat het client secret |
+| Jellyfin-instellingen en SSO-plugin 3.5.2.4 | volume | bevat het client secret en de bekende proxy 10.20.27.171 |
 | Firewallregels | op de VM's | zie hoofdstuk 6 |
 | Tailscale-policy | Tailscale-console | kopie in `docs/access/` |
 | `authentik_host` van de outpost | database | via SQL gezet (decisions-log #46) |
@@ -352,7 +352,6 @@ Meer in [moeilijkheden.md](docs/operations/moeilijkheden.md). Test altijd een to
 - Authentik, edge01 en de Proxmox-host zijn elk een single point of failure.
 - Alleen `auth.pixelpeak.test` heeft HTTPS. CA en certificaat **verlopen op 10 december 2027**.
 - Minecraft is op het labpad bewust zonder VPN bereikbaar.
-- Jellyfin logt het adres van edge01 in plaats van dat van de client.
 - dnsmasq-lab en dnsmasq-ts botsen soms op hetzelfde pidbestand; systemd herstart vanzelf.
 - Niet getest: het Tailscale-pad naar de adminapp, SSH-regels na herstart.
 

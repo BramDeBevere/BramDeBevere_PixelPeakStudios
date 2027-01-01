@@ -81,7 +81,7 @@ Geen Traefik en geen Authentik. Een labclient verbindt rechtstreeks met 10.20.27
 
 ### 3.4 Uitnodigingspagina
 
-Traefik stuurt http://join.pixelpeak.test zonder login door naar de statische pagina op media01:8081. Registreren gebeurt apart in Authentik en kan alleen met een persoonlijke uitnodiging.
+Traefik stuurt http://join.pixelpeak.test zonder login door naar de statische pagina op media01:8081. Als publieke buitenzijde geldt elke labclient in 10.20.0.0/16 zonder Tailscale- of Authentik-login. Registreren gebeurt apart in Authentik en kan alleen met een persoonlijke uitnodiging.
 
 ### 3.5 Wereldkaart
 
@@ -90,7 +90,7 @@ Zelfde keten als de adminapp (zonder TOTP): forward auth, alleen pp-map-viewers,
 ### Uitval en beperkingen
 
 - Valt Authentik uit, dan slagen nieuwe logins niet en geven adminapp en wereldkaart een fout. De uitnodigingspagina blijft bereikbaar.
-- Een lopende Jellyfin-sessie blijft werken na deactivatie in Authentik. Trek bij offboarding dus ook de Jellyfin-aanmelding in.
+- Een lopende Jellyfin-sessie blijft werken na deactivatie in Authentik en ook als Authentik uitvalt. Trek bij offboarding dus ook de Jellyfin-aanmelding in.
 - Alleen auth.pixelpeak.test heeft TLS (eigen CA). De andere webroutes gebruiken HTTP.
 - Er is een break-glassaccount voor Jellyfin (docs/access/break-glass.md).
 

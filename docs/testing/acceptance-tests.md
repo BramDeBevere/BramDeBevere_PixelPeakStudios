@@ -71,7 +71,7 @@ BLOCKED betekent hier: nog niet (volledig) uitgevoerd, zie het issue.
 
 ### MGT-01 (PASS)
 
-- Datum: niet apart genoteerd (voor 2026-12-07)
+- Datum: voor 2026-12-07, herhaald op 2027-01-01 (hostname op de drie VM's en tegentest zonder sleutel)
 - Identiteit en precondities: IT-beheerder, Linux-gebruiker bram met ed25519-sleutel
 - Actie: SSH vanaf de pc naar edge01, media01 en game01; tegentest met PubkeyAuthentication=no
 - Verwacht: Login met sleutel lukt, zonder sleutel geweigerd

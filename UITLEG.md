@@ -33,7 +33,7 @@ Integratieopdracht Ch11 (Enterprise Networking), die ik alleen gebouwd heb. Het 
 | 3.4 | Uitnodigingspagina | iedereen | publiek, backend afgeschermd |
 | 3.5 | Wereldkaart | kaartkijkers | forward auth en groep |
 
-Het belangrijkste in dit project: **kunnen verbinden is niet hetzelfde als mogen gebruiken.**
+Wie kan verbinden, mag daarom nog niet alles gebruiken.
 
 ## 2. Begrippen
 
@@ -319,7 +319,7 @@ Werk van onder naar boven: **DNS → netwerk en poort → Traefik → Authentik 
 | Minecraft-join mislukt | versie 26.1.2? whitelist? Tailscale-groep? |
 | `Permission denied` op `/app/app.py` | `chmod 755 ~/media01/adminapp` |
 
-Meer in [moeilijkheden.md](docs/operations/moeilijkheden.md). Test altijd een toegelaten **en** een geweigerde bron, en weet welke laag weigert.
+Meer in [moeilijkheden.md](docs/operations/moeilijkheden.md). Test altijd een toegelaten **en** een geweigerde bron en kijk welke laag weigert.
 
 ## 13. Testen en CI
 

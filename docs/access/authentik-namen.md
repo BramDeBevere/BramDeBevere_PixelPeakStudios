@@ -29,8 +29,8 @@ Deze bestonden al bij de installatie, ik heb ze niet gemaakt.
 | Groep | Betekenis |
 |---|---|
 | `authentik Admins` | De beheerdersgroep met supergebruiker-rechten (is_superuser = t). Bevat `akadmin`. Dit is de enige groep met die vlag. |
-| `authentik Agent-Users` | Standaardgroep van Authentik, door mij niet gebruikt. Ik heb niet nagekeken wat ze precies doet. |
-| `authentik Read-only` | Standaardgroep van Authentik, door mij niet gebruikt. Ik heb niet nagekeken wat ze precies doet. |
+| `authentik Agent-Users` | Standaardgroep van Authentik. Ik gebruik ze niet. Ik heb niet nagekeken wat ze precies doet. |
+| `authentik Read-only` | Standaardgroep van Authentik. Ik gebruik ze niet. Ik heb niet nagekeken wat ze precies doet. |
 
 ## Gebruikers (Directory > Users)
 

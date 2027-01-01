@@ -87,7 +87,7 @@ De SQL-update voor de outpost is een omweg buiten de webinterface om en blijft e
 - **Direct play (stap 022.4):** de controle op ffmpeg gaf `0` omdat `ps` niet in de image zat. Opnieuw gecontroleerd met `pgrep` op de VM.
 - **Proxmox als gast (stap 027):** de host leek bereikbaar als Staff omdat de labtunnel nog aan stond. Opnieuw getest zonder tunnel.
 
-De les: controleer eerst of de testopstelling en het testcommando kloppen voor je de uitvoer als bewijs gebruikt.
+Sindsdien controleer ik eerst of de testopstelling en het testcommando kloppen voor ik de uitvoer als bewijs gebruik.
 
 ### 2.4 Werkwijze
 
@@ -142,7 +142,7 @@ Ze hebben een ander publiek en een ander protocol, dus ook een andere plaats waa
 - **Wereldkaart:** een statische site zonder eigen login. Traefik vraagt daarom eerst aan Authentik (forward auth) of de gebruiker in pp-map-viewers zit.
 - **Minecraft:** geen webverkeer, dus Traefik en Authentik staan er niet voor. Extern moet je in de Tailscale-groep minecraft-players zitten, en op elk pad controleren online-mode en de whitelist de speler.
 
-Geen enkele stap geeft op zichzelf alle rechten:
+Elke stap geeft maar een deel van de toegang:
 
 - **Registratie** kan enkel met een eenmalige uitnodiging en levert een inactief account in pp-pending-players op, zonder diensten. Een beheerder keurt goed.
 - **VPN-toegang** bepaalt enkel wat je netwerkmatig bereikt. De webdiensten vragen daarna nog altijd een login (VPN-01, VPN-04).

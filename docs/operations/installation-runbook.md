@@ -342,7 +342,7 @@ sudo docker exec authentik-db psql -U authentik -d authentik -c "SELECT to_char(
 
 | Tijd | Event | Model | Pad | Betekenis |
 |---|---|---|---|---|
-| 22:32:06 | model_updated | user (Niet Mijn) | PATCH `/api/v3/core/users/13/` | account geactiveerd door mij |
+| 22:32:06 | model_updated | user (Niet Mijn) | PATCH `/api/v3/core/users/13/` | ik activeerde het account |
 | 22:32:46 | model_updated | group (`pp-media-users`) | POST `.../groups/<uuid>/add_user/` | groep toegekend |
 | 22:34:37 | model_updated | user (Niet Mijn) | PATCH `/api/v3/core/users/13/` | account gedeactiveerd |
 
@@ -397,7 +397,7 @@ Tijdlijn (Europe/Brussels, 2026-12-10, uit `authentik_events_event` en de databa
 | 00:37:22 | `login_failed`, `pp-test-media` | nieuwe login geweigerd |
 | 00:37:53 | telling van de sessies | nog steeds 0. Sessie A in de browser stuurde terug naar het inlogscherm (mijn waarneming) |
 | 00:38 | account opnieuw geactiveerd (tijd niet uit een event) | `is_active` = t |
-| 00:39:19 | nieuwe login door mij | nieuwe sessie `baabc1f5`, een ander id dan `b9d8f349` |
+| 00:39:19 | ik log opnieuw in | nieuwe sessie `baabc1f5`, een ander id dan `b9d8f349` |
 
 Conclusies:
 
@@ -567,7 +567,7 @@ Bewijs (2026-12-10; de logtijden van Jellyfin zijn UTC, afgeleid uit een herstar
 | `openssl x509 -noout -fingerprint -sha256` op het CA-certificaat | edge01 en media01 | identiek: AD:F0:47:0F:68:44:29:BB:AA:5F:EA:57:F0:C0:83:3F:B9:ED:B7:90:26:61:B6:11:D3:D3:95:E0:FF:7F:34:70 |
 | `curl -sI --cacert pp-ca.crt --resolve auth.pixelpeak.test:443:127.0.0.1 https://auth.pixelpeak.test/` | edge01 | `HTTP/2 302` |
 | `docker exec jellyfin curl -sI --cacert /etc/ssl/pp-ca-bundle.crt https://auth.pixelpeak.test/` | media01 | `HTTP/2 302`; `SSL_CERT_FILE` staat goed in de container |
-| JEL-01: login via `http://jellyfin.pixelpeak.test/sso/OID/start/authentik` met `pp-test-media`, nieuw incognitovenster | pc bramlaptop | na de certificaatwaarschuwing en de Authentik-login terug in Jellyfin. Log: `SSO user pp-test-media ... creating...` en `Auth request created...`. Eerste keer een lege lijst (geen maprechten); na het aanvinken van `pp-testmedia`, het verwijderen van de Jellyfin-gebruiker en een nieuwe login: bibliotheek `pp-testmedia` zichtbaar en `brementown-musicians` speelt af (door mij gezien, screenshot) |
+| JEL-01: login via `http://jellyfin.pixelpeak.test/sso/OID/start/authentik` met `pp-test-media`, nieuw incognitovenster | pc bramlaptop | na de certificaatwaarschuwing en de Authentik-login terug in Jellyfin. Log: `SSO user pp-test-media ... creating...` en `Auth request created...`. Eerste keer een lege lijst (geen maprechten); na het aanvinken van `pp-testmedia`, het verwijderen van de Jellyfin-gebruiker en een nieuwe login: bibliotheek `pp-testmedia` zichtbaar en `brementown-musicians` speelt af (zelf gezien, screenshot) |
 | JEL-02: login met `pp-test-playtester` (lid van enkel `pp-playtesters`) | pc bramlaptop | Authentik toont Toestemming geweigerd / Verzoek is geweigerd, de gebruiker komt niet in Jellyfin |
 | Jellyfin-log van de laatste 10 minuten, geteld met `grep -ci pp-test-playtester` | media01 | 0 (er is geen Jellyfin-gebruiker aangemaakt) |
 | Authentik-events van `pp-test-playtester` (query op `authentik_events_event`) | media01 | enkel `password_set` (13:39:45) en `login` (13:40:20); geen apart event voor de weigering zichtbaar |
@@ -627,7 +627,7 @@ Machines: `media01` (10.20.27.172, prompt `bram@media01:~$`) en de pc `bramlapto
 3. Dat recht 0 de beheerder is, was een aanname uit het Jellyfin-model en is bevestigd door het zichtbare Controlepaneel, niet door documentatie.
 4. `pp-test-media` heeft in de database ook een ingevuld wachtwoordveld ondanks de SSO-provider. Niet onderzocht (open-punten.md, punt 10).
 5. Het lockoutgedrag bij mislukte pogingen is niet getest. `InvalidLoginAttemptCount` stond op 0.
-6. Het wachtwoord is door mij bevestigd als labwachtwoord dat nergens anders wordt gebruikt (2026-12-10). Het staat niet in de repo.
+6. Het wachtwoord is een labwachtwoord dat ik nergens anders gebruik (2026-12-10). Het staat niet in de repo.
 7. `pp-jf-admin` is ook de dagelijkse beheerder van Jellyfin (beslissing #45).
 
 ## 31. Deactivatie en bestaande sessies in Jellyfin (stap 023.5, 2026-12-10)
@@ -685,7 +685,7 @@ Bewijs (2026-12-11):
 | Na herstart: dezelfde curl-test | pc bramlaptop | geen antwoord, exitcode 28 |
 | `select username, is_active from authentik_core_user ...` voor `pp-test-media` | media01 (docker exec authentik-db psql) | voor: `f`, na heractivatie in Authentik (Directory > Users): `t` |
 | Break-glass: lokale login `pp-jf-admin` op `http://jellyfin.pixelpeak.test` (incognitovenster) | pc bramlaptop | Controlepaneel zichtbaar. Jellyfin-log (UTC): `11:24:33 ... Authentication request for pp-jf-admin has succeeded.` Activiteit: `pp-jf-admin successfully authenticated`, 12:24 lokaal, `IP address: 10.20.27.171` |
-| SSO-login `pp-test-media` via `http://jellyfin.pixelpeak.test/sso/OID/start/authentik` (nieuw incognitovenster) | pc bramlaptop | eigen waarneming: login slaagt, enkel library `pp-testmedia`, afspelen werkt |
+| SSO-login `pp-test-media` via `http://jellyfin.pixelpeak.test/sso/OID/start/authentik` (nieuw incognitovenster) | pc bramlaptop | ik zag: login slaagt, enkel library `pp-testmedia`, afspelen werkt |
 
 **Conclusie.** PRX-02 is bewezen: de pc krijgt een timeout op 8096, edge01 en Traefik werken, ook na een herstart van media01. De break-glasslogin en de SSO-login werken na de afscherming via `jellyfin.pixelpeak.test`. Stap 023 is hiermee afgerond.
 
@@ -871,7 +871,7 @@ Pc bramlaptop, PowerShell en Chrome incognito. Er is niets aan de configuratie g
 
 ## 43. IAM-05: pending-account tegen alle beschermde diensten (stap 027.2, 2026-12-22)
 
-Pc bramlaptop, Chrome incognito. Account pp-test-pending: actief, enkel pp-pending-players (door mij gecontroleerd). Enige wijziging: ik stelde een wachtwoord in.
+Pc bramlaptop, Chrome incognito. Account pp-test-pending: actief, enkel pp-pending-players (zelf gecontroleerd). Enige wijziging: ik stelde een wachtwoord in.
 
 - Jellyfin-SSO, map.pixelpeak.test en admin.pixelpeak.test: toegang geweigerd (mijn waarneming).
 - https://auth.pixelpeak.test/if/admin/: komt op /if/user/ met Geen beschikbare toepassingen, geen beheer (screenshot).

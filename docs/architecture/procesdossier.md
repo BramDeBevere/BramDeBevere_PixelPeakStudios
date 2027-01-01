@@ -123,7 +123,7 @@ Een PowerShell-script maakte zeven bestanden leeg (een eigen functie `Rd` botste
 | Bron | Waarvoor |
 |---|---|
 | Opdracht Ch11 (`opdracht/`) | Eisen en acceptatietests |
-| AI-chatassistent | Stappen, commando's, foutzoeken en documentatie |
+| Claude.AI | Stappen, commando's, foutzoeken en documentatie |
 | Documentatie van Docker | Installatie, Compose en de DOCKER-USER-keten |
 | Documentatie van Tailscale | Policy, tags en Split DNS |
 | Documentatie van Traefik | Routes en forward auth |

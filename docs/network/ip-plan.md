@@ -12,7 +12,7 @@
 ## Adrestoewijzing
 | Adres | Host | Rol | Tailscale-IP | Status |
 |---|---|---|---|---|
-| 10.20.27.8 | Proxmox (beheer) | door docent ingesteld, /24, niet wijzigen | - | bestaand |
+| 10.20.27.8 | Proxmox (beheer) | vooraf ingesteld, /24, niet wijzigen | - | bestaand |
 | 10.20.27.170 | Proxmox, buitenste VM | niet gebruikt, Proxmox blijft op .8 (decisions-log #50) | - | gereserveerd |
 | 10.20.27.171 | edge01 | Traefik, DNS, Tailscale | 100.123.3.121 (tag:edge) | actief |
 | 10.20.27.172 | media01 | Jellyfin, Authentik, adminapp, join-pagina | 100.95.153.67 (tag:media) | actief |

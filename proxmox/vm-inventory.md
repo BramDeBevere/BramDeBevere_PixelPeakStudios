@@ -12,5 +12,5 @@ ISO: debian-13.7.0-amd64-netinst.iso (SHA-512 door Proxmox geverifieerd).
 | game01 | 102 | 2 | 3584 MB (3,50 GiB) | 12 GB | 10.20.27.173/16 | 100.68.78.106 (tag:game) |
 
 Alle waarden bevestigd via de Proxmox-webinterface (Hardware-tab per VM), 4 december 2026.
-Beheeradres Proxmox-host: 10.20.27.8/24 op vmbr0 (door docent ingesteld, niet gewijzigd).
+Beheeradres Proxmox-host: 10.20.27.8/24 op vmbr0 (vooraf ingesteld, niet gewijzigd).
 Opslag `local-zfs`: 71,25 GB totaal; 50 GB toegewezen aan de drie VM-disks.

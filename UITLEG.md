@@ -55,7 +55,7 @@ Wie kan verbinden, mag daarom nog niet alles gebruiken.
 
 ### Proxmox
 
-- Node `EnterpriseNetworking`, beheer op `https://10.20.27.8:8006`. Door de docent ingesteld: **niet wijzigen**.
+- Node `EnterpriseNetworking`, beheer op `https://10.20.27.8:8006`. Vooraf ingesteld: **niet wijzigen**.
 - Maximum voor de groep: 5 vCPU, 15 GB RAM, 75 GB opslag.
 
 ### De drie VM's (Debian 13, gebruiker `bram`)
@@ -344,7 +344,7 @@ Meer in [moeilijkheden.md](docs/operations/moeilijkheden.md). Test altijd een to
 
 ### Open
 
-- **SEC-01 (FAIL):** de Proxmox-host (8006 en 22) is voor een gast bereikbaar. Wacht op toestemming van de docent voor een firewall.
+- **SEC-01 (FAIL):** de Proxmox-host (8006 en 22) is voor een gast bereikbaar. Ik heb de host niet aangepast omdat ik die niet zelf beheer.
 
 ### Bekende beperkingen
 

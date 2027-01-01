@@ -1,5 +1,5 @@
 # Altijd LF, zodat bestanden op Windows en op de VM's gelijk blijven
 * text=auto eol=lf
-# De opdracht van de docent blijft ongewijzigd
+# De bestanden van de opdracht blijven ongewijzigd
 opdracht/** -text
 *.png binary

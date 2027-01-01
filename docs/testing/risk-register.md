@@ -37,7 +37,7 @@ Schaal: laag, middel, hoog. De inschatting geldt voor dit labproject. "Voorstel"
 | R-06 | hoog | laag | aanvaarden | Tailscale versleutelt het VPN-pad, het labpad niet. Voorstel: TLS op alle routes |
 | R-07 | middel | laag | aanvaarden | Sleutels buiten Git. Voorstel: CA vertrouwen op clients en vernieuwen voor 2027-12-10 |
 | R-08 | middel | middel | beperken | Voorstel: bij offboarding ook de Jellyfin-aanmelding intrekken (nog niet getest) |
-| R-09 | middel | middel | aanvaarden | Login vereist. Voorstel: in overleg met de docent een firewall op de Proxmox-host |
+| R-09 | middel | middel | aanvaarden | Login vereist. Voorstel: in overleg met de beheerder van de host een firewall op de Proxmox-host |
 | R-10 | laag | middel | aanvaarden | Online-mode en whitelist actief, RCON dicht |
 | R-11 | hoog | laag | aanvaarden | Wachtwoord enkel bij mij, poort 8096 enkel bereikbaar vanaf edge01 |
 | R-12 | middel | hoog | aanvaarden | Authentik-events bewaren de logins. Voorstel: centrale logging |

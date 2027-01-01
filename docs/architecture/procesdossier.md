@@ -100,7 +100,7 @@ Een PowerShell-script maakte zeven bestanden leeg (een eigen functie `Rd` botste
 
 ## 3. Reflectie
 
-- **Proxmox-toegang vroeger regelen.** SEC-01 staat op FAIL omdat de host voor gasten bereikbaar is en de docent die beheert. Ik zou dat aan het begin vragen in plaats van bij het testen.
+- **Proxmox-toegang vroeger regelen.** SEC-01 staat op FAIL omdat de host voor gasten bereikbaar is en ik die niet zelf beheer. Ik zou dat aan het begin navragen in plaats van bij het testen.
 - **Firewallregels meteen in beide richtingen testen.** Bij poort 8081 liep de teller op terwijl de verbinding toch niet werkte. Ik zou direct een toegelaten en een geweigerde bron testen en de ruwe diagnose-uitvoer bewaren.
 - **TLS vanaf het begin plannen.** De Jellyfin-plugin bleek HTTPS te eisen, waardoor ik midden in de koppeling een eigen CA moest opzetten. De andere webroutes gebruiken nog HTTP.
 - **Live configuratie vaker met de repo vergelijken.** De Traefik-compose op edge01 week af van de versie in Git, en dat merkte ik pas later.

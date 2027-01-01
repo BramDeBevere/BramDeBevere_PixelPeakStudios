@@ -502,7 +502,7 @@ Bewijs (2026-12-10):
 
 ## 27. Jellyfin SSO-plugin en Authentik-route voor OIDC (stap 023.1, 2026-12-10)
 
-Machines: `media01` (10.20.27.172), `edge01` (10.20.27.171) en de pc `bramlaptop` (Chrome en PowerShell). Keuze: decisions-log #43. De pluginversie koos ik met de AI-assistent. De docent liet de keuze later vrij (decisions-log #50).
+Machines: `media01` (10.20.27.172), `edge01` (10.20.27.171) en de pc `bramlaptop` (Chrome en PowerShell). Keuze: decisions-log #43. De pluginversie koos ik met de AI-assistent. Later heb ik die keuze bevestigd (decisions-log #50).
 
 **Pluginkeuze.** De manifest van 9p4 (`https://raw.githubusercontent.com/9p4/jellyfin-plugin-sso/manifest-release/manifest.json`, opgehaald met curl op media01) geeft targetAbi `10.9.0.0` voor 3.5.2.4 en `10.11.0.0` voor 4.0.0.3 en 4.0.0.4. Jellyfin blijft daarom op 10.10.7 met plugin 3.5.2.4. De repository met die manifest is toegevoegd in Jellyfin (Dashboard, Plugins) en versie 3.5.2.4 is bewust gekozen in de Catalogue.
 

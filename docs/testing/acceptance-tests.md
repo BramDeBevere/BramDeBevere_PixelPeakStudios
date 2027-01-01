@@ -299,7 +299,7 @@ BLOCKED betekent hier: nog niet (volledig) uitgevoerd, zie het issue.
 
 | Issue | Tests | Wat ontbreekt of afwijkt | Terug naar stap |
 |---|---|---|---|
-| T-01 | SEC-01 | VM's afgeschermd. Proxmox-host (8006, 22) is voor een gast bereikbaar; niet gewijzigd omdat de docent die beheert | 016 |
+| T-01 | SEC-01 | VM's afgeschermd. Proxmox-host (8006, 22) is voor een gast bereikbaar; niet gewijzigd omdat ik die host niet beheer | 016 |
 | T-02 | SEC-02 | Opgelost op 2026-12-22 (runbook sectie 44) | 016 |
 | T-03 | VPN-01, VPN-04 | Opgelost op 2026-12-22 (runbook sectie 42) | 023 |
 | T-04 | IAM-05 | Opgelost op 2026-12-22 (runbook sectie 43) | 020 |

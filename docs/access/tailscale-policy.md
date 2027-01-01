@@ -71,7 +71,7 @@ Nameserver `100.123.3.121` (Tailscale-adres van edge01), **Restrict to domain**:
 Tailnetgebruikers die `*.pixelpeak.test` opzoeken, krijgen dit adres terug (bediend door de `dnsmasq-ts`-instantie op edge01, interface `tailscale0`).
 Naast MagicDNS (`tailadf91f.ts.net`, nameserver `100.100.100.100`), dus twee aparte DNS-regels naast elkaar.
 
-Voor lokale labclients (zonder Tailscale) bestaat geen controle over de labo-DNS-server (10.20.0.1, beheerd door de docent);
+Voor lokale labclients (zonder Tailscale) bestaat geen controle over de labo-DNS-server (10.20.0.1, niet door mij beheerd);
 die resolven `*.pixelpeak.test` via een eigen `dnsmasq-lab`-instantie op edge01 (labadres 10.20.27.171), te testen met
 `dig @10.20.27.171 <naam>.pixelpeak.test` of door de testclient een hosts-bestandregel te geven.
 

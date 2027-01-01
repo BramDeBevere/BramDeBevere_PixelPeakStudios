@@ -2,7 +2,7 @@
 
 ## Bijdrage
 
-Ik heb dit project alleen gemaakt (decisions-log #50). Alles is dus mijn verantwoordelijkheid:
+Ik heb dit project alleen gemaakt.
 
 - Proxmox VM's en basisinstallatie
 - netwerk, DNS en Tailscale
@@ -15,7 +15,7 @@ Ik gebruikte een AI-chatassistent voor stappen, commando's, foutzoeken en docume
 
 ## Bestede tijd
 
-Ongeveer 35 uur. De opdracht rekent op 25 tot 30 uur.
+Ongeveer 35 uur. 
 
 ## Reflectie
 
